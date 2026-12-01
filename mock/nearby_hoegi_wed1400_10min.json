@@ -14,7 +14,8 @@
       "closes_at": "18:00",
       "hours_confidence": "type_default",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "lib-1406",
@@ -29,7 +30,8 @@
       "closes_at": "18:00",
       "hours_confidence": "data",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "lib-1079",
@@ -44,7 +46,8 @@
       "closes_at": "18:00",
       "hours_confidence": "data",
       "access": "check",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "lib-432",
@@ -59,7 +62,8 @@
       "closes_at": "18:00",
       "hours_confidence": "data",
       "access": "check",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-way-1061424901",
@@ -74,7 +78,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     }
   ]
 }

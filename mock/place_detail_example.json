@@ -61,5 +61,7 @@
   "holiday_closed": null,
   "seat_type": "매장·객장 좌석",
   "source": "seoul_climate_shelter",
-  "notes": "KT · 주말 운영 여부 확인 필요"
+  "notes": "KT · 주말 운영 여부 확인 필요",
+  "night_check": false,
+  "capacity": null
 }
