@@ -1,0 +1,44 @@
+# Free Seat (가칭)
+
+성북·동대문 대학가에서 지금 앉아 쉴 수 있는 무료 공간을 찾아주는 웹앱.
+
+## 폴더
+
+| 폴더 | 담당 | 내용 |
+|---|---|---|
+| `web/` | 프론트엔드 | React + Vite, 카카오맵 |
+| `api/` | 백엔드 | FastAPI |
+| `pipeline/` | 백엔드 | 공공데이터 통합·운영시간 정규화 |
+| `db/` | 백엔드 | PostgreSQL + PostGIS 스키마 |
+| `infra/` | 백엔드 | 쿠버네티스 매니페스트 |
+| `mock/` | 공용 | API 응답 예시 JSON |
+
+## 실행
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+- API 문서: http://localhost:8000/docs
+- 예시: http://localhost:8000/v1/places/nearby?lat=37.5863&lon=127.0292&at=2026-12-02T14:00
+
+## mock
+
+| 파일 | 상황 |
+|---|---|
+| `nearby_anam_wed1400.json` | 안암역, 수요일 14시 |
+| `nearby_hoegi_wed1400_10min.json` | 회기역, 수요일 14시, 도보 10분 |
+| `nearby_empty_hoegi_wed1900.json` | 결과 0건 화면용 |
+| `place_detail_example.json` | 장소 상세 |
+
+## 작업 규칙
+
+- 이슈 제목은 기능 ID로 시작한다. 예: `F-02 홈 지도 마커`
+- `main`에 직접 올리지 않고, 브랜치 → PR로 합친다.
+- API 형식을 바꾸면 기능 명세서를 먼저 고친다.
+- API 키는 `.env`에만 둔다.
+
+## 데이터 출처
+
+서울 열린데이터광장(공공누리), OpenStreetMap(ODbL). 작은도서관 데이터는 비영리로만 사용한다.

@@ -1,0 +1,65 @@
+{
+  "id": "clim-285",
+  "name": "KT매장 안암동 안암역점",
+  "name_en": null,
+  "category": "climate_shelter",
+  "indoor": true,
+  "lat": 37.5864404,
+  "lon": 127.0296286,
+  "status": "open",
+  "closes_at": "20:00",
+  "hours_confidence": "weekend_unverified",
+  "access": "anyone",
+  "amenities": [],
+  "address": "서울 성북구 고려대로 91-1 (안암동5가)",
+  "hours": {
+    "mon": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "tue": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "wed": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "thu": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "fri": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "sat": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ],
+    "sun": [
+      [
+        "10:00",
+        "20:00"
+      ]
+    ]
+  },
+  "raw_hours": "10:00~20:00",
+  "closed_rule": "",
+  "holiday_closed": null,
+  "seat_type": "매장·객장 좌석",
+  "source": "seoul_climate_shelter",
+  "notes": "KT · 주말 운영 여부 확인 필요"
+}

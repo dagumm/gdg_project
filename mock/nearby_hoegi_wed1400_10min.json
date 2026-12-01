@@ -1,0 +1,80 @@
+{
+  "data_updated_at": "2026-11-27T04:00:00+09:00",
+  "places": [
+    {
+      "id": "cold-295",
+      "name": "회기동주민센터",
+      "name_en": null,
+      "category": "public_office",
+      "indoor": true,
+      "lat": 37.590799,
+      "lon": 127.055355,
+      "walk_min": 5,
+      "status": "open",
+      "closes_at": "18:00",
+      "hours_confidence": "type_default",
+      "access": "anyone",
+      "amenities": []
+    },
+    {
+      "id": "lib-1406",
+      "name": "휘경어린이도서관",
+      "name_en": null,
+      "category": "library",
+      "indoor": true,
+      "lat": 37.5886854,
+      "lon": 127.0606088,
+      "walk_min": 6,
+      "status": "open",
+      "closes_at": "18:00",
+      "hours_confidence": "data",
+      "access": "anyone",
+      "amenities": []
+    },
+    {
+      "id": "lib-1079",
+      "name": "꿈마루도서관",
+      "name_en": null,
+      "category": "library",
+      "indoor": true,
+      "lat": 37.5923113,
+      "lon": 127.0570265,
+      "walk_min": 6,
+      "status": "open",
+      "closes_at": "18:00",
+      "hours_confidence": "data",
+      "access": "check",
+      "amenities": []
+    },
+    {
+      "id": "lib-432",
+      "name": "다양한문화가모이는어린이도서관모두",
+      "name_en": null,
+      "category": "library",
+      "indoor": true,
+      "lat": 37.5940097,
+      "lon": 127.0583814,
+      "walk_min": 10,
+      "status": "open",
+      "closes_at": "18:00",
+      "hours_confidence": "data",
+      "access": "check",
+      "amenities": []
+    },
+    {
+      "id": "osm-way-1061424901",
+      "name": "정자",
+      "name_en": null,
+      "category": "gazebo",
+      "indoor": false,
+      "lat": 37.5867619,
+      "lon": 127.0616766,
+      "walk_min": 10,
+      "status": "always",
+      "closes_at": null,
+      "hours_confidence": "always",
+      "access": "anyone",
+      "amenities": []
+    }
+  ]
+}
