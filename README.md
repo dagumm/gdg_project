@@ -18,7 +18,13 @@
 ```bash
 cp .env.example .env
 docker compose up --build
+
+# 처음 한 번, 또는 places.geojson이 바뀌었을 때: 장소 데이터를 DB에 넣는다
+pip install -r pipeline/requirements.txt
+python pipeline/load_places.py
 ```
+
+DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다. 스키마가 바뀌면 `docker compose down -v`로 볼륨을 지우고 다시 올린 뒤 데이터를 넣는다.
 
 - API 문서: http://localhost:8000/docs
 - 예시: http://localhost:8000/v1/places/nearby?lat=37.5863&lon=127.0292&at=2026-12-02T14:00

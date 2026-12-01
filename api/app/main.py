@@ -15,8 +15,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-PLACES = P.load_places()
-BY_ID = {p["id"]: p for p in PLACES}
 DATA_UPDATED_AT = "2026-11-27T04:00:00+09:00"  # TODO(F-11): 파이프라인 성공 시각으로 교체
 
 
@@ -34,7 +32,7 @@ def healthz():
 
 @app.get("/readyz")
 def readyz():
-    return {"ok": True, "places": len(PLACES)}
+    return {"ok": True, "places": P.count_places()}
 
 
 @app.get("/v1/places/nearby")
@@ -46,13 +44,13 @@ def places_nearby(
     include_all: bool = False,
     at: str | None = Query(None, description="테스트용 시각, 예: 2026-12-02T14:00"),
 ):
-    cards = P.nearby(PLACES, lat, lon, walk_min, _parse_at(at), include_all)
+    cards = P.nearby(lat, lon, walk_min, _parse_at(at), include_all)
     return {"data_updated_at": DATA_UPDATED_AT, "places": cards}
 
 
 @app.get("/v1/places/{place_id}")
 def place_detail(place_id: str, lang: str = "ko", at: str | None = None):
-    place = BY_ID.get(place_id)
+    place = P.get_place(place_id)
     if not place:
         raise HTTPException(404, "place not found")
     return P.detail(place, _parse_at(at))
