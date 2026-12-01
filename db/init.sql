@@ -18,9 +18,11 @@ CREATE TABLE IF NOT EXISTS places (
     season           JSONB,
     seat_type        TEXT,
     amenities        TEXT[] DEFAULT '{}',
+    capacity         INTEGER,
     source           TEXT,
     raw_hours        TEXT,
     notes            TEXT,
+    norm_method      TEXT,
     updated_at       TIMESTAMPTZ DEFAULT now()
 );
 
