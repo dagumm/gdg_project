@@ -14,7 +14,8 @@
       "closes_at": "20:00",
       "hours_confidence": "weekend_unverified",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-7847028958",
@@ -29,7 +30,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649805",
@@ -44,7 +46,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649806",
@@ -59,7 +62,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649807",
@@ -74,7 +78,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-7847028947",
@@ -89,7 +94,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-7847028948",
@@ -104,7 +110,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-7847028949",
@@ -119,7 +126,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-7847028950",
@@ -134,7 +142,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-7847028951",
@@ -149,7 +158,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649814",
@@ -164,7 +174,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649815",
@@ -179,7 +190,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649816",
@@ -194,7 +206,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649817",
@@ -209,7 +222,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649818",
@@ -224,7 +238,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     },
     {
       "id": "osm-node-8023649819",
@@ -239,7 +254,8 @@
       "closes_at": null,
       "hours_confidence": "always",
       "access": "anyone",
-      "amenities": []
+      "amenities": [],
+      "night_check": false
     }
   ]
 }

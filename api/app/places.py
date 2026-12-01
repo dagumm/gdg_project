@@ -1,23 +1,20 @@
-"""장소 조회(PostgreSQL + PostGIS), 거리 계산, 이용 상태 판정(간이 버전).
+"""장소 조회(PostgreSQL + PostGIS)와 거리 계산. 판정 규칙은 judge.py.
 
 장소는 places 테이블에서 읽는다. 데이터 적재는 pipeline/load_places.py.
-
-TODO(F-05): 공휴일, 격주 휴관(closed_rule), 한파특보 운영시간 반영
 """
 import math
 import os
 from datetime import datetime
 from functools import cache
-from zoneinfo import ZoneInfo
 
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
-KST = ZoneInfo("Asia/Seoul")
-DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+from .holidays import get_holidays
+from .judge import DAYS, KST, _to_min, judge, night_check  # noqa: F401  (judge는 테스트에서 P.judge로 씀)
+
 WALK_M_PER_MIN = 67  # 분속 67m
 DETOUR = 1.3  # 직선거리 → 걷는 거리 보정
-CLOSING_SOON_MIN = 30
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://app:dev@localhost:5433/app")
 
@@ -70,39 +67,10 @@ def walk_minutes(dist_m: float) -> int:
     return max(1, math.ceil(dist_m * DETOUR / WALK_M_PER_MIN))
 
 
-def _to_min(hhmm: str) -> int:
-    h, m = hhmm.split(":")
-    return int(h) * 60 + int(m)
-
-
-def judge(place: dict, now: datetime) -> tuple[str, str | None]:
-    """이용 상태와 닫는 시각을 돌려준다.
-
-    상태: always / open / closing_soon / closed / check
-    """
-    conf = place.get("hours_confidence")
-    if conf == "always":
-        return "always", None
-    if conf == "unknown":
-        return "check", None
-    day = DAYS[now.weekday()]
-    if conf == "weekend_unverified" and day in ("sat", "sun"):
-        return "check", None
-
-    cur = now.hour * 60 + now.minute
-    for start, end in (place.get("hours") or {}).get(day, []):
-        s, e = _to_min(start), _to_min(end)
-        if s <= cur < e:
-            if e - cur <= CLOSING_SOON_MIN:
-                return "closing_soon", end
-            return "open", end
-    return "closed", None
-
-
 CONF_RANK = {"data": 0, "always": 0, "llm": 1, "type_default": 2}
 
 
-def to_card(place: dict, dist: float, status: str, closes_at: str | None) -> dict:
+def to_card(place: dict, dist: float, status: str, closes_at: str | None, now: datetime) -> dict:
     return {
         "id": place["id"],
         "name": place["name"],
@@ -117,18 +85,20 @@ def to_card(place: dict, dist: float, status: str, closes_at: str | None) -> dic
         "hours_confidence": place.get("hours_confidence"),
         "access": place.get("access"),
         "amenities": place.get("amenities") or [],
+        "night_check": night_check(place, now),
     }
 
 
 def nearby(lat, lon, walk_min=5, now=None, include_all=False) -> list[dict]:
     now = now or datetime.now(KST)
+    holidays = get_holidays()
     max_dist = walk_min * WALK_M_PER_MIN / DETOUR
     cards = []
     for p in find_within(lat, lon, max_dist):
-        status, closes_at = judge(p, now)
+        status, closes_at = judge(p, now, holidays)
         if not include_all and status in ("closed", "check"):
             continue
-        cards.append(to_card(p, p["dist_m"], status, closes_at))
+        cards.append(to_card(p, p["dist_m"], status, closes_at, now))
     cards.sort(
         key=lambda c: (
             c["walk_min"],
@@ -142,8 +112,8 @@ def nearby(lat, lon, walk_min=5, now=None, include_all=False) -> list[dict]:
 
 def detail(place: dict, now=None) -> dict:
     now = now or datetime.now(KST)
-    status, closes_at = judge(place, now)
-    card = to_card(place, 0, status, closes_at)
+    status, closes_at = judge(place, now, get_holidays())
+    card = to_card(place, 0, status, closes_at, now)
     card.pop("walk_min")
     card.update(
         {
@@ -152,6 +122,7 @@ def detail(place: dict, now=None) -> dict:
             "raw_hours": place.get("raw_hours"),
             "closed_rule": place.get("closed_rule"),
             "holiday_closed": place.get("holiday_closed"),
+            "capacity": place.get("capacity"),
             "seat_type": place.get("seat_type"),
             "source": place.get("source"),
             "notes": place.get("notes"),

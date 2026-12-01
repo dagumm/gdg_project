@@ -28,3 +28,10 @@ CREATE TABLE IF NOT EXISTS places (
 
 -- 반경 조회(ST_DWithin)용 공간 인덱스
 CREATE INDEX IF NOT EXISTS places_geom_idx ON places USING GIST (geom);
+
+-- 공휴일(F-05). pipeline/fetch_holidays.py가 특일 정보 API로 채운다
+CREATE TABLE IF NOT EXISTS holidays (
+    date       DATE PRIMARY KEY,
+    name       TEXT NOT NULL,
+    fetched_at TIMESTAMPTZ DEFAULT now()
+);
