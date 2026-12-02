@@ -27,6 +27,9 @@ python pipeline/load_places.py
 
 # 공휴일(특일 정보 API, .env의 DATA_GO_KR_KEY 사용). 매년 한 번, 또는 공휴일이 바뀌면
 python pipeline/fetch_holidays.py
+
+# 한파특보(기상특보 API). 3주차에 CronJob으로 1시간마다 돌린다
+python pipeline/fetch_alerts.py
 ```
 
 DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다. 스키마가 바뀌면 `docker compose down -v`로 볼륨을 지우고 다시 올린 뒤 데이터를 넣는다.

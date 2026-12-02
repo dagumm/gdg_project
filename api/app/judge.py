@@ -2,13 +2,12 @@
 
 판정 순서
 1. 항상 열린 야외 좌석 → always
-2. 운영시간 모름 → check
-3. 공휴일이고 holiday_closed가 참 → closed
-4. 격주 휴관 규칙(closed_rule)에 걸림 → closed
-5. 주말 운영 미확인 장소의 주말 → check
-6. 오늘 운영 구간 안 → open(30분 이하 남으면 closing_soon), 밖 → closed
-
-TODO: 한파특보 발효 시 cold_alert_hours로 운영 구간 교체
+2. 한파특보 발효 중이고 특보 운영시간(cold_alert_hours)이 있으면 → 그 시간으로 판정(공휴일·휴관 무시)
+3. 운영시간 모름 → check
+4. 공휴일이고 holiday_closed가 참 → closed
+5. 격주 휴관 규칙(closed_rule)에 걸림 → closed
+6. 주말 운영 미확인 장소의 주말 → check
+7. 오늘 운영 구간 안 → open(30분 이하 남으면 closing_soon), 밖 → closed
 """
 import re
 from datetime import date, datetime, timedelta
@@ -77,11 +76,33 @@ def closed_by_rule(text: str | None, d: date) -> bool:
     return False
 
 
-def judge(place: dict, now: datetime, holidays=frozenset()) -> tuple[str, str | None]:
+def _runs_past_midnight(hours: dict, now: datetime) -> bool:
+    """오늘 24:00까지 열고 내일 00:00부터 다시 열면 자정에 닫히는 게 아니다(24시간 운영)."""
+    tomorrow = DAYS[(now.weekday() + 1) % 7]
+    return any(start == "00:00" for start, _ in hours.get(tomorrow, []))
+
+
+def _in_hours(hours: dict | None, now: datetime) -> tuple[str, str | None]:
+    hours = hours or {}
+    cur = now.hour * 60 + now.minute
+    for start, end in hours.get(DAYS[now.weekday()], []):
+        s, e = _to_min(start), _to_min(end)
+        if s <= cur < e:
+            if end == "24:00" and _runs_past_midnight(hours, now):
+                return "open", None
+            if e - cur <= CLOSING_SOON_MIN:
+                return "closing_soon", end
+            return "open", end
+    return "closed", None
+
+
+def judge(place: dict, now: datetime, holidays=frozenset(), cold_alert: bool = False) -> tuple[str, str | None]:
     """이용 상태와 닫는 시각을 돌려준다. 상태: always / open / closing_soon / closed / check"""
     conf = place.get("hours_confidence")
     if conf == "always":
         return "always", None
+    if cold_alert and place.get("cold_alert_hours"):
+        return _in_hours(place["cold_alert_hours"], now)
     if conf == "unknown":
         return "check", None
 
@@ -95,14 +116,7 @@ def judge(place: dict, now: datetime, holidays=frozenset()) -> tuple[str, str | 
     if conf == "weekend_unverified" and day in ("sat", "sun"):
         return "check", None
 
-    cur = now.hour * 60 + now.minute
-    for start, end in (place.get("hours") or {}).get(day, []):
-        s, e = _to_min(start), _to_min(end)
-        if s <= cur < e:
-            if e - cur <= CLOSING_SOON_MIN:
-                return "closing_soon", end
-            return "open", end
-    return "closed", None
+    return _in_hours(place.get("hours"), now)
 
 
 def night_check(place: dict, now: datetime) -> bool:

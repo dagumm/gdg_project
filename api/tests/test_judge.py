@@ -99,3 +99,25 @@ def test_night_check():
     assert not night_check(BENCH, at(2, 6))
     assert not night_check(BENCH, at(2, 14))
     assert not night_check(LIBRARY, at(2, 23))
+
+
+# ── 한파특보 ──
+ALL_DAY = {d: [["00:00", "24:00"]] for d in ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]}
+GU_OFFICE = OFFICE | {"cold_alert_hours": ALL_DAY}  # 구청 응급대피소: 특보 때 24시간
+
+
+def test_cold_alert_switches_to_alert_hours():
+    assert judge(GU_OFFICE, at(2, 23), HOLIDAYS) == ("closed", None)  # 평소 밤 11시는 닫힘
+    assert judge(GU_OFFICE, at(2, 23), HOLIDAYS, cold_alert=True) == ("open", None)  # 특보 중 24시간
+    assert judge(GU_OFFICE, at(6, 3), HOLIDAYS, cold_alert=True) == ("open", None)  # 일요일 새벽도
+    assert judge(GU_OFFICE, at(25, 14), HOLIDAYS, cold_alert=True) == ("open", None)  # 공휴일도
+
+
+def test_cold_alert_without_alert_hours_is_normal():
+    assert judge(LIBRARY, at(2, 23), HOLIDAYS, cold_alert=True) == ("closed", None)
+    assert judge(LIBRARY, at(2, 14), HOLIDAYS, cold_alert=True) == ("open", "22:00")
+
+
+def test_24h_does_not_say_closing_soon():
+    place = {"hours_confidence": "data", "hours": ALL_DAY}
+    assert judge(place, at(2, 23, 50), HOLIDAYS) == ("open", None)

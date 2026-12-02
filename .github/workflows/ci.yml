@@ -43,7 +43,7 @@ jobs:
         run: python -m pytest -q
       - name: 파이프라인 테스트
         working-directory: pipeline
-        run: python -m pytest -q test_fetch_holidays.py
+        run: python -m pytest -q
       - name: 쿠버네티스 설정 검사
         run: kubectl kustomize infra/k8s/base > /dev/null
 
