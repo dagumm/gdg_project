@@ -1,0 +1,46 @@
+{
+  "_설명": "데스크 조사로 공공데이터를 보완한다. apply_overrides.py가 places.geojson에 반영한다. 조사일과 출처를 꼭 적는다.",
+  "update": {
+    "cold-263": {"hours": "weekday_9_18", "hours_confidence": "type_default", "notes": "평일 09~18시 추정(복지시설 일반 운영시간). 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-264": {"hours": "weekday_9_18", "hours_confidence": "type_default", "notes": "평일 09~18시 추정(복지시설 일반 운영시간). 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-267": {"hours": "weekday_9_18", "hours_confidence": "type_default", "notes": "평일 09~18시 추정(종합사회복지관 일반 운영시간). 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-285": {"hours": "weekday_9_18", "hours_confidence": "type_default", "notes": "평일 09~18시 추정(종합사회복지관 일반 운영시간). 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-421": {
+      "hours": {"mon": [], "tue": [["10:00", "21:00"]], "wed": [["10:00", "21:00"]], "thu": [["10:00", "21:00"]], "fri": [["10:00", "21:00"]], "sat": [], "sun": []},
+      "hours_confidence": "weekend_unverified",
+      "notes": "평일 10~21시(서울시 내손안에서울 2020-01-20 기사). 일·월 휴관. 토요일 시간 미확인",
+      "source_url": "https://mediahub.seoul.go.kr/archives/1501863",
+      "checked_at": "2026-12-02"
+    },
+    "lib-2789": {"closed_rule": "매월 2·4주 일요일", "notes": "휴관 매월 2·4주 일요일, 대출 화~토 12~16시(비공식 출처). 열람 시간 미확인", "checked_at": "2026-12-02"},
+    "cold-270": {"notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-278": {"notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-282": {"notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-289": {"notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-303": {"notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-281": {"notes": "체육시설. 운영시간이 프로그램별로 달라 기관 확인 필요", "checked_at": "2026-12-02"},
+    "cold-286": {"notes": "체육시설. 운영시간이 프로그램별로 달라 기관 확인 필요. 매월 1·3주 일요일 개방", "checked_at": "2026-12-02"},
+    "cold-305": {"notes": "체육시설. 운영시간이 프로그램별로 달라 기관 확인 필요", "checked_at": "2026-12-02"}
+  },
+  "add": [
+    {
+      "id": "extra-youth-ddm",
+      "name": "서울청년센터 동대문",
+      "category": "youth_center",
+      "indoor": true,
+      "lat": 37.59067,
+      "lon": 127.05456,
+      "address": "서울특별시 동대문구 회기로 165",
+      "access": "youth",
+      "hours": {"mon": [["10:00", "22:00"]], "tue": [["10:00", "22:00"]], "wed": [["10:00", "22:00"]], "thu": [["10:00", "22:00"]], "fri": [["10:00", "22:00"]], "sat": [["10:00", "17:00"]], "sun": []},
+      "hours_confidence": "data",
+      "holiday_closed": true,
+      "seat_type": "공유라운지",
+      "source": "ddm_gov",
+      "raw_hours": "평일 10:00~22:00(21:30 일부 공간 제한), 토 10:00~17:00, 일·공휴일 휴관",
+      "notes": "1층 공유라운지는 청년 누구나 자유롭게 이용",
+      "source_url": "https://www.ddm.go.kr/www/contents.do?key=680",
+      "checked_at": "2026-12-02"
+    }
+  ]
+}
