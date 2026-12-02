@@ -22,6 +22,7 @@ from psycopg.types.json import Jsonb
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_GEOJSON = ROOT / "api" / "data" / "places.geojson"
+INIT_SQL = ROOT / "db" / "init.sql"
 DEFAULT_DB_URL = "postgresql://app:dev@localhost:5433/app"
 
 COLUMNS = [
@@ -66,6 +67,7 @@ def main() -> int:
     ap.add_argument("geojson", nargs="?", type=Path, default=DEFAULT_GEOJSON)
     ap.add_argument("--db", default=os.environ.get("DATABASE_URL", DEFAULT_DB_URL))
     ap.add_argument("--prune", action="store_true", help="파일에 없는 id 삭제")
+    ap.add_argument("--init", action="store_true", help="먼저 db/init.sql로 테이블을 만든다(쿠버네티스 Job용)")
     args = ap.parse_args()
 
     with open(args.geojson, encoding="utf-8") as f:
@@ -85,6 +87,11 @@ def main() -> int:
     if len(ids) != len(set(ids)):
         print("중복 id가 있어 중단", file=sys.stderr)
         return 1
+
+    if args.init:
+        with psycopg.connect(args.db) as conn:
+            conn.execute(INIT_SQL.read_text(encoding="utf-8"))
+        print("init.sql 적용")
 
     # 한 트랜잭션: 중간에 실패하면 아무것도 바뀌지 않는다
     with psycopg.connect(args.db) as conn, conn.cursor() as cur:

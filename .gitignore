@@ -17,3 +17,6 @@ dist/
 .DS_Store
 .vscode/
 .idea/
+
+# 쿠버네티스 비밀 값
+infra/k8s/overlays/*/secret.env
