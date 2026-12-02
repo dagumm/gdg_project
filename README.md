@@ -1,5 +1,7 @@
 # Free Seat (가칭)
 
+[![CI](https://github.com/dagumm/gdg_project/actions/workflows/ci.yml/badge.svg)](https://github.com/dagumm/gdg_project/actions/workflows/ci.yml)
+
 성북·동대문 대학가에서 지금 앉아 쉴 수 있는 무료 공간을 찾아주는 웹앱.
 
 ## 폴더
