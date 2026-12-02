@@ -1,0 +1,57 @@
+# 정해진 시각에 자동으로 도는 데이터 갱신(F-11). 시각은 한국 시간 기준.
+# 바로 한 번 돌리기: kubectl create job --from=cronjob/fetch-alerts alerts-now -n free-seat
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: fetch-alerts
+spec:
+  schedule: "5 * * * *"        # 매시 5분: 한파특보
+  timeZone: Asia/Seoul
+  concurrencyPolicy: Forbid    # 앞 작업이 안 끝났으면 겹쳐 돌리지 않는다
+  startingDeadlineSeconds: 600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: alerts
+              image: free-seat-pipeline
+              command: ["python", "pipeline/fetch_alerts.py"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom: {secretKeyRef: {name: app-secrets, key: DATABASE_URL}}
+                - name: DATA_GO_KR_KEY
+                  valueFrom: {secretKeyRef: {name: app-secrets, key: DATA_GO_KR_KEY}}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: fetch-holidays
+spec:
+  schedule: "10 4 * * *"       # 매일 04:10: 공휴일(대체공휴일·임시공휴일 반영)
+  timeZone: Asia/Seoul
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: holidays
+              image: free-seat-pipeline
+              command: ["python", "pipeline/fetch_holidays.py"]
+              env:
+                - name: DATABASE_URL
+                  valueFrom: {secretKeyRef: {name: app-secrets, key: DATABASE_URL}}
+                - name: DATA_GO_KR_KEY
+                  valueFrom: {secretKeyRef: {name: app-secrets, key: DATA_GO_KR_KEY}}

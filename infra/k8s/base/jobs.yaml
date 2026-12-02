@@ -1,5 +1,5 @@
-# 한 번 돌고 끝나는 작업. 다시 돌리려면 지우고 다시 apply 한다.
-# 3주차에 매일 도는 CronJob(F-11)으로 바꾼다.
+# 처음 한 번: 테이블을 만들고 장소 데이터를 넣는다.
+# 다시 돌리려면: kubectl delete job load-places -n free-seat → kubectl apply -k ...
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -16,41 +16,3 @@ spec:
           env:
             - name: DATABASE_URL
               valueFrom: {secretKeyRef: {name: app-secrets, key: DATABASE_URL}}
----
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: fetch-holidays
-spec:
-  backoffLimit: 6
-  template:
-    spec:
-      restartPolicy: OnFailure
-      containers:
-        - name: holidays
-          image: free-seat-pipeline
-          command: ["python", "pipeline/fetch_holidays.py"]
-          env:
-            - name: DATABASE_URL
-              valueFrom: {secretKeyRef: {name: app-secrets, key: DATABASE_URL}}
-            - name: DATA_GO_KR_KEY
-              valueFrom: {secretKeyRef: {name: app-secrets, key: DATA_GO_KR_KEY}}
----
-apiVersion: batch/v1
-kind: Job
-metadata:
-  name: fetch-alerts
-spec:
-  backoffLimit: 6
-  template:
-    spec:
-      restartPolicy: OnFailure
-      containers:
-        - name: alerts
-          image: free-seat-pipeline
-          command: ["python", "pipeline/fetch_alerts.py"]
-          env:
-            - name: DATABASE_URL
-              valueFrom: {secretKeyRef: {name: app-secrets, key: DATABASE_URL}}
-            - name: DATA_GO_KR_KEY
-              valueFrom: {secretKeyRef: {name: app-secrets, key: DATA_GO_KR_KEY}}
