@@ -12,6 +12,8 @@ from psycopg_pool import ConnectionPool
 
 from .holidays import get_holidays
 from .judge import DAYS, KST, _to_min, judge, night_check  # noqa: F401  (judge는 테스트에서 P.judge로 씀)
+from .prefs import matches_all
+from .sources import source_info
 
 WALK_M_PER_MIN = 67  # 분속 67m
 DETOUR = 1.3  # 직선거리 → 걷는 거리 보정
@@ -89,7 +91,7 @@ def to_card(place: dict, dist: float, status: str, closes_at: str | None, now: d
     }
 
 
-def nearby(lat, lon, walk_min=5, now=None, include_all=False) -> list[dict]:
+def nearby(lat, lon, walk_min=5, now=None, include_all=False, prefs=()) -> list[dict]:
     now = now or datetime.now(KST)
     holidays = get_holidays()
     max_dist = walk_min * WALK_M_PER_MIN / DETOUR
@@ -97,6 +99,8 @@ def nearby(lat, lon, walk_min=5, now=None, include_all=False) -> list[dict]:
     for p in find_within(lat, lon, max_dist):
         status, closes_at = judge(p, now, holidays)
         if not include_all and status in ("closed", "check"):
+            continue
+        if prefs and not matches_all(prefs, p, status, closes_at, now):
             continue
         cards.append(to_card(p, p["dist_m"], status, closes_at, now))
     cards.sort(
@@ -125,6 +129,7 @@ def detail(place: dict, now=None) -> dict:
             "capacity": place.get("capacity"),
             "seat_type": place.get("seat_type"),
             "source": place.get("source"),
+            "source_info": source_info(place.get("source")),
             "notes": place.get("notes"),
         }
     )
