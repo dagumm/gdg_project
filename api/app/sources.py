@@ -22,6 +22,13 @@ SOURCES = {
         "license": "공공누리",
         "collected_at": "2026-11-27",
     },
+    "ddm_gov": {
+        "name": "동대문구청 홈페이지",
+        "name_en": "Dongdaemun-gu Office website",
+        "url": "https://www.ddm.go.kr",
+        "license": "공공누리",
+        "collected_at": "2026-12-02",
+    },
     "openstreetmap": {
         "name": "OpenStreetMap",
         "name_en": "OpenStreetMap",
