@@ -1,10 +1,15 @@
 from datetime import datetime
+from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
+from pydantic import BaseModel, Field, model_validator
 
 from . import places as P
+from .llm import get_gateway
 from .prefs import PREFS
+from .recommend import recommend
 
 app = FastAPI(title="Free Seat API", version="0.1.0")
 
@@ -67,3 +72,34 @@ def place_detail(place_id: str, lang: str = "ko", at: str | None = None):
     if not place:
         raise HTTPException(404, "place not found")
     return P.detail(place, _parse_at(at))
+
+
+class RecommendIn(BaseModel):
+    lat: float
+    lon: float
+    lang: Literal["ko", "en"] = "ko"
+    situation: Literal["quick_sit", "study", "warm_up"] | None = None
+    text: str | None = Field(default=None, max_length=200)
+    prefs: list[str] = []
+    at: str | None = Field(default=None, description="테스트용 시각, 예: 2026-12-02T14:00")
+
+    @model_validator(mode="after")
+    def one_input(self):
+        if bool(self.situation) == bool(self.text and self.text.strip()):
+            raise ValueError("situation 또는 text 중 하나만 보내 주세요")
+        return self
+
+
+@app.post("/v1/recommend")
+def post_recommend(body: RecommendIn):
+    prefs = _parse_prefs(",".join(body.prefs)) if body.prefs else ()
+    return recommend(
+        lat=body.lat, lon=body.lon, now=_parse_at(body.at) or datetime.now(P.KST),
+        search=P.nearby, gateway=get_gateway(), lang=body.lang,
+        situation=body.situation, text=body.text, prefs=prefs,
+    )
+
+
+@app.get("/metrics")
+def metrics():
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
