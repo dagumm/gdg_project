@@ -21,3 +21,6 @@ patches:
   - target: {kind: Job}
     patch: |-
       - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: IfNotPresent}
+  - target: {kind: CronJob}
+    patch: |-
+      - {op: add, path: /spec/jobTemplate/spec/template/spec/containers/0/imagePullPolicy, value: IfNotPresent}

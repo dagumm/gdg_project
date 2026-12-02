@@ -54,6 +54,8 @@ kubectl get pods -n free-seat -w          # db·api·redis Running, Job 2개 Com
 - 처음 1~2분은 DB가 뜨기 전이라 Job이 `Error`로 보이다가 자동 재시도로 `Completed`가 된다.
 - 코드를 바꾼 뒤: 이미지 다시 빌드 → `kubectl rollout restart deployment/api -n free-seat`
 - Job 다시 돌리기: `kubectl delete job load-places -n free-seat` → `kubectl apply -k infra/k8s/overlays/local`
+- 자동 갱신(CronJob): 한파특보 매시 5분, 공휴일 매일 04:10. 확인 `kubectl get cronjobs -n free-seat`
+- CronJob 바로 한 번 돌리기: `kubectl create job --from=cronjob/fetch-alerts alerts-now -n free-seat`
 - 전부 지우기: `kubectl delete namespace free-seat`
 
 ## mock
