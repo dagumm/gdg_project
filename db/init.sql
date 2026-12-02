@@ -35,3 +35,11 @@ CREATE TABLE IF NOT EXISTS holidays (
     name       TEXT NOT NULL,
     fetched_at TIMESTAMPTZ DEFAULT now()
 );
+
+-- 기상특보 상태(F-05). pipeline/fetch_alerts.py가 채운다
+CREATE TABLE IF NOT EXISTS weather_alerts (
+    key        TEXT PRIMARY KEY,
+    active     BOOLEAN NOT NULL,
+    detail     TEXT,
+    updated_at TIMESTAMPTZ DEFAULT now()
+);

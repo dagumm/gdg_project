@@ -58,7 +58,7 @@ def places_nearby(
 ):
     pref_list = _parse_prefs(prefs)
     cards = P.nearby(lat, lon, walk_min, _parse_at(at), include_all, pref_list)
-    return {"data_updated_at": DATA_UPDATED_AT, "places": cards}
+    return {"data_updated_at": DATA_UPDATED_AT, "cold_alert": P.cold_alert_active(), "places": cards}
 
 
 @app.get("/v1/places/{place_id}")

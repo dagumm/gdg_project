@@ -10,6 +10,7 @@ from functools import cache
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
 
+from .alerts import cold_alert_active
 from .holidays import get_holidays
 from .judge import DAYS, KST, _to_min, judge, night_check  # noqa: F401  (judge는 테스트에서 P.judge로 씀)
 from .prefs import matches_all
@@ -94,10 +95,11 @@ def to_card(place: dict, dist: float, status: str, closes_at: str | None, now: d
 def nearby(lat, lon, walk_min=5, now=None, include_all=False, prefs=()) -> list[dict]:
     now = now or datetime.now(KST)
     holidays = get_holidays()
+    cold = cold_alert_active()
     max_dist = walk_min * WALK_M_PER_MIN / DETOUR
     cards = []
     for p in find_within(lat, lon, max_dist):
-        status, closes_at = judge(p, now, holidays)
+        status, closes_at = judge(p, now, holidays, cold)
         if not include_all and status in ("closed", "check"):
             continue
         if prefs and not matches_all(prefs, p, status, closes_at, now):
@@ -116,7 +118,7 @@ def nearby(lat, lon, walk_min=5, now=None, include_all=False, prefs=()) -> list[
 
 def detail(place: dict, now=None) -> dict:
     now = now or datetime.now(KST)
-    status, closes_at = judge(place, now, get_holidays())
+    status, closes_at = judge(place, now, get_holidays(), cold_alert_active())
     card = to_card(place, 0, status, closes_at, now)
     card.pop("walk_min")
     card.update(
