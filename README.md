@@ -32,6 +32,25 @@ DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다
 - API 문서: http://localhost:8000/docs
 - 예시: http://localhost:8000/v1/places/nearby?lat=37.5863&lon=127.0292&at=2026-12-02T14:00
 
+## 쿠버네티스 (로컬, Docker Desktop)
+
+Docker Desktop 설정에서 Kubernetes를 켠 뒤:
+
+```bash
+docker compose down                       # compose와 같이 띄우지 않는다
+copy infra\k8s\overlays\local\secret.env.example infra\k8s\overlays\local\secret.env   # 값 채우기
+docker build -t free-seat-api:dev ./api
+docker build -t free-seat-pipeline:dev -f pipeline/Dockerfile .
+kubectl apply -k infra/k8s/overlays/local
+kubectl get pods -n free-seat -w          # db·api·redis Running, Job 2개 Completed
+```
+
+- 확인: http://localhost:8080/readyz
+- 처음 1~2분은 DB가 뜨기 전이라 Job이 `Error`로 보이다가 자동 재시도로 `Completed`가 된다.
+- 코드를 바꾼 뒤: 이미지 다시 빌드 → `kubectl rollout restart deployment/api -n free-seat`
+- Job 다시 돌리기: `kubectl delete job load-places -n free-seat` → `kubectl apply -k infra/k8s/overlays/local`
+- 전부 지우기: `kubectl delete namespace free-seat`
+
 ## mock
 
 | 파일 | 상황 |

@@ -1,0 +1,23 @@
+# Docker Desktop 쿠버네티스용. 적용: kubectl apply -k infra/k8s/overlays/local
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:   # 내 컴퓨터에서 빌드한 이미지를 그대로 쓴다
+  - {name: free-seat-api, newName: free-seat-api, newTag: dev}
+  - {name: free-seat-pipeline, newName: free-seat-pipeline, newTag: dev}
+secretGenerator:
+  - name: app-secrets
+    namespace: free-seat
+    envs: [secret.env]
+patches:
+  - target: {kind: Service, name: api}
+    patch: |-
+      - {op: replace, path: /spec/type, value: LoadBalancer}
+      - {op: replace, path: /spec/ports/0/port, value: 8080}
+  - target: {kind: Deployment, name: api}
+    patch: |-
+      - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: IfNotPresent}
+  - target: {kind: Job}
+    patch: |-
+      - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: IfNotPresent}

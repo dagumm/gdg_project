@@ -1,0 +1,40 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: {app: api}
+  ports: [{port: 80, targetPort: 8000}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: api}
+  template:
+    metadata:
+      labels: {app: api}
+    spec:
+      containers:
+        - name: api
+          image: free-seat-api
+          ports: [{containerPort: 8000}]
+          env:
+            - name: DATABASE_URL
+              valueFrom: {secretKeyRef: {name: app-secrets, key: DATABASE_URL}}
+            - {name: REDIS_URL, value: "redis://redis:6379/0"}
+            - name: OPENAI_API_KEY
+              valueFrom: {secretKeyRef: {name: app-secrets, key: OPENAI_API_KEY, optional: true}}
+          readinessProbe:   # DB까지 붙어야 트래픽을 받는다
+            httpGet: {path: /readyz, port: 8000}
+            periodSeconds: 5
+          livenessProbe:    # 프로세스가 멈추면 재시작
+            httpGet: {path: /healthz, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 256Mi}
