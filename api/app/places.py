@@ -40,6 +40,13 @@ def count_places() -> int:
         return conn.execute("SELECT count(*) AS n FROM places").fetchone()["n"]
 
 
+def data_updated_at() -> str | None:
+    """장소 데이터가 마지막으로 갱신된 시각(한국 시간)."""
+    with pool().connection() as conn:
+        ts = conn.execute("SELECT max(updated_at) AS t FROM places").fetchone()["t"]
+    return ts.astimezone(KST).isoformat(timespec="seconds") if ts else None
+
+
 def get_place(place_id: str) -> dict | None:
     with pool().connection() as conn:
         return conn.execute(f"SELECT {PLACE_COLUMNS} FROM places WHERE id = %s", (place_id,)).fetchone()

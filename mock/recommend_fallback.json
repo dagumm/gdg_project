@@ -1,0 +1,28 @@
+{
+  "conditions": {
+    "indoor": true,
+    "needs": [
+      "heating"
+    ]
+  },
+  "fallback": true,
+  "places": [
+    {
+      "id": "clim-285",
+      "name": "KT매장 안암동 안암역점",
+      "name_en": null,
+      "category": "climate_shelter",
+      "indoor": true,
+      "lat": 37.5864404,
+      "lon": 127.0296286,
+      "walk_min": 1,
+      "status": "open",
+      "closes_at": "20:00",
+      "hours_confidence": "weekend_unverified",
+      "access": "anyone",
+      "amenities": [],
+      "night_check": false
+    }
+  ],
+  "alternative": null
+}

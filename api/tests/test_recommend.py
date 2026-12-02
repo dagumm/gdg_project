@@ -115,3 +115,9 @@ def test_wants_does_not_include_needs():
     from app.recommend import BUTTONS, _explain_input
     data = _explain_input(CARDS[:1], BUTTONS["warm_up"], "ko")
     assert "needs" not in data["wants"]
+
+
+def test_unclear_access_not_recommended():
+    unclear = dict(CARDS[1], id="small-lib", access="check", walk_min=1)
+    r = recommend(lat=0, lon=0, now=NOW, search=lambda *a: [unclear, dict(CARDS[1])], gateway=gw(reasons_for("lib-1")), situation="study")
+    assert [p["id"] for p in r["places"]] == ["lib-1"]

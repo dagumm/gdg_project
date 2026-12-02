@@ -34,6 +34,8 @@ def guess_button(text: str) -> str:
 
 
 def _fits(card: dict, cond: Conditions, now: datetime) -> bool:
+    if card.get("access") == "check":  # 이용 대상이 불확실한 곳(작은도서관 등)은 추천하지 않는다
+        return False
     if cond.indoor and not card["indoor"]:
         return False
     if cond.quiet and card["category"] != "library":
