@@ -1,0 +1,13 @@
+{
+  "conditions": {
+    "indoor": true,
+    "quiet": true,
+    "stay_minutes": 120,
+    "language": "en"
+  },
+  "fallback": false,
+  "places": [],
+  "alternative": {
+    "walk_min": 10
+  }
+}

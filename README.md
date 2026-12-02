@@ -37,6 +37,16 @@ DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다
 - API 문서: http://localhost:8000/docs
 - 예시: http://localhost:8000/v1/places/nearby?lat=37.5863&lon=127.0292&at=2026-12-02T14:00
 
+## API
+
+| 메서드·경로 | 기능 | 설명 |
+|---|---|---|
+| `GET /v1/places/nearby` | F-02 | `lat`, `lon`, `walk_min`(기본 5), `prefs`(indoor,quiet,backrest,long_stay), `at`(테스트용 시각). 응답에 `cold_alert`(한파특보 발효 여부) 포함 |
+| `GET /v1/places/{id}` | F-04 | 장소 상세, 원문 운영시간, `source_info`(출처·수집일) |
+| `POST /v1/recommend` | F-03 | `situation`(quick_sit·study·warm_up) 또는 `text`(200자 이하) 중 하나. 장소 3곳과 `reason`, LLM 실패 시 `fallback: true`, 결과 0건이면 `alternative` |
+| `GET /metrics` | F-10·F-12 | Prometheus 메트릭(LLM 호출·지연·토큰·추정 비용·캐시·폴백) |
+| `GET /healthz`, `/readyz` | 운영 | 프로세스 살아 있음 / DB까지 준비됨 |
+
 ## 쿠버네티스 (로컬, Docker Desktop)
 
 Docker Desktop 설정에서 Kubernetes를 켠 뒤:
@@ -66,6 +76,9 @@ kubectl get pods -n free-seat -w          # db·api·redis Running, Job 2개 Com
 | `nearby_hoegi_wed1400_10min.json` | 회기역, 수요일 14시, 도보 10분 |
 | `nearby_empty_hoegi_wed1900.json` | 결과 0건 화면용 |
 | `place_detail_example.json` | 장소 상세 |
+| `recommend_warm_up_anam.json` | AI 추천(몸 녹이기) |
+| `recommend_fallback.json` | AI 추천 실패 시: 이유 없이 결과만 |
+| `recommend_empty.json` | AI 추천 0건: 도보 10분 대안 |
 
 ## 작업 규칙
 

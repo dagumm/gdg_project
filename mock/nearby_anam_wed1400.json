@@ -1,5 +1,6 @@
 {
   "data_updated_at": "2026-11-27T04:00:00+09:00",
+  "cold_alert": false,
   "places": [
     {
       "id": "clim-285",
