@@ -63,5 +63,13 @@
   "source": "seoul_climate_shelter",
   "notes": "KT · 주말 운영 여부 확인 필요",
   "night_check": false,
-  "capacity": null
+  "capacity": null,
+  "source_info": {
+    "id": "seoul_climate_shelter",
+    "name": "서울시 기후동행쉼터",
+    "name_en": "Seoul climate shelters",
+    "url": "https://data.seoul.go.kr",
+    "license": "공공누리",
+    "collected_at": "2026-11-27"
+  }
 }
