@@ -1724,7 +1724,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울시 동대문구 고산자로36길 3, 신관2층",
-    "access": "check",
+    "access": "anyone",
     "hours": null,
     "hours_confidence": "unknown",
     "closed_rule": "매월 2·4주 일요일",
@@ -1736,8 +1736,8 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "nan / 휴관: nan",
-    "notes": "휴관 매월 2·4주 일요일, 대출 화~토 12~16시(비공식 출처). 열람 시간 미확인",
-    "checked_at": "2026-12-02",
+    "notes": "구 운영 완전 개방형 작은도서관(서울신문 2018-04-13). 휴관 매월 2·4주 일요일, 대출 화~토 12~16시(비공식 출처)",
+    "checked_at": "2026-12-03",
     "norm_method": "desk",
     "name_en": "Gyeongdong 1960 Small Library"
    }
@@ -2168,7 +2168,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 안암로6 대광고 60주년 기념관 대광고 60주년 기념관 1층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [],
      "tue": [
@@ -2218,8 +2218,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 10:30~20:30, 주말 : 10:30~18:00 / 휴관: 매주 월요일",
-    "notes": "",
-    "name_en": "Nadeulmok Family Library"
+    "notes": "누구나 이용 확인: 동대문구 안내 도서관 시설 목록(ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Nadeulmok Family Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -2313,7 +2315,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 사가정로 30 답십리1동 주민세터 3층 ",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -2368,8 +2370,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 10:00~17:00 / 휴관: 법정공휴일",
-    "notes": "",
-    "name_en": "Dapsimni 1-dong Areumdeuri Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Dapsimni 1-dong Areumdeuri Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -2388,7 +2392,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 한천로11길 18 답십리2동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -2433,8 +2437,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 휴관일 / 휴관: 토,일,공휴일",
-    "notes": "",
-    "name_en": "Dapsimni 2-dong Mindeulle Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Dapsimni 2-dong Mindeulle Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -3243,7 +3249,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 외대역동로 114-1 이문1동주민센터 3층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -3288,8 +3294,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 10:00~17:00 / 휴관: 토,일,공휴일",
-    "notes": "",
-    "name_en": "Imun 1-dong Kkumkkuneun Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Imun 1-dong Kkumkkuneun Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -3308,7 +3316,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 신이문로27-5 이문2동주민센터 1층 ",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -3353,8 +3361,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 휴관일 / 휴관: 토,일.공휴일",
-    "notes": "",
-    "name_en": "Imun 2-dong Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Imun 2-dong Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -3578,7 +3588,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 장한로26가길 113 장안1동자치회관 지층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -3623,8 +3633,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~17:00, 주말 : 휴관일 / 휴관: 토,일요일",
-    "notes": "",
-    "name_en": "Jangan 1-dong Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Jangan 1-dong Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -3718,7 +3730,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 사가정로 64  성우스타팰리스 101동",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -3773,8 +3785,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 10:00~16:00 / 휴관: 법정공휴일",
-    "notes": "",
-    "name_en": "Jangan Maru Small Library"
+    "notes": "누구나 이용 확인: 동대문구가 상가 공간을 기부채납받아 조성한 구립 작은도서관(서울신문 2019-03-20)",
+    "name_en": "Jangan Maru Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -3793,7 +3807,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 사가정로 137 전농2동주민센터 3층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -3838,8 +3852,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~19:00, 주말 : 10:00~18:00 / 휴관: 토,일,공휴일",
-    "notes": "",
-    "name_en": "Jeonnong 2-dong Tteurak Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Jeonnong 2-dong Tteurak Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -3988,7 +4004,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 외대역동로6길 3 휘경1동주민센터 3층 주",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [],
      "tue": [
@@ -4038,8 +4054,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~19:00, 주말 : 10:00~19:00 / 휴관: 월요일, 공휴일",
-    "notes": "",
-    "name_en": "Hwigyeong 1-dong Saessakmaru Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Hwigyeong 1-dong Saessakmaru Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -4058,7 +4076,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 동대문구 한천로 329 휘경2동주민센터 4층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -4103,8 +4121,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 10:00~18:00 / 휴관: 토,일,공휴일",
-    "notes": "",
-    "name_en": "Hwigyeong 2-dong Kkumbitnuri Small Library"
+    "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
+    "name_en": "Hwigyeong 2-dong Kkumbitnuri Small Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -4323,7 +4343,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 삼양로2길 70 길음2동주민센터",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -4368,8 +4388,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 11:00~17:00 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Gireum 2-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Gireum 2-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -4718,7 +4740,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 흥천사길 7 돈암2동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -4763,8 +4785,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~16:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Donam 2-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Donam 2-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -4988,7 +5012,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 안암로3길 35 보문동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -5033,8 +5057,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~17:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Bomun-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Bomun-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -5208,7 +5234,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 서경로 94-1(정릉동) ",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [],
      "tue": [
@@ -5253,8 +5279,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 / 일요일을 제외한 법정공휴일",
-    "notes": "",
-    "name_en": "Seogyeong-ro Kkummaru Library"
+    "notes": "누구나 이용 확인: 성북구립도서관(성북u-도서관 통합 대상)",
+    "name_en": "Seogyeong-ro Kkummaru Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -5273,7 +5301,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 화랑로 296 석관동주민센터 3층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -5318,8 +5346,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 9:00~18:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Seokgwan-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Seokgwan-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -5423,7 +5453,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 성북로 37 성북동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -5468,8 +5498,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Seongbuk-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Seongbuk-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -5553,7 +5585,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울 성북구 삼선교로16길59",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [],
      "tue": [
@@ -5603,8 +5635,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "화~일 9:00~18:00 / 휴관: 매주 월요일 및 법정공휴일",
-    "notes": "",
-    "name_en": "Seongbuk Children and Youth Library"
+    "notes": "누구나 이용 확인: 성북구립. 어린이·청소년 특화지만 지역주민 누구나 이용(내 손안에 서울 2025-08-18)",
+    "name_en": "Seongbuk Children and Youth Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -5853,7 +5887,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 고려대로 16(안암동2가) 안암동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -5898,8 +5932,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~17:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Anam-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Anam-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -6003,7 +6039,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 화랑로13가길 110-10 (하월곡동)",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [],
      "tue": [
@@ -6053,8 +6089,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "화~일 : 09:00~18:00 / 휴관: 월요일, 법정공휴일",
-    "notes": "",
-    "name_en": "Odong Forest Library"
+    "notes": "누구나 이용 확인: 성북구 16번째 구립도서관(공원 안 숲속도서관)",
+    "name_en": "Odong Forest Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -6158,7 +6196,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 오패산로 96 월곡1동주민센터",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -6203,8 +6241,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~17:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Wolgok 1-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Wolgok 1-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -6508,7 +6548,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 장위로 61 장위1동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -6553,8 +6593,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~17:00 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Jangwi 1-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Jangwi 1-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -6638,7 +6680,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 정릉로38마길 33 정릉1동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -6683,8 +6725,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~17:00, 주말 : 휴관일 / 휴관: 토요일,일요일,법정공휴일",
-    "notes": "",
-    "name_en": "Jeongneung 1-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Jeongneung 1-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
@@ -6703,7 +6747,7 @@
     "category": "library",
     "indoor": true,
     "address": "서울특별시 성북구 보국문로 106-1 정릉4동주민센터 2층",
-    "access": "check",
+    "access": "anyone",
     "hours": {
      "mon": [
       [
@@ -6748,8 +6792,10 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~15:00, 주말 : 휴관일 / 휴관: 토,일,법정공휴일",
-    "notes": "",
-    "name_en": "Jeongneung 4-dong Saemaeul Library"
+    "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
+    "name_en": "Jeongneung 4-dong Saemaeul Library",
+    "checked_at": "2026-12-03",
+    "norm_method": "desk"
    }
   },
   {
