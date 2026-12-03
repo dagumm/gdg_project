@@ -1,0 +1,10 @@
+{
+  "events": [
+    {"name": "app_open", "session_id": "3f9c2a7e-5b1d-4c8e-9a20-1d7e6b4f0c11", "lang": "ko", "geo": "granted"},
+    {"name": "results_shown", "session_id": "3f9c2a7e-5b1d-4c8e-9a20-1d7e6b4f0c11", "screen": "home", "count": 16, "ms": 820},
+    {"name": "situation_click", "session_id": "3f9c2a7e-5b1d-4c8e-9a20-1d7e6b4f0c11", "situation": "warm_up", "fallback": false},
+    {"name": "card_open", "session_id": "3f9c2a7e-5b1d-4c8e-9a20-1d7e6b4f0c11", "place_id": "clim-285", "rank": 1},
+    {"name": "navigate_click", "session_id": "3f9c2a7e-5b1d-4c8e-9a20-1d7e6b4f0c11", "place_id": "clim-285", "map_app": "kakao"},
+    {"name": "empty_result", "session_id": "3f9c2a7e-5b1d-4c8e-9a20-1d7e6b4f0c11", "screen": "home", "lat": 37.5901, "lon": 127.0456}
+  ]
+}

@@ -36,3 +36,17 @@ def test_judge_open_closing_closed():
 
 def test_detail_404():
     assert client.get("/v1/places/nope").status_code == 404
+
+
+def test_events_saved_to_db():
+    with P.pool().connection() as conn:
+        before = conn.execute("SELECT count(*) AS n FROM events").fetchone()["n"]
+    r = client.post("/v1/events", json={"events": [
+        {"name": "card_open", "session_id": "test-db-0001", "place_id": "lib-58", "rank": 2},
+    ]})
+    assert r.status_code == 202
+    with P.pool().connection() as conn:
+        row = conn.execute("SELECT * FROM events ORDER BY id DESC LIMIT 1").fetchone()
+        after = conn.execute("SELECT count(*) AS n FROM events").fetchone()["n"]
+    assert after == before + 1
+    assert row["name"] == "card_open" and row["props"] == {"rank": 2}
