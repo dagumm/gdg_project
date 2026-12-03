@@ -44,6 +44,7 @@ DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다
 | `GET /v1/places/nearby` | F-02 | `lat`, `lon`, `walk_min`(기본 5), `prefs`(indoor,quiet,backrest,long_stay), `at`(테스트용 시각). 응답에 `cold_alert`(한파특보 발효 여부) 포함 |
 | `GET /v1/places/{id}` | F-04 | 장소 상세, 원문 운영시간, `source_info`(출처·수집일) |
 | `POST /v1/recommend` | F-03 | `situation`(quick_sit·study·warm_up) 또는 `text`(200자 이하) 중 하나. 장소 3곳과 `reason`, LLM 실패 시 `fallback: true`, 결과 0건이면 `alternative` |
+| `POST /v1/events` | F-09 | 사용자 행동 기록. `{"events": [...]}` 최대 20개. 이름은 기능 명세서 6개만: `app_open`(lang, geo)·`results_shown`(screen, count, ms)·`empty_result`(screen, lat, lon → 250m 격자로만 저장)·`situation_click`(situation, fallback)·`card_open`(place_id, rank)·`navigate_click`(place_id, map_app). 202 `{accepted}`, DB 오류면 503 |
 | `GET /metrics` | F-10·F-12 | Prometheus 메트릭(LLM 호출·지연·토큰·추정 비용·캐시·폴백) |
 | `GET /healthz`, `/readyz` | 운영 | 프로세스 살아 있음 / DB까지 준비됨 |
 

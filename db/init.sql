@@ -43,3 +43,14 @@ CREATE TABLE IF NOT EXISTS weather_alerts (
     detail     TEXT,
     updated_at TIMESTAMPTZ DEFAULT now()
 );
+
+-- 이벤트 로그(F-09). POST /v1/events가 채운다. 좌표·입력 글자·IP는 저장하지 않는다
+CREATE TABLE IF NOT EXISTS events (
+    id         BIGSERIAL PRIMARY KEY,
+    name       TEXT NOT NULL,
+    session_id TEXT NOT NULL,
+    place_id   TEXT,
+    props      JSONB DEFAULT '{}',
+    created_at TIMESTAMPTZ DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS events_name_time_idx ON events (name, created_at);

@@ -1,11 +1,12 @@
 from datetime import datetime
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field, model_validator
 
+from . import events as E
 from . import places as P
 from .llm import get_gateway
 from .prefs import PREFS
@@ -95,6 +96,18 @@ def post_recommend(body: RecommendIn):
         search=P.nearby, gateway=get_gateway(), lang=body.lang,
         situation=body.situation, text=body.text, prefs=prefs,
     )
+
+
+def get_event_store():
+    return lambda events: E.save(P.pool(), events)
+
+
+@app.post("/v1/events", status_code=202)
+def post_events(body: E.EventsIn, response: Response, store=Depends(get_event_store)):
+    if not E.record(body.events, store):
+        response.status_code = 503
+        return {"accepted": 0}
+    return {"accepted": len(body.events)}
 
 
 @app.get("/metrics")
