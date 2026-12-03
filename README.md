@@ -35,7 +35,11 @@ python pipeline/fetch_alerts.py
 docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/translate_names.py
 ```
 
-DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다. 스키마가 바뀌면 `docker compose down -v`로 볼륨을 지우고 다시 올린 뒤 데이터를 넣는다.
+DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 자동으로 적용된다. 테이블이 추가되면 아래 한 줄로 반영한다(`CREATE TABLE IF NOT EXISTS`라 기존 데이터는 그대로다).
+
+```bash
+docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/load_places.py --init
+```
 
 - API 문서: http://localhost:8000/docs
 - 예시: http://localhost:8000/v1/places/nearby?lat=37.5863&lon=127.0292&at=2026-12-02T14:00

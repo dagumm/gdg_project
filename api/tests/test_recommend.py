@@ -121,3 +121,12 @@ def test_unclear_access_not_recommended():
     unclear = dict(CARDS[1], id="small-lib", access="check", walk_min=1)
     r = recommend(lat=0, lon=0, now=NOW, search=lambda *a: [unclear, dict(CARDS[1])], gateway=gw(reasons_for("lib-1")), situation="study")
     assert [p["id"] for p in r["places"]] == ["lib-1"]
+
+
+def test_explain_input_uses_english_name_for_en():
+    from app.llm.schemas import Conditions
+    from app.recommend import _explain_input
+    card = {"id": "clim-285", "name": "KT매장 안암동 안암역점", "name_en": "KT Store Anam Station Branch",
+            "category": "climate_shelter", "indoor": True, "walk_min": 1, "status": "open", "closes_at": "20:00"}
+    assert _explain_input([card], Conditions(), "en")["places"][0]["name"] == "KT Store Anam Station Branch"
+    assert _explain_input([card], Conditions(), "ko")["places"][0]["name"] == "KT매장 안암동 안암역점"

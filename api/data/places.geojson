@@ -1725,8 +1725,51 @@
     "indoor": true,
     "address": "서울시 동대문구 고산자로36길 3, 신관2층",
     "access": "anyone",
-    "hours": null,
-    "hours_confidence": "unknown",
+    "hours": {
+     "mon": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ],
+     "tue": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ],
+     "wed": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ],
+     "thu": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ],
+     "fri": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ],
+     "sat": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ],
+     "sun": [
+      [
+       "09:00",
+       "18:00"
+      ]
+     ]
+    },
+    "hours_confidence": "type_default",
     "closed_rule": "매월 2·4주 일요일",
     "holiday_closed": false,
     "cold_alert_hours": null,
@@ -1736,7 +1779,7 @@
     "capacity": null,
     "source": "seoul_library",
     "raw_hours": "nan / 휴관: nan",
-    "notes": "구 운영 완전 개방형 작은도서관(서울신문 2018-04-13). 휴관 매월 2·4주 일요일, 대출 화~토 12~16시(비공식 출처)",
+    "notes": "구 운영 완전 개방형 작은도서관. 운영 09~18시(서울신문 2018-04-13, 최신 확인 필요). 휴관 매월 2·4주 일요일, 대출 화~토 12~16시(비공식 출처)",
     "checked_at": "2026-12-03",
     "norm_method": "desk",
     "name_en": "Gyeongdong 1960 Small Library"

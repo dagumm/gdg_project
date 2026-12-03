@@ -5,7 +5,7 @@
     {
       "id": "cold-295",
       "name": "회기동주민센터",
-      "name_en": null,
+      "name_en": "Hoegi-dong Community Service Center",
       "category": "public_office",
       "indoor": true,
       "lat": 37.590799,
@@ -21,7 +21,7 @@
     {
       "id": "lib-1406",
       "name": "휘경어린이도서관",
-      "name_en": null,
+      "name_en": "Hwigyeong Children's Library",
       "category": "library",
       "indoor": true,
       "lat": 37.5886854,
@@ -30,14 +30,14 @@
       "status": "open",
       "closes_at": "18:00",
       "hours_confidence": "data",
-      "access": "anyone",
+      "access": "check",
       "amenities": [],
       "night_check": false
     },
     {
       "id": "lib-1079",
       "name": "꿈마루도서관",
-      "name_en": null,
+      "name_en": "Kkummaru Library",
       "category": "library",
       "indoor": true,
       "lat": 37.5923113,
@@ -53,7 +53,7 @@
     {
       "id": "lib-432",
       "name": "다양한문화가모이는어린이도서관모두",
-      "name_en": null,
+      "name_en": "Modu Children's Library",
       "category": "library",
       "indoor": true,
       "lat": 37.5940097,
@@ -69,7 +69,7 @@
     {
       "id": "osm-way-1061424901",
       "name": "정자",
-      "name_en": null,
+      "name_en": "Gazebo",
       "category": "gazebo",
       "indoor": false,
       "lat": 37.5867619,
