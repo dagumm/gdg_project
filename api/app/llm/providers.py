@@ -16,7 +16,8 @@ class Provider:
     name = "base"
     model = ""
 
-    def complete(self, system: str, user: str, schema_name: str, schema: dict, timeout: float) -> Completion:
+    def complete(self, system: str, user: str, schema_name: str, schema: dict, timeout: float,
+                 max_tokens: int = 400) -> Completion:
         raise NotImplementedError
 
 
@@ -26,13 +27,13 @@ class OpenAICompatible(Provider):
     def __init__(self, model: str, api_key: str | None, base_url: str = "https://api.openai.com/v1", name: str = "openai"):
         self.model, self.api_key, self.base_url, self.name = model, api_key, base_url.rstrip("/"), name
 
-    def complete(self, system, user, schema_name, schema, timeout):
+    def complete(self, system, user, schema_name, schema, timeout, max_tokens=400):
         headers = {"Authorization": f"Bearer {self.api_key}"} if self.api_key else {}
         body = {
             "model": self.model,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "response_format": {"type": "json_schema", "json_schema": {"name": schema_name, "schema": schema, "strict": True}},
-            "max_completion_tokens": 400,
+            "max_completion_tokens": max_tokens,
         }
         r = httpx.post(f"{self.base_url}/chat/completions", json=body, headers=headers, timeout=timeout)
         r.raise_for_status()
@@ -51,7 +52,7 @@ class Fake(Provider):
     def __init__(self, outputs: list, name: str = "fake"):
         self.outputs, self.name, self.model, self.calls = list(outputs), name, name, 0
 
-    def complete(self, system, user, schema_name, schema, timeout):
+    def complete(self, system, user, schema_name, schema, timeout, max_tokens=400):
         self.calls += 1
         out = self.outputs.pop(0) if self.outputs else Exception("no output")
         if isinstance(out, Exception):

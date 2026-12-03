@@ -30,6 +30,9 @@ python pipeline/fetch_holidays.py
 
 # 한파특보(기상특보 API). 3주차에 CronJob으로 1시간마다 돌린다
 python pipeline/fetch_alerts.py
+
+# 영어 장소명(F-08, .env의 OPENAI_API_KEY 사용). 장소가 늘었을 때만. 결과는 pipeline/name_en.json에서 고칠 수 있다
+docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/translate_names.py
 ```
 
 DB 스키마(`db/init.sql`)는 볼륨이 처음 만들어질 때만 적용된다. 스키마가 바뀌면 `docker compose down -v`로 볼륨을 지우고 다시 올린 뒤 데이터를 넣는다.

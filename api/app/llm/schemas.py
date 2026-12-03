@@ -27,6 +27,19 @@ class Explanations(BaseModel):
     reasons: list[Reason]
 
 
+class NameItem(BaseModel):
+    """F-08 장소명 번역 한 건."""
+
+    model_config = ConfigDict(extra="forbid")
+    ko: str
+    en: str = Field(max_length=80)
+
+
+class NameTranslations(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    items: list[NameItem]
+
+
 def json_schema(model: type[BaseModel]) -> dict:
     """OpenAI 구조화 출력(strict)용 스키마: 모든 필드 required, 선택 필드는 null 허용."""
 
