@@ -14,6 +14,7 @@
 """
 import hashlib
 import json
+import logging
 import os
 import time
 from datetime import date
@@ -25,13 +26,22 @@ from pydantic import BaseModel, ValidationError
 from . import metrics as M
 from .cache import Cache
 from .providers import OpenAICompatible, Provider
-from .schemas import Conditions, Explanations, json_schema
+from .schemas import Conditions, Explanations, NameTranslations, json_schema
 
+log = logging.getLogger(__name__)
 PROMPTS = Path(__file__).parent / "prompts"
 TASKS = {
     "conditions": {"prompt": "conditions_v1", "schema": Conditions, "ttl": 7 * 24 * 3600},
     "explain": {"prompt": "explain_v2", "schema": Explanations, "ttl": 10 * 60},
+    "translate_names": {"prompt": "translate_names_v1", "schema": NameTranslations, "ttl": 30 * 24 * 3600,
+                        "max_tokens": 3000},
 }
+
+
+def _brief(e: Exception) -> str:
+    """로그용 짧은 오류 설명. 키 같은 비밀값이 담길 수 있는 요청 내용은 넣지 않는다."""
+    status = getattr(getattr(e, "response", None), "status_code", None)
+    return f"{type(e).__name__}" + (f" HTTP {status}" if status else "") + f": {str(e)[:150]}"
 
 
 class LLMUnavailable(Exception):
@@ -70,8 +80,9 @@ class Gateway:
         for p in self.providers:
             t0 = time.perf_counter()
             try:
-                out = p.complete(system, user, task, schema, self.timeout)
-            except Exception:
+                out = p.complete(system, user, task, schema, self.timeout, cfg.get("max_tokens", 400))
+            except Exception as e:
+                log.warning("LLM 호출 실패 task=%s model=%s: %s", task, p.model, _brief(e))
                 M.REQUESTS.labels(task, p.model, "error").inc()
                 continue
             finally:
@@ -82,7 +93,8 @@ class Gateway:
             self.cache.incr(budget_key, out.tokens_in + out.tokens_out, ttl=2 * 24 * 3600)
             try:
                 result = model_cls.model_validate(json.loads(out.text))
-            except (ValueError, ValidationError):
+            except (ValueError, ValidationError) as e:
+                log.warning("LLM 응답 검증 실패 task=%s model=%s tokens_out=%s: %s", task, p.model, out.tokens_out, _brief(e))
                 M.SCHEMA_FAILS.labels(task, p.model).inc()
                 M.REQUESTS.labels(task, p.model, "invalid").inc()
                 continue

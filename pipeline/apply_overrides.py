@@ -5,6 +5,7 @@
 
 사용:
   python pipeline/apply_overrides.py
+  python pipeline/translate_names.py --apply-only   # 추가한 장소에 영어 이름 다시 채우기
   python pipeline/load_places.py      # DB에 반영
 """
 import json
