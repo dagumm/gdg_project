@@ -54,7 +54,13 @@ def _fits(card: dict, cond: Conditions, now: datetime) -> bool:
 def _explain_input(cards: list[dict], cond: Conditions, lang: str) -> dict:
     keep = ("id", "name", "category", "indoor", "walk_min", "status", "closes_at")
     wants = cond.model_dump(exclude_none=True, exclude={"needs", "language"})  # 요구 사항을 장소 특징처럼 쓰지 않게
-    return {"lang": lang, "wants": wants, "places": [{k: c[k] for k in keep} for c in cards]}
+    places = []
+    for c in cards:
+        item = {k: c[k] for k in keep}
+        if lang == "en" and c.get("name_en"):
+            item["name"] = c["name_en"]  # 영어 이유 문장에 한글 이름이 섞이지 않게
+        places.append(item)
+    return {"lang": lang, "wants": wants, "places": places}
 
 
 # 장소 데이터에 없는 특징. 이유에 나오면 LLM 문장 대신 규칙 문장을 쓴다
