@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from . import events as E
 from . import places as P
+from .http_metrics import HttpMetrics
 from .llm import get_gateway
 from .prefs import PREFS
 from .recommend import recommend
@@ -21,6 +22,7 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(HttpMetrics)  # 요청 수·응답 시간(F-12)
 
 def _parse_at(at: str | None) -> datetime | None:
     if not at:
