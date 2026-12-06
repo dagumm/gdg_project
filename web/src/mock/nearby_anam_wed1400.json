@@ -1,10 +1,11 @@
 {
   "data_updated_at": "2026-11-27T04:00:00+09:00",
+  "cold_alert": false,
   "places": [
     {
       "id": "clim-285",
       "name": "KT매장 안암동 안암역점",
-      "name_en": null,
+      "name_en": "KT Store Anam Station Branch",
       "category": "climate_shelter",
       "indoor": true,
       "lat": 37.5864404,
@@ -20,7 +21,7 @@
     {
       "id": "osm-node-7847028958",
       "name": "정자",
-      "name_en": null,
+      "name_en": "Gazebo",
       "category": "gazebo",
       "indoor": false,
       "lat": 37.5851642,
@@ -36,7 +37,7 @@
     {
       "id": "osm-node-8023649805",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5850746,
@@ -52,7 +53,7 @@
     {
       "id": "osm-node-8023649806",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5850608,
@@ -68,7 +69,7 @@
     {
       "id": "osm-node-8023649807",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5850427,
@@ -84,7 +85,7 @@
     {
       "id": "osm-node-7847028947",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.587344,
@@ -100,7 +101,7 @@
     {
       "id": "osm-node-7847028948",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5874133,
@@ -116,7 +117,7 @@
     {
       "id": "osm-node-7847028949",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5874726,
@@ -132,7 +133,7 @@
     {
       "id": "osm-node-7847028950",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5875492,
@@ -148,7 +149,7 @@
     {
       "id": "osm-node-7847028951",
       "name": "피크닉 테이블",
-      "name_en": null,
+      "name_en": "Picnic table",
       "category": "picnic_table",
       "indoor": false,
       "lat": 37.5876086,
@@ -164,7 +165,7 @@
     {
       "id": "osm-node-8023649814",
       "name": "벤치",
-      "name_en": null,
+      "name_en": "Bench",
       "category": "bench",
       "indoor": false,
       "lat": 37.5850335,
@@ -180,7 +181,7 @@
     {
       "id": "osm-node-8023649815",
       "name": "벤치",
-      "name_en": null,
+      "name_en": "Bench",
       "category": "bench",
       "indoor": false,
       "lat": 37.5849615,
@@ -196,7 +197,7 @@
     {
       "id": "osm-node-8023649816",
       "name": "벤치",
-      "name_en": null,
+      "name_en": "Bench",
       "category": "bench",
       "indoor": false,
       "lat": 37.5848951,
@@ -212,7 +213,7 @@
     {
       "id": "osm-node-8023649817",
       "name": "벤치",
-      "name_en": null,
+      "name_en": "Bench",
       "category": "bench",
       "indoor": false,
       "lat": 37.5848528,
@@ -228,7 +229,7 @@
     {
       "id": "osm-node-8023649818",
       "name": "벤치",
-      "name_en": null,
+      "name_en": "Bench",
       "category": "bench",
       "indoor": false,
       "lat": 37.5848754,
@@ -244,7 +245,7 @@
     {
       "id": "osm-node-8023649819",
       "name": "벤치",
-      "name_en": null,
+      "name_en": "Bench",
       "category": "bench",
       "indoor": false,
       "lat": 37.5849177,
