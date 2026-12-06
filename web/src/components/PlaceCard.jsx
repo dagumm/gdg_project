@@ -26,10 +26,7 @@ export default function PlaceCard({ place, lang = 'ko', onClick }) {
         도보 {place.walk_min}분 · {statusText(place, lang)}
       </div>
 
-      {/* TODO(채영): 실내/실외 표시하기
-          place.indoor 가 true 면 '실내', false 면 '실외' 글자를 보여주면 돼.
-          힌트: {place.indoor ? '실내' : '실외'} */}
-            <span>{place.indoor ? '실내' : '실외'}</span>
+      <div>{place.indoor ? '실내' : '실외'}</div>
     </button>
   )
 }
