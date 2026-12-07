@@ -12,6 +12,7 @@ from . import places as P
 from .http_metrics import HttpMetrics
 from .llm import get_gateway
 from .prefs import PREFS
+from .ratelimit import limit
 from .recommend import recommend
 
 app = FastAPI(title="Free Seat API", version="0.1.0")
@@ -53,7 +54,7 @@ def readyz():
     return {"ok": True, "places": P.count_places()}
 
 
-@app.get("/v1/places/nearby")
+@app.get("/v1/places/nearby", dependencies=[Depends(limit("places", "RATE_DEFAULT", 60))])
 def places_nearby(
     lat: float,
     lon: float,
@@ -68,7 +69,7 @@ def places_nearby(
     return {"data_updated_at": P.data_updated_at(), "cold_alert": P.cold_alert_active(), "places": cards}
 
 
-@app.get("/v1/places/{place_id}")
+@app.get("/v1/places/{place_id}", dependencies=[Depends(limit("detail", "RATE_DEFAULT", 60))])
 def place_detail(place_id: str, lang: str = "ko", at: str | None = None):
     place = P.get_place(place_id)
     if not place:
@@ -92,7 +93,7 @@ class RecommendIn(BaseModel):
         return self
 
 
-@app.post("/v1/recommend")
+@app.post("/v1/recommend", dependencies=[Depends(limit("recommend", "RATE_RECOMMEND", 10))])
 def post_recommend(body: RecommendIn):
     prefs = _parse_prefs(",".join(body.prefs)) if body.prefs else ()
     return recommend(
@@ -106,7 +107,7 @@ def get_event_store():
     return lambda events: E.save(P.pool(), events)
 
 
-@app.post("/v1/events", status_code=202)
+@app.post("/v1/events", status_code=202, dependencies=[Depends(limit("events", "RATE_DEFAULT", 60))])
 def post_events(body: E.EventsIn, response: Response, store=Depends(get_event_store)):
     if not E.record(body.events, store):
         response.status_code = 503
