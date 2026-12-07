@@ -1,0 +1,15 @@
+# k3s에 기본으로 들어 있는 Traefik이 80번 포트로 받아 API로 넘긴다.
+# /v1(API)과 /healthz만 밖에 연다. /metrics는 열지 않는다(내부 Prometheus만 사용).
+# HTTPS는 12/10~12/13 웹앱 배포 때 추가.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: api
+  namespace: free-seat
+spec:
+  rules:
+    - host: freeseat.duckdns.org
+      http:
+        paths:
+          - {path: /v1, pathType: Prefix, backend: {service: {name: api, port: {number: 80}}}}
+          - {path: /healthz, pathType: Exact, backend: {service: {name: api, port: {number: 80}}}}

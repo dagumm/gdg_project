@@ -45,7 +45,10 @@ jobs:
         working-directory: pipeline
         run: python -m pytest -q
       - name: 쿠버네티스 설정 검사
-        run: kubectl kustomize infra/k8s/base > /dev/null
+        run: |
+          kubectl kustomize infra/k8s/base > /dev/null
+          cp infra/k8s/overlays/server/secret.env.example infra/k8s/overlays/server/secret.env
+          kubectl kustomize infra/k8s/overlays/server > /dev/null
 
   images:
     needs: test
