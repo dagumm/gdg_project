@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from typing import Literal
 
@@ -15,10 +16,11 @@ from .recommend import recommend
 
 app = FastAPI(title="Free Seat API", version="0.1.0")
 
-# 프론트엔드 개발 서버(Vite)에서 호출할 수 있게 허용
+# 프론트엔드에서 호출할 수 있게 허용할 주소. 서버에서는 CORS_ORIGINS로 실제 도메인을 넣는다
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
