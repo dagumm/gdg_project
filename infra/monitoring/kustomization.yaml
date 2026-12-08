@@ -1,0 +1,20 @@
+# 서버(k3s)용 모니터링 묶음. 서버 overlay가 가져다 쓴다. (docker compose는 이 파일을 쓰지 않는다)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: free-seat
+resources:
+  - monitoring.yaml
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=prometheus-k8s.yml
+      - alerts.yml
+  - name: grafana-datasources
+    files:
+      - prometheus.yml=grafana/provisioning/datasources/prometheus.yml
+  - name: grafana-dashboard-providers
+    files:
+      - dashboards.yml=grafana/provisioning/dashboards/dashboards.yml
+  - name: grafana-dashboards
+    files:
+      - free-seat.json=grafana/dashboards/free-seat.json
