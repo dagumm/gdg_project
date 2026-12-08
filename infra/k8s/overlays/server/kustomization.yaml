@@ -6,6 +6,7 @@ kind: Kustomization
 resources:
   - ../../base
   - ingress.yaml
+  - ../../../monitoring   # Prometheus·Grafana (밖으로 열지 않음)
 images:   # CI가 main push 때 올린 이미지를 쓴다
   - {name: free-seat-api, newName: ghcr.io/dagumm/gdg_project-api, newTag: latest}
   - {name: free-seat-pipeline, newName: ghcr.io/dagumm/gdg_project-pipeline, newTag: latest}
@@ -13,6 +14,9 @@ secretGenerator:
   - name: app-secrets
     namespace: free-seat
     envs: [secret.env]
+  - name: grafana-secret
+    namespace: free-seat
+    envs: [grafana.env]
 patches:
   - target: {kind: Deployment, name: api}
     patch: |-
