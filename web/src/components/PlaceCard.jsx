@@ -1,10 +1,16 @@
+
 import { statusText } from '../lib/status.js'
 
-// 장소 카드 한 장. 디자인(12/12)이 나오면 이 파일의 style만 바꾸면 된다.
-// 카드에 넣는 것(기능 명세서): 장소명, 도보 시간, 이용 상태, 실내/실외
+// 장소 카드 한 장
 export default function PlaceCard({ place, lang = 'ko', onClick }) {
-  // 영어 화면이면 영어 이름, 없으면 한국어 이름
-  const name = lang === 'en' ? place.name_en || place.name : place.name
+  const name = lang === 'en'
+    ? place.name_en || place.name
+    : place.name
+
+  // 이용 가능 여부 확인이 필요한 장소인지 검사
+  const needsCheck =
+    place.access === 'check' ||
+    place.hours_confidence === 'weekend_unverified'
 
   return (
     <button
@@ -21,12 +27,34 @@ export default function PlaceCard({ place, lang = 'ko', onClick }) {
         cursor: 'pointer',
       }}
     >
-      <div style={{ fontWeight: 'bold' }}>{name}</div>
+      <div style={{ fontWeight: 'bold' }}>
+        {name}
+
+        {/* 확인 필요 뱃지 */}
+        {needsCheck && (
+          <span
+            style={{
+              marginLeft: '8px',
+              padding: '3px 7px',
+              backgroundColor: '#fff0cc',
+              color: '#9a6700',
+              borderRadius: '8px',
+              fontSize: '11px',
+              fontWeight: 'normal',
+            }}
+          >
+            확인 필요
+          </span>
+        )}
+      </div>
+
       <div>
         도보 {place.walk_min}분 · {statusText(place, lang)}
       </div>
 
-      <div>{place.indoor ? '실내' : '실외'}</div>
+      <span>{place.indoor ? '실내' : '실외'}</span>
     </button>
   )
 }
+
+
