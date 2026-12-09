@@ -1,0 +1,17 @@
+# 서버(k3s)용 Prometheus 설정. api 파드가 2개라서 서비스 주소로 가져가면 파드 숫자가 섞인다.
+# 그래서 headless 서비스(api-metrics)로 파드 주소를 각각 찾아 파드마다 /metrics를 가져간다.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: api
+    metrics_path: /metrics
+    dns_sd_configs:
+      - names: ["api-metrics.free-seat.svc.cluster.local"]
+        type: A
+        port: 8000
+        refresh_interval: 15s

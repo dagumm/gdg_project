@@ -55,6 +55,28 @@ docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/load_places
 | `GET /metrics` | F-10·F-12 | Prometheus 메트릭(LLM 호출·지연·토큰·추정 비용·캐시·폴백) |
 | `GET /healthz`, `/readyz` | 운영 | 프로세스 살아 있음 / DB까지 준비됨 |
 
+## 모니터링 (F-12)
+
+`docker compose up -d --build`를 하면 Prometheus와 Grafana가 같이 뜬다.
+
+| 주소 | 내용 |
+| --- | --- |
+| http://localhost:3000 | Grafana (admin / admin). 첫 화면이 'Free Seat 서비스 상태' 대시보드 |
+| http://localhost:9090/alerts | Prometheus 알림 규칙과 지금 울리는 알림 |
+
+대시보드(`infra/monitoring/grafana/dashboards/free-seat.json`) 패널: 발생 중인 알림, 오늘 LLM 추정 비용, API 오류율, 오늘 받은 이벤트, API 요청 수·응답 시간(p95), LLM 호출 결과·응답 시간(p95), LLM 폴백 이유, 이벤트 이름별 수.
+
+알림 규칙(`infra/monitoring/alerts.yml`):
+
+| 알림 | 조건 |
+| --- | --- |
+| LLMSlow | LLM 응답 p95가 3초를 2분 넘게 넘음 |
+| LLMFallbacksHigh | 10분에 폴백 5번 초과 |
+| APIErrorsHigh | 5xx 비율 5%를 2분 넘게 넘음 |
+| LLMDailyCostHigh | 24시간 추정 비용 $0.30 초과 (월 $10 한도) |
+
+대시보드를 Grafana 화면에서 고쳤다면 Share → Export → JSON으로 받아 위 파일을 덮어쓴다.
+
 ## 쿠버네티스 (로컬, Docker Desktop)
 
 Docker Desktop 설정에서 Kubernetes를 켠 뒤:

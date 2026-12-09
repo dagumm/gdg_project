@@ -1,0 +1,32 @@
+# 서버(k3s)용. 서버에서 저장소를 받은 뒤:
+#   cp infra/k8s/overlays/server/secret.env.example infra/k8s/overlays/server/secret.env  (값 채우기)
+#   sudo kubectl apply -k infra/k8s/overlays/server
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+  - ingress.yaml
+  - ../../../monitoring   # Prometheus·Grafana (밖으로 열지 않음)
+images:   # CI가 main push 때 올린 이미지를 쓴다
+  - {name: free-seat-api, newName: ghcr.io/dagumm/gdg_project-api, newTag: latest}
+  - {name: free-seat-pipeline, newName: ghcr.io/dagumm/gdg_project-pipeline, newTag: latest}
+secretGenerator:
+  - name: app-secrets
+    namespace: free-seat
+    envs: [secret.env]
+  - name: grafana-secret
+    namespace: free-seat
+    envs: [grafana.env]
+patches:
+  - target: {kind: Deployment, name: api}
+    patch: |-
+      - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: Always}
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: CORS_ORIGINS, value: "https://freeseat.duckdns.org,http://freeseat.duckdns.org,http://localhost:5173"}
+  - target: {kind: Job}
+    patch: |-
+      - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: Always}
+  - target: {kind: CronJob}
+    patch: |-
+      - {op: add, path: /spec/jobTemplate/spec/template/spec/containers/0/imagePullPolicy, value: Always}

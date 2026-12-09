@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from typing import Literal
 
@@ -8,19 +9,23 @@ from pydantic import BaseModel, Field, model_validator
 
 from . import events as E
 from . import places as P
+from .http_metrics import HttpMetrics
 from .llm import get_gateway
 from .prefs import PREFS
+from .ratelimit import limit
 from .recommend import recommend
 
 app = FastAPI(title="Free Seat API", version="0.1.0")
 
-# 프론트엔드 개발 서버(Vite)에서 호출할 수 있게 허용
+# 프론트엔드에서 호출할 수 있게 허용할 주소. 서버에서는 CORS_ORIGINS로 실제 도메인을 넣는다
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=CORS_ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+app.add_middleware(HttpMetrics)  # 요청 수·응답 시간(F-12)
 
 def _parse_at(at: str | None) -> datetime | None:
     if not at:
@@ -49,7 +54,7 @@ def readyz():
     return {"ok": True, "places": P.count_places()}
 
 
-@app.get("/v1/places/nearby")
+@app.get("/v1/places/nearby", dependencies=[Depends(limit("places", "RATE_DEFAULT", 60))])
 def places_nearby(
     lat: float,
     lon: float,
@@ -64,7 +69,7 @@ def places_nearby(
     return {"data_updated_at": P.data_updated_at(), "cold_alert": P.cold_alert_active(), "places": cards}
 
 
-@app.get("/v1/places/{place_id}")
+@app.get("/v1/places/{place_id}", dependencies=[Depends(limit("detail", "RATE_DEFAULT", 60))])
 def place_detail(place_id: str, lang: str = "ko", at: str | None = None):
     place = P.get_place(place_id)
     if not place:
@@ -88,7 +93,7 @@ class RecommendIn(BaseModel):
         return self
 
 
-@app.post("/v1/recommend")
+@app.post("/v1/recommend", dependencies=[Depends(limit("recommend", "RATE_RECOMMEND", 10))])
 def post_recommend(body: RecommendIn):
     prefs = _parse_prefs(",".join(body.prefs)) if body.prefs else ()
     return recommend(
@@ -102,7 +107,7 @@ def get_event_store():
     return lambda events: E.save(P.pool(), events)
 
 
-@app.post("/v1/events", status_code=202)
+@app.post("/v1/events", status_code=202, dependencies=[Depends(limit("events", "RATE_DEFAULT", 60))])
 def post_events(body: E.EventsIn, response: Response, store=Depends(get_event_store)):
     if not E.record(body.events, store):
         response.status_code = 503
