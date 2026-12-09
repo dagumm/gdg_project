@@ -31,12 +31,13 @@ export default function App() {
         const params = new URLSearchParams({
           lat: String(lat),
           lon: String(lon),
-          walk_min: '15',
         })
 
-        // 11~3월이고 야외 포함이 OFF일 때만 실내 필터 적용
+        // 11~3월이고 야외 포함이 OFF일 때만 실내 필터 + 도보 15분.
+        // 야외 포함을 켜면 prefs·walk_min 없이 불러 기본(도보 5분)으로 보여 준다(벤치가 너무 많아지는 걸 막음)
         if (isWinter && !includeOutdoor) {
           params.set('prefs', 'indoor')
+          params.set('walk_min', '15')
         }
 
         const response = await fetch(
