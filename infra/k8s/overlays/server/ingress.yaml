@@ -2,7 +2,7 @@
 # /v1(API)과 /healthz는 API로, 나머지(/)는 웹앱으로 보낸다. 더 긴 경로가 먼저라서 /v1이 /보다 우선한다.
 # API의 /metrics는 밖에 열지 않는다(/metrics로 오면 웹앱으로 간다).
 # HTTPS 인증서는 cert-manager가 Let's Encrypt에서 받아 freeseat-tls 시크릿에 넣고, 만료 전에 알아서 갱신한다.
-# HTTP도 당분간 그대로 받는다(프론트가 https 주소로 바꾼 뒤 HTTP→HTTPS 리다이렉트 추가).
+# HTTP로 들어오면 HTTPS로 넘긴다(redirect-https 미들웨어).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
@@ -10,6 +10,7 @@ metadata:
   namespace: free-seat
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.middlewares: free-seat-redirect-https@kubernetescrd
 spec:
   tls:
     - hosts: [freeseat.duckdns.org]
