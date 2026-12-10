@@ -128,7 +128,10 @@ export default function App() {
         })
 
         // 사용자가 선택한 선호 조건
-        const selectedPrefs = [...settings.prefs]
+        // '야외 포함'을 켜면 실내 조건은 빼서 야외 장소도 같이 나오게 한다
+        const selectedPrefs = includeOutdoor
+          ? settings.prefs.filter((p) => p !== 'indoor')
+          : [...settings.prefs]
 
         // 겨울철 실내 선호 기본 적용
         if (
@@ -144,8 +147,8 @@ export default function App() {
           params.set('prefs', selectedPrefs.join(','))
         }
 
-        // 겨울철 실내 필터일 때 도보 15분
-        if (isWinter && !includeOutdoor) {
+        // 겨울에는 실내 장소가 멀리 있어 도보 15분. 야외 포함을 켜도 같은 반경을 유지해 실내 장소가 사라지지 않게 한다
+        if (isWinter) {
           params.set('walk_min', '15')
         }
 
