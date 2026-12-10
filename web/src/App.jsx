@@ -371,7 +371,7 @@ export default function App() {
             {isEnglish ? 'Back' : '뒤로 가기'}
           </button>
 
-          <h2>{selectedPlace.name}</h2>
+          <h2>{isEnglish ? selectedPlace.name_en || selectedPlace.name : selectedPlace.name}</h2>
           <button onClick={() => openKakaoMap(selectedPlace)}>
             {isEnglish ? 'Directions' : '길찾기'}
           </button>
@@ -413,7 +413,7 @@ export default function App() {
 
               <p>
                 <strong>{isEnglish ? 'Source' : '출처'}</strong><br />
-                {detailData.source_info?.name || getDetailValue(detailData, ['source'])}
+                {(isEnglish && detailData.source_info?.name_en) || detailData.source_info?.name || getDetailValue(detailData, ['source'])}
               </p>
             </div>
           )}
