@@ -3,6 +3,7 @@ import { statusText } from '../lib/status.js'
 
 // 장소 카드 한 장
 export default function PlaceCard({ place, lang = 'ko', onClick }) {
+  const isEnglish = lang === 'en'
   const name = lang === 'en'
     ? place.name_en || place.name
     : place.name
@@ -43,16 +44,22 @@ export default function PlaceCard({ place, lang = 'ko', onClick }) {
               fontWeight: 'normal',
             }}
           >
-            확인 필요
+            {isEnglish ? 'Check first' : '확인 필요'}
           </span>
         )}
       </div>
 
       <div>
-        도보 {place.walk_min}분 · {statusText(place, lang)}
+        {isEnglish ? `${place.walk_min} min walk` : `도보 ${place.walk_min}분`}
+        {' · '}
+        {statusText(place, lang)}
       </div>
 
-      <span>{place.indoor ? '실내' : '실외'}</span>
+      <span>
+        {place.indoor
+          ? (isEnglish ? 'Indoor' : '실내')
+          : (isEnglish ? 'Outdoor' : '실외')}
+      </span>
     </button>
   )
 }
