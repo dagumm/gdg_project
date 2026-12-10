@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import PlaceCard from './components/PlaceCard.jsx'
 import Onboarding from './components/Onboarding.jsx'
+import { hoursInfo } from './lib/hours.js'
 
 const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL || 'https://freeseat.duckdns.org/v1'
@@ -389,8 +390,13 @@ export default function App() {
             <div>
               <p>
                 <strong>{isEnglish ? 'Operating Hours' : '운영시간'}</strong><br />
-                {/* hours는 요일별 데이터라 사람이 읽는 원문 raw_hours를 보여 준다 */}
-                {getDetailValue(detailData, ['raw_hours'])}
+                {/* 요일별 시간(hours)을 묶어 보여 주고, 휴관·추정 여부·원문을 아래에 덧붙인다 */}
+                {hoursInfo(detailData, isEnglish).lines.map((line) => (
+                  <span key={line}>{line}<br /></span>
+                ))}
+                {hoursInfo(detailData, isEnglish).notes.map((note) => (
+                  <small key={note}>{note}<br /></small>
+                ))}
               </p>
 
               <p>
