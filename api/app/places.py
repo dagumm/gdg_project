@@ -22,7 +22,7 @@ DETOUR = 1.3  # 직선거리 → 걷는 거리 보정
 DATABASE_URL = os.environ.get("DATABASE_URL", "postgresql://app:dev@localhost:5433/app")
 
 PLACE_COLUMNS = """
-    id, name, name_en, category, indoor, address, access, hours,
+    id, name, name_en, category, indoor, address, address_en, access, hours,
     hours_confidence, closed_rule, holiday_closed, cold_alert_hours, season,
     seat_type, amenities, capacity, source, raw_hours, notes, norm_method,
     ST_X(geom::geometry) AS lon, ST_Y(geom::geometry) AS lat
@@ -131,6 +131,7 @@ def detail(place: dict, now=None) -> dict:
     card.update(
         {
             "address": place.get("address"),
+            "address_en": place.get("address_en"),
             "hours": place.get("hours"),
             "raw_hours": place.get("raw_hours"),
             "closed_rule": place.get("closed_rule"),

@@ -401,9 +401,15 @@ export default function App() {
 
               <p>
                 <strong>{isEnglish ? 'Address' : '주소'}</strong><br />
-                {getDetailValue(detailData, [
-                  'address', 'road_address', '주소'
-                ])}
+                {/* 영어 화면: 공식 영문 주소 + 아래에 한국어 주소(택시·길 묻기용). 영문 주소가 없으면 한국어만 */}
+                {isEnglish && detailData.address_en ? (
+                  <>
+                    {detailData.address_en}<br />
+                    <small>{detailData.address}</small>
+                  </>
+                ) : (
+                  getDetailValue(detailData, ['address'])
+                )}
               </p>
 
               <p>
