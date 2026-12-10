@@ -63,7 +63,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~22:00, 주말 : 09:00~18:00 / 휴관: 매주 금요일 및 법정 공휴일(일요일 제외)",
     "notes": "한파쉼터 지정",
-    "name_en": "Dongdaemun-gu Dapsimni Library"
+    "name_en": "Dongdaemun-gu Dapsimni Library",
+    "address_en": "75 Seoulsiripdae-ro 4-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -128,7 +129,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~22:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 및 법정 공휴일(일요일 제외)",
     "notes": "한파쉼터 지정",
-    "name_en": "Dongdaemun-gu Information Library"
+    "name_en": "Dongdaemun-gu Information Library",
+    "address_en": "60 Hoegi-ro 10-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -193,7 +195,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Dongdaemun Chaekmadang Library"
+    "name_en": "Dongdaemun Chaekmadang Library",
+    "address_en": "145 Cheonho-daero, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -258,7 +261,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~22:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 및 법정 공휴일(일요일 제외)",
     "notes": "한파쉼터 지정",
-    "name_en": "Baebongsan Forest Library"
+    "name_en": "Baebongsan Forest Library",
+    "address_en": "97 Jeonnong-ro 16-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -333,7 +337,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~20:00, 주말 : 09:00~17:00 / 휴관: 2,4주 수요일 및 법정공휴일",
     "notes": "",
-    "name_en": "Seoul Metropolitan Office of Education Dongdaemun Library"
+    "name_en": "Seoul Metropolitan Office of Education Dongdaemun Library",
+    "address_en": "22 Cheonho-daero 4-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -400,7 +405,8 @@
     "notes": "어린이·보호자 위주 공간. 성인 혼자 이용 가능한지 확인 필요",
     "name_en": "Yongdu Children's English Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "133 Muhak-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -467,7 +473,8 @@
     "notes": "어린이·보호자 위주 공간. 성인 혼자 이용 가능한지 확인 필요",
     "name_en": "Jangan Children's Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "10 Janghan-ro 26da-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -532,7 +539,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 금요일 및 법정 공휴일(일요일 제외)",
     "notes": "",
-    "name_en": "Jegi-dong Gamcho Village Hyeon Jin-geon Memorial Library"
+    "name_en": "Jegi-dong Gamcho Village Hyeon Jin-geon Memorial Library",
+    "address_en": "45 Yangnyeongsi-ro 9-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -604,7 +612,8 @@
     "notes": "어린이·보호자 위주 공간. 성인 혼자 이용 가능한지 확인 필요",
     "name_en": "Hwigyeong Children's Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "38 Mangu-ro 18ga-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -669,7 +678,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~22:00, 주말 : 09:00~18:00 / 휴관: 매주 금요일 및 법정 공휴일(일요일 제외)",
     "notes": "",
-    "name_en": "Hwigyeong Happy Library"
+    "name_en": "Hwigyeong Happy Library",
+    "address_en": "323 Janganbeotkkot-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -734,7 +744,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 / 일요일을 제외한 법정공휴일, 도서관사정에 의한 임시휴관일",
     "notes": "",
-    "name_en": "Geulbit Library"
+    "name_en": "Geulbit Library",
+    "address_en": "20 Gireum-ro 7-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -820,7 +831,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 수요일 종합자료실 연장개관 09:00~21:00 주말 : 09:00~18:00 / 휴관: 매주 월요일, 법정공휴일",
     "notes": "",
-    "name_en": "Dalbitmaru Library"
+    "name_en": "Dalbitmaru Library",
+    "address_en": "167 Jongam-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -890,7 +902,8 @@
     "source": "seoul_library",
     "raw_hours": "09:00 ~ 18:00 / 휴관: 매주 월요일",
     "notes": "",
-    "name_en": "Bomun Forest Path Library"
+    "name_en": "Bomun Forest Path Library",
+    "address_en": "20 Bomunsa-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -960,7 +973,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일, 법정공휴일",
     "notes": "",
-    "name_en": "Seokgwan-dong Mirinae Library"
+    "name_en": "Seokgwan-dong Mirinae Library",
+    "address_en": "203 Hancheon-ro 66-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1025,7 +1039,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 / 일요일을 제외한 법정공휴일, 도서관사정에 의한 임시휴관일",
     "notes": "",
-    "name_en": "Seongbuk Gilbit Library"
+    "name_en": "Seongbuk Gilbit Library",
+    "address_en": "52 Sungin-ro 8-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1095,7 +1110,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~22:00, 주말 : 09:00~18:00 / 휴관: 매월 첫째, 셋째주 월요일, 법정공휴일",
     "notes": "한파쉼터 지정",
-    "name_en": "Seongbuk Information Library"
+    "name_en": "Seongbuk Information Library",
+    "address_en": "13 Hwarang-ro 18ja-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1165,7 +1181,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~22:00, 주말 : 09:00~18:00 / 휴관: 매월 둘째, 넷째주 월요일",
     "notes": "한파쉼터 지정",
-    "name_en": "Arirang Library"
+    "name_en": "Arirang Library",
+    "address_en": "82 Arirang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1237,7 +1254,8 @@
     "notes": "어린이·보호자 위주 공간. 성인 혼자 이용 가능한지 확인 필요",
     "name_en": "Arirang Children's Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "75 Arirang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1295,7 +1313,8 @@
     "source": "seoul_library",
     "raw_hours": "평일, 주말 : 09:00~18:00(수,금 : 09:00~20:00) / 휴관: 월요일,법정공휴일",
     "notes": "",
-    "name_en": "Wolgok Kkumgeurim Library"
+    "name_en": "Wolgok Kkumgeurim Library",
+    "address_en": "17 Hwarang-ro 13-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1365,7 +1384,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 및 법정공휴일",
     "notes": "",
-    "name_en": "Jangwi Happiness Nureum Library"
+    "name_en": "Jangwi Happiness Nureum Library",
+    "address_en": "53 Jangwi-ro 21da-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1435,7 +1455,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일, 법정공휴일",
     "notes": "",
-    "name_en": "Jeongneung Library"
+    "name_en": "Jeongneung Library",
+    "address_en": "242 Jeongneung-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1505,7 +1526,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일, 법정공휴일",
     "notes": "",
-    "name_en": "Jongam-dong Saenal Library"
+    "name_en": "Jongam-dong Saenal Library",
+    "address_en": "98-8 Jongam-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1570,7 +1592,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 / 일요일을 제외한 법정공휴일, 도서관사정에 의한 임시휴관일",
     "notes": "한파쉼터 지정",
-    "name_en": "Cheongsu Library"
+    "name_en": "Cheongsu Library",
+    "address_en": "20 Bogungmun-ro 16ga-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1640,7 +1663,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 매주 월요일 및 법정공휴일",
     "notes": "",
-    "name_en": "Haeoreum Library"
+    "name_en": "Haeoreum Library",
+    "address_en": "52 Seongbuk-ro 4-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -1705,7 +1729,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 14:00~18:00, 주말 : 휴관일 / 휴관: 토,일요일",
     "notes": "",
-    "name_en": "SK Book Cafe Kkumttang"
+    "name_en": "SK Book Cafe Kkumttang",
+    "address_en": "148 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -1782,7 +1807,8 @@
     "notes": "구 운영 완전 개방형 작은도서관. 운영 09~18시(서울신문 2018-04-13, 최신 확인 필요). 휴관 매월 2·4주 일요일, 대출 화~토 12~16시(비공식 출처)",
     "checked_at": "2026-12-03",
     "norm_method": "desk",
-    "name_en": "Gyeongdong 1960 Small Library"
+    "name_en": "Gyeongdong 1960 Small Library",
+    "address_en": "3 Gosanja-ro 36-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -1847,7 +1873,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~19:00, 주말 : 11:00~15:00 / 휴관: 매주 수요일, 일요일",
     "notes": "",
-    "name_en": "Geulnori Small Library"
+    "name_en": "Geulnori Small Library",
+    "address_en": "67 Yangnyeongsi-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -1917,7 +1944,8 @@
     "source": "seoul_library",
     "raw_hours": "월~토 : 10:00~18:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Kkumnarae Small Library"
+    "name_en": "Kkumnarae Small Library",
+    "address_en": "296 Dapsimni-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -1982,7 +2010,8 @@
     "source": "seoul_library",
     "raw_hours": "월~금 14:00~18:00 / 휴관: 토, 일요일",
     "notes": "",
-    "name_en": "Kkumnamu Small Library"
+    "name_en": "Kkumnamu Small Library",
+    "address_en": "7 Jeonnong-ro 4-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2052,7 +2081,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 09:00~18:00 / 휴관: 월,공휴일",
     "notes": "",
-    "name_en": "Kkummaru Library"
+    "name_en": "Kkummaru Library",
+    "address_en": "55 Imun-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2122,7 +2152,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~19:00, 주말 : (토):12:00~17:00 / 휴관: 일요일, 공휴일",
     "notes": "",
-    "name_en": "Kkumsarang Library"
+    "name_en": "Kkumsarang Library",
+    "address_en": "33 Hancheon-ro 37-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2192,7 +2223,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00 ~ 16:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Kkum-i Jaraneun Small Library"
+    "name_en": "Kkum-i Jaraneun Small Library",
+    "address_en": "12 Gomisul-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2264,7 +2296,8 @@
     "notes": "누구나 이용 확인: 동대문구 안내 도서관 시설 목록(ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Nadeulmok Family Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "6 Anam-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2339,7 +2372,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 10:00~16:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Modu Children's Library"
+    "name_en": "Modu Children's Library",
+    "address_en": "3 Imun-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2416,7 +2450,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Dapsimni 1-dong Areumdeuri Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "30 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2483,7 +2518,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Dapsimni 2-dong Mindeulle Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "18 Hancheon-ro 11-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2548,7 +2584,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 14:00~18:00, 주말 : 휴관일 / 휴관: 토,일,공휴일",
     "notes": "",
-    "name_en": "Dunggeure Library"
+    "name_en": "Dunggeure Library",
+    "address_en": "7 Janganbeotkkot-ro 1-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2593,7 +2630,8 @@
     "source": "seoul_library",
     "raw_hours": "평일, 주말: 09:00~18:00(상시운영)  / 휴관: 일요일",
     "notes": "",
-    "name_en": "Raemian Weave Small Library"
+    "name_en": "Raemian Weave Small Library",
+    "address_en": "130 Dapsimni-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2668,7 +2706,8 @@
     "source": "seoul_library",
     "raw_hours": "평일: 9:00~18:00, 주말: 09:00~12:00 / 휴관: 공휴일",
     "notes": "",
-    "name_en": "Lucy Small Library"
+    "name_en": "Lucy Small Library",
+    "address_en": "8 Hoegi-ro 18-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2733,7 +2772,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:30~17:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Light and Truth Missionary Children's Small Library"
+    "name_en": "Light and Truth Missionary Children's Small Library",
+    "address_en": "44 Dapsimni-ro 30-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2803,7 +2843,8 @@
     "source": "seoul_library",
     "raw_hours": "화~일 13:00~17:00 / 휴관: 월요일",
     "notes": "",
-    "name_en": "Sarang Deumbuk Small Library"
+    "name_en": "Sarang Deumbuk Small Library",
+    "address_en": "12 Sagajeong-ro 23na-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2868,7 +2909,8 @@
     "source": "seoul_library",
     "raw_hours": "화~토요일 : 10:00~16:00 / 휴관: 월, 일요일",
     "notes": "",
-    "name_en": "Sup Small Library"
+    "name_en": "Sup Small Library",
+    "address_en": "99 Seoulsiripdae-ro 12-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2933,7 +2975,8 @@
     "source": "seoul_library",
     "raw_hours": "평일: 10:00~18:00 / 휴관: 토, 일요일",
     "notes": "",
-    "name_en": "Spielraum Small Library"
+    "name_en": "Spielraum Small Library",
+    "address_en": "30 Jeonnong-ro 16-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -2998,7 +3041,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 01:00~06:00, 주말 : 휴관일 / 휴관: 토요일,일요일,공휴일",
     "notes": "",
-    "name_en": "Areumsup Children's Library"
+    "name_en": "Areumsup Children's Library",
+    "address_en": "51 Jeonnong-ro 16-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3063,7 +3107,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~19:00, 주말 : 휴관일 / 휴관: 토,일,공휴일",
     "notes": "",
-    "name_en": "Aju Joeun Kkumteo Small Library"
+    "name_en": "Aju Joeun Kkumteo Small Library",
+    "address_en": "7 Wangsan-ro 16ga-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3133,7 +3178,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 10:00~16:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Kkumteul Children's Library"
+    "name_en": "Kkumteul Children's Library",
+    "address_en": "59 Jeonnong-ro 16-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3198,7 +3244,8 @@
     "source": "seoul_library",
     "raw_hours": "화~토 : 14:00~18:00 / 휴관: 일, 월요일",
     "notes": "",
-    "name_en": "Yes I Can Small Library"
+    "name_en": "Yes I Can Small Library",
+    "address_en": "74 Dapsimni-ro 60-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3273,7 +3320,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 10:00~18:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Yongdu Eoullim Small Library"
+    "name_en": "Yongdu Eoullim Small Library",
+    "address_en": "89 Muhak-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3340,7 +3388,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Imun 1-dong Kkumkkuneun Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "114-1 Oedaeyeokdong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3407,7 +3456,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Imun 2-dong Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "27-5 Sinimun-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3477,7 +3527,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 10:00~18:00 / 휴관: 금요일",
     "notes": "",
-    "name_en": "Imun Children's Library (Supsok Small Library)"
+    "name_en": "Imun Children's Library (Supsok Small Library)",
+    "address_en": "68 Cheonjangsan-ro 9-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3547,7 +3598,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 09:00~18:00, 주말 : 09:00~18:00 / 휴관: 일요일,공휴일",
     "notes": "",
-    "name_en": "Imun Sports and Culture Center Children's Library"
+    "name_en": "Imun Sports and Culture Center Children's Library",
+    "address_en": "81-49 Hancheon-ro 58-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3612,7 +3664,8 @@
     "source": "seoul_library",
     "raw_hours": "화~토요일 : 10:00~17:00 / 휴관: 월, 일요일",
     "notes": "",
-    "name_en": "Neighbors Together Small Library"
+    "name_en": "Neighbors Together Small Library",
+    "address_en": "59 Sagajeong-ro 2-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3679,7 +3732,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Jangan 1-dong Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "113 Janghan-ro 26ga-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3754,7 +3808,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 주말 : 10:00~18:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Jangan Kkummaru Children's Small Library"
+    "name_en": "Jangan Kkummaru Children's Small Library",
+    "address_en": "5 Hancheon-ro 28-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3831,7 +3886,8 @@
     "notes": "누구나 이용 확인: 동대문구가 상가 공간을 기부채납받아 조성한 구립 작은도서관(서울신문 2019-03-20)",
     "name_en": "Jangan Maru Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": null
    }
   },
   {
@@ -3898,7 +3954,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Jeonnong 2-dong Tteurak Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "137 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -3963,7 +4020,8 @@
     "source": "seoul_library",
     "raw_hours": "평일: 10:00~18:00 / 휴관: 토, 일요일, 공휴일",
     "notes": "",
-    "name_en": "Cheongsol Woosung Apartment Small Library"
+    "name_en": "Cheongsol Woosung Apartment Small Library",
+    "address_en": "20 Jeonnong-ro 10-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -4028,7 +4086,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:30~17:00 / 휴관: 토, 일요일",
     "notes": "",
-    "name_en": "Hoegimaru Small Library"
+    "name_en": "Hoegimaru Small Library",
+    "address_en": "56 Kyungheedae-ro 3-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -4100,7 +4159,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Hwigyeong 1-dong Saessakmaru Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "3 Oedaeyeokdong-ro 6-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -4167,7 +4227,8 @@
     "notes": "누구나 이용 확인: 동대문구 동주민센터 작은도서관(구 안내 동별 도서관 목록, ddm.go.kr/cfc/contents.do?key=1603)",
     "name_en": "Hwigyeong 2-dong Kkumbitnuri Small Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "329 Hancheon-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -4217,7 +4278,8 @@
     "source": "seoul_library",
     "raw_hours": "화~금 : 10:00~18:00, 주말 : 10:00~15:00 / 휴관: 월요일, 법정공휴일",
     "notes": "",
-    "name_en": "Gomsemari Children's Library"
+    "name_en": "Gomsemari Children's Library",
+    "address_en": "54 Samseongyo-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4282,7 +4344,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 11:00~19:00, 주말 : 휴관일 / 휴관: 토요일,일요일, 법정공휴일",
     "notes": "",
-    "name_en": "Geulbitnuri Small Library"
+    "name_en": "Geulbitnuri Small Library",
+    "address_en": "35 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4367,7 +4430,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 12:00~19:00, 토 : 10:00~19:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Gippeumi Jaraneun Small Library"
+    "name_en": "Gippeumi Jaraneun Small Library",
+    "address_en": "25 Jongam-ro 9-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4434,7 +4498,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Gireum 2-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "70 Samyang-ro 2-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4519,7 +4584,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 14:00~17:00, 토 : 14:00~17:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Gireum New Town Prugio Library"
+    "name_en": "Gireum New Town Prugio Library",
+    "address_en": "119 Gireum-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4589,7 +4655,8 @@
     "source": "seoul_library",
     "raw_hours": "화~토 : 12:00~18:00, 일: 10:00~15:00 / 휴관: 월, 법정공휴일",
     "notes": "",
-    "name_en": "Gireum-dong Small Library"
+    "name_en": "Gireum-dong Small Library",
+    "address_en": "23 Gireum-ro 15-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4634,7 +4701,8 @@
     "source": "seoul_library",
     "raw_hours": "수요일 : 14:00~18:00 / 휴관: 수요일만 운영",
     "notes": "",
-    "name_en": "Gireum Dongbu Centreville Children's Library"
+    "name_en": "Gireum Dongbu Centreville Children's Library",
+    "address_en": "61 Sungin-ro 2-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4699,7 +4767,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~19:00, 주말 : 휴관일 / 휴관: 토요일, 일요일.공휴일",
     "notes": "",
-    "name_en": "Kkumteul Library"
+    "name_en": "Kkumteul Library",
+    "address_en": "214-6 Jongam-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4764,7 +4833,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~19:00, 주말 : 휴관일 / 휴관: 매주 토,일",
     "notes": "",
-    "name_en": "Daseul Library"
+    "name_en": "Daseul Library",
+    "address_en": "89-10 Jangwol-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4831,7 +4901,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Donam 2-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "7 Heungcheonsa-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4906,7 +4977,8 @@
     "source": "seoul_library",
     "raw_hours": "월~토 : 10:00~18:00, 일요일 : 10:00~14:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Dolline Book Bakery"
+    "name_en": "Dolline Book Bakery",
+    "address_en": "11 Hancheon-ro 82-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -4971,7 +5043,8 @@
     "source": "seoul_library",
     "raw_hours": "월~금 : 11:00~19:00 / 휴관: 토, 일요일",
     "notes": "",
-    "name_en": "Dwijukbakjuk Library"
+    "name_en": "Dwijukbakjuk Library",
+    "address_en": "21 Seogyeong-ro 2-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5036,7 +5109,8 @@
     "source": "seoul_library",
     "raw_hours": "월,수,금 : 15:00~17:00, 화, 목 : 14:00~17:00 / 휴관: 토, 일요일",
     "notes": "",
-    "name_en": "Raemian Seokgwan Book Cafe"
+    "name_en": "Raemian Seokgwan Book Cafe",
+    "address_en": "214 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5103,7 +5177,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Bomun-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "35 Anam-ro 3-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5173,7 +5248,8 @@
     "source": "seoul_library",
     "raw_hours": "화~금 : 11:00~21:00, 토요일 : 11:00~19:00, 일요일 : 16:00~20:00 / 휴관: 월요일",
     "notes": "",
-    "name_en": "Bugak Haneul Small Library"
+    "name_en": "Bugak Haneul Small Library",
+    "address_en": "26 Bugaksan-ro 1da-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5258,7 +5334,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 토 : 10:00~14:00 / 휴관: 매주 일요일",
     "notes": "",
-    "name_en": "Lifeline Comprehensive Social Welfare Center Family Library"
+    "name_en": "Lifeline Comprehensive Social Welfare Center Family Library",
+    "address_en": "21 Opaesan-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5325,7 +5402,8 @@
     "notes": "누구나 이용 확인: 성북구립도서관(성북u-도서관 통합 대상)",
     "name_en": "Seogyeong-ro Kkummaru Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "94-1 Seogyeong-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5392,7 +5470,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Seokgwan-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "296 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5477,7 +5556,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 토 : 10:00~14:00 / 휴관: 매주 일요일",
     "notes": "",
-    "name_en": "Seonggwang Small Library"
+    "name_en": "Seonggwang Small Library",
+    "address_en": "87 Bogungmun-ro 16-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5544,7 +5624,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Seongbuk-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "37 Seongbuk-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5609,7 +5690,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00 / 휴관: 토, 일요일",
     "notes": "",
-    "name_en": "Seongbuk-dong Small Library"
+    "name_en": "Seongbuk-dong Small Library",
+    "address_en": "65-4 Seongbuk-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5681,7 +5763,8 @@
     "notes": "누구나 이용 확인: 성북구립. 어린이·청소년 특화지만 지역주민 누구나 이용(내 손안에 서울 2025-08-18)",
     "name_en": "Seongbuk Children and Youth Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "59 Samseongyo-ro 16-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5766,7 +5849,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 19:00~21:00, 토요일 : 12:00~20:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Serenity Library"
+    "name_en": "Serenity Library",
+    "address_en": "35 Jongam-ro 23-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5841,7 +5925,8 @@
     "source": "seoul_library",
     "raw_hours": "월~토 : 09:00~19:00, 일요일 : 10:00~14:00 / 휴관: 명절",
     "notes": "",
-    "name_en": "Sionseong Small Library"
+    "name_en": "Sionseong Small Library",
+    "address_en": "50 Jongam-ro 30-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5911,7 +5996,8 @@
     "source": "seoul_library",
     "raw_hours": "화~금 : 12:00~16:00, 토요일 : 10:00~18:00, 일요일 : 14:00~20:00 / 휴관: 월요일",
     "notes": "",
-    "name_en": "Atti Small Library"
+    "name_en": "Atti Small Library",
+    "address_en": "63 Seogyeong-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -5978,7 +6064,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Anam-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "16 Goryeodae-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6063,7 +6150,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 11:00~18:00, 토요일 : 10:00~12:00 / 휴관: 일, 법정공휴일",
     "notes": "",
-    "name_en": "Eoullim Bukteo Small Library"
+    "name_en": "Eoullim Bukteo Small Library",
+    "address_en": "73 Dongsomun-ro 34-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6135,7 +6223,8 @@
     "notes": "누구나 이용 확인: 성북구 16번째 구립도서관(공원 안 숲속도서관)",
     "name_en": "Odong Forest Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "110-10 Hwarang-ro 13ga-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6220,7 +6309,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~19:00, 토요일 : 10:00~14:00 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Urideul Small Library"
+    "name_en": "Urideul Small Library",
+    "address_en": "157 Dolgoji-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6287,7 +6377,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Wolgok 1-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "96 Opaesan-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6357,7 +6448,8 @@
     "source": "seoul_library",
     "raw_hours": "월~금 : 10:00~16:00, 토요일 : 10:00~12:00 / 휴관: 일, 법정공휴일",
     "notes": "",
-    "name_en": "Wolgok Doosan Gonggam Small Library"
+    "name_en": "Wolgok Doosan Gonggam Small Library",
+    "address_en": "46 Opaesan-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6422,7 +6514,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00 / 휴관: 토,일,법정공휴일",
     "notes": "",
-    "name_en": "Eunhyeroun Small Library"
+    "name_en": "Eunhyeroun Small Library",
+    "address_en": "17 Wolgok-ro 4-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6487,7 +6580,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~15:00 / 휴관: 토,일,법정공휴일",
     "notes": "",
-    "name_en": "Small Library Hand in Hand"
+    "name_en": "Small Library Hand in Hand",
+    "address_en": "12-16 Jongam-ro 14-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6572,7 +6666,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00, 토요일 : 10:00~16:00 / 휴관: 일, 법정공휴일",
     "notes": "",
-    "name_en": "Jangam Church Swilmanhan Mulga Small Library"
+    "name_en": "Jangam Church Swilmanhan Mulga Small Library",
+    "address_en": "39 Wolgok-ro 5-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6639,7 +6734,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Jangwi 1-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "61 Jangwi-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6704,7 +6800,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 10:00~18:00 / 휴관: 토,일,법정공휴일",
     "notes": "",
-    "name_en": "Jeongdeun Village Small Library"
+    "name_en": "Jeongdeun Village Small Library",
+    "address_en": "18-8 Solsaem-ro 6-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6771,7 +6868,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Jeongneung 1-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "33 Jeongneung-ro 38ma-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6838,7 +6936,8 @@
     "notes": "누구나 이용 확인: 성북구 동주민센터 새마을문고 작은도서관: 남녀노소 누구나 이용(내 손안에 서울 2023-06-08, mediahub.seoul.go.kr/archives/2008113)",
     "name_en": "Jeongneung 4-dong Saemaeul Library",
     "checked_at": "2026-12-03",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "106-1 Bogungmun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6903,7 +7002,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~17:00 / 휴관: 토요일,일요일",
     "notes": "",
-    "name_en": "Jeongneung Prugio Book Cafe"
+    "name_en": "Jeongneung Prugio Book Cafe",
+    "address_en": "19 Bogungmun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -6978,7 +7078,8 @@
     "source": "seoul_library",
     "raw_hours": "월, 일 : 10:00~11:00, 화~금 : 10:00~18:00, 토요일 : 11:00~16:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Jeongin Kkumttang Library"
+    "name_en": "Jeongin Kkumttang Library",
+    "address_en": "70 Seogyeong-ro 6-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7053,7 +7154,8 @@
     "source": "seoul_library",
     "raw_hours": "월~일 : 09:00~18:00 / 휴관: 법정공휴일",
     "notes": "",
-    "name_en": "Jongam 2nd SK View Apartment Small Library"
+    "name_en": "Jongam 2nd SK View Apartment Small Library",
+    "address_en": "35 Jongam-ro 24-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7118,7 +7220,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~17:00 / 휴관: 토,일,법정공휴일",
     "notes": "",
-    "name_en": "Pureunhaneul Small Library"
+    "name_en": "Pureunhaneul Small Library",
+    "address_en": "21 Hwarang-ro 38-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7188,7 +7291,8 @@
     "source": "seoul_library",
     "raw_hours": "월~금 : 13:00~19:00, 토요일 : 10:00~12:30 / 휴관: 일요일",
     "notes": "",
-    "name_en": "Haneul Vision Small Library"
+    "name_en": "Haneul Vision Small Library",
+    "address_en": "47 Jibong-ro 20-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7253,7 +7357,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 13:00~18:00, 주말 : 휴관일 / 휴관: 토,일요일",
     "notes": "",
-    "name_en": "Hantteul Small Library"
+    "name_en": "Hantteul Small Library",
+    "address_en": "17 Goryeodae-ro 1-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7318,7 +7423,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 11:00~17:00 / 휴관: 토,일요일",
     "notes": "",
-    "name_en": "Hanshin Hue Apartment Book Cafe"
+    "name_en": "Hanshin Hue Apartment Book Cafe",
+    "address_en": "99 Dongsomun-ro 15-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7393,7 +7499,8 @@
     "source": "seoul_library",
     "raw_hours": "평일 : 14:00~18:00, 주말 : 12:00~16:00 / 휴관: 없음",
     "notes": "",
-    "name_en": "Hillstate Byeolbit Small Library"
+    "name_en": "Hillstate Byeolbit Small Library",
+    "address_en": "243-15 Naksan-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -7464,7 +7571,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Sinseol-dong Community Service Center"
+    "name_en": "Sinseol-dong Community Service Center",
+    "address_en": "26 Cheonho-daero, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -7578,7 +7686,8 @@
     "raw_hours": "기상 특보 시, 24시간 운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Dongdaemun-gu Office"
+    "name_en": "Dongdaemun-gu Office",
+    "address_en": "145 Cheonho-daero, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -7649,7 +7758,8 @@
     "raw_hours": "특보시 연장 추가 운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정 / 특보: 특보시 연장 추가 운영",
     "norm_method": "default",
-    "name_en": "Yongdu-dong Community Service Center"
+    "name_en": "Yongdu-dong Community Service Center",
+    "address_en": "35 Cheonho-daero 27-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -7721,7 +7831,8 @@
     "notes": "평일 09~18시 추정(복지시설 일반 운영시간). 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Yongdu Cultural Welfare Center"
+    "name_en": "Yongdu Cultural Welfare Center",
+    "address_en": "13 Gosanja-ro 28-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -7793,7 +7904,8 @@
     "notes": "평일 09~18시 추정(복지시설 일반 운영시간). 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Dasarang Happiness Center"
+    "name_en": "Dasarang Happiness Center",
+    "address_en": "521 Cheonggyecheon-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -7864,7 +7976,8 @@
     "raw_hours": "법정공휴일 운영 안함",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jegi-dong Community Service Center"
+    "name_en": "Jegi-dong Community Service Center",
+    "address_en": "71 Yangnyeongsi-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -7936,7 +8049,8 @@
     "notes": "평일 09~18시 추정(종합사회복지관 일반 운영시간). 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Dongdaemun Comprehensive Social Welfare Center"
+    "name_en": "Dongdaemun Comprehensive Social Welfare Center",
+    "address_en": "22 Yangnyeongsi-ro 5-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8007,7 +8121,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jeonnong 1-dong Community Service Center"
+    "name_en": "Jeonnong 1-dong Community Service Center",
+    "address_en": "21 Seoulsiripdae-ro 9-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8046,7 +8161,8 @@
     "notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-03",
-    "name_en": "Jeonil Youth Reading Room"
+    "name_en": "Jeonil Youth Reading Room",
+    "address_en": "17 Jeonnong-ro 37-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8117,7 +8233,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jeonnong 2-dong Community Service Center"
+    "name_en": "Jeonnong 2-dong Community Service Center",
+    "address_en": "137 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8188,7 +8305,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Dapsimni 1-dong Community Service Center"
+    "name_en": "Dapsimni 1-dong Community Service Center",
+    "address_en": "30 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8227,7 +8345,8 @@
     "notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-03",
-    "name_en": "Dapsimni Youth Reading Room"
+    "name_en": "Dapsimni Youth Reading Room",
+    "address_en": "17 Cheonho-daero 65-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8298,7 +8417,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Dapsimni 2-dong Community Service Center"
+    "name_en": "Dapsimni 2-dong Community Service Center",
+    "address_en": "18 Hancheon-ro 11-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8337,7 +8457,8 @@
     "notes": "체육시설. 운영시간이 프로그램별로 달라 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Dongdaemun-gu Gymnasium"
+    "name_en": "Dongdaemun-gu Gymnasium",
+    "address_en": "210-3 Dapsimni-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8376,7 +8497,8 @@
     "notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-03",
-    "name_en": "Dapsimni 2 Youth Reading Room"
+    "name_en": "Dapsimni 2 Youth Reading Room",
+    "address_en": "15 Dapsimni-ro 56-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8447,7 +8569,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jangan 1-dong Community Service Center"
+    "name_en": "Jangan 1-dong Community Service Center",
+    "address_en": "52 Hancheon-ro 18-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8519,7 +8642,8 @@
     "notes": "평일 09~18시 추정(종합사회복지관 일반 운영시간). 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Jangan Comprehensive Social Welfare Center"
+    "name_en": "Jangan Comprehensive Social Welfare Center",
+    "address_en": "48 Hancheon-ro 18-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8558,7 +8682,8 @@
     "notes": "체육시설. 운영시간이 프로그램별로 달라 기관 확인 필요. 매월 1·3주 일요일 개방",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Dongdaemun-gu Sports Center"
+    "name_en": "Dongdaemun-gu Sports Center",
+    "address_en": "67 Janganbeotkkot-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8629,7 +8754,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jangan 2-dong Community Service Center"
+    "name_en": "Jangan 2-dong Community Service Center",
+    "address_en": "230-1 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8668,7 +8794,8 @@
     "notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-03",
-    "name_en": "Dongdaemun Youth Reading Room"
+    "name_en": "Dongdaemun Youth Reading Room",
+    "address_en": "191 Janghan-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8739,7 +8866,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Cheongnyangni-dong Community Service Center"
+    "name_en": "Cheongnyangni-dong Community Service Center",
+    "address_en": "239 Wangsan-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8810,7 +8938,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Hoegi-dong Community Service Center"
+    "name_en": "Hoegi-dong Community Service Center",
+    "address_en": "12-1 Hoegi-ro 25-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8881,7 +9010,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Hwigyeong 1-dong Community Service Center"
+    "name_en": "Hwigyeong 1-dong Community Service Center",
+    "address_en": "3 Oedaeyeokdong-ro 6-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -8952,7 +9082,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Hwigyeong 2-dong Community Service Center"
+    "name_en": "Hwigyeong 2-dong Community Service Center",
+    "address_en": "329 Hancheon-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -9023,7 +9154,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Imun 1-dong Community Service Center"
+    "name_en": "Imun 1-dong Community Service Center",
+    "address_en": "10-3 Hwigyeong-ro 5-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -9062,7 +9194,8 @@
     "notes": "독서실 이용은 유료(일일권 500원~). 한파쉼터 운영시간 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-03",
-    "name_en": "Imun Youth Reading Room"
+    "name_en": "Imun Youth Reading Room",
+    "address_en": "52 Imun-ro 9-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -9101,7 +9234,8 @@
     "notes": "체육시설. 운영시간이 프로그램별로 달라 기관 확인 필요",
     "norm_method": "desk",
     "checked_at": "2026-12-02",
-    "name_en": "Imun Sports and Culture Center"
+    "name_en": "Imun Sports and Culture Center",
+    "address_en": "81-49 Hancheon-ro 58-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -9172,7 +9306,8 @@
     "raw_hours": "공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Imun 2-dong Community Service Center"
+    "name_en": "Imun 2-dong Community Service Center",
+    "address_en": "27-5 Sinimun-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -9243,7 +9378,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Seongbuk-dong Community Service Center"
+    "name_en": "Seongbuk-dong Community Service Center",
+    "address_en": "37 Seongbuk-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9314,7 +9450,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Samseon-dong Community Service Center"
+    "name_en": "Samseon-dong Community Service Center",
+    "address_en": "190 Bomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9385,7 +9522,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Dongseon-dong Community Service Center"
+    "name_en": "Dongseon-dong Community Service Center",
+    "address_en": "27 Dongsomun-ro 26-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9456,7 +9594,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Donam 1-dong Community Service Center"
+    "name_en": "Donam 1-dong Community Service Center",
+    "address_en": "392 Jeongneung-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9527,7 +9666,8 @@
     "raw_hours": "법정공휴일 미운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Donam 2-dong Community Service Center"
+    "name_en": "Donam 2-dong Community Service Center",
+    "address_en": "7 Heungcheonsa-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9598,7 +9738,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Anam-dong Community Service Center"
+    "name_en": "Anam-dong Community Service Center",
+    "address_en": "16 Goryeodae-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9669,7 +9810,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Bomun-dong Community Service Center"
+    "name_en": "Bomun-dong Community Service Center",
+    "address_en": "35 Anam-ro 3-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9740,7 +9882,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jeongneung 1-dong Community Service Center"
+    "name_en": "Jeongneung 1-dong Community Service Center",
+    "address_en": "33 Jeongneung-ro 38ma-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9811,7 +9954,8 @@
     "raw_hours": "[정릉파출소 옆 아동청소년 센터 건물 1층]\n도로명 주소 : 서울시 성북구 정릉로 242",
     "notes": "운영시간이 아닌 임시청사 위치 안내(정릉파출소 옆 아동청소년센터 건물 1층, 정릉로 242) / 관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "llm",
-    "name_en": "Jeongneung 2-dong Community Service Center (Temporary Office)"
+    "name_en": "Jeongneung 2-dong Community Service Center (Temporary Office)",
+    "address_en": "242 Jeongneung-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9887,7 +10031,8 @@
     "raw_hours": "[평시] \n평일 : 09:00 ~ 19:00\n토요일 : 13:00 ~ 18:00 운영 \n공휴일 : 미운영",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Jeongneung Comprehensive Social Welfare Center"
+    "name_en": "Jeongneung Comprehensive Social Welfare Center",
+    "address_en": "92 Solsaem-ro 5-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -9958,7 +10103,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jeongneung 4-dong Community Service Center"
+    "name_en": "Jeongneung 4-dong Community Service Center",
+    "address_en": "106-1 Bogungmun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10029,7 +10175,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Gireum 1-dong Community Service Center"
+    "name_en": "Gireum 1-dong Community Service Center",
+    "address_en": "92 Gireum-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10105,7 +10252,8 @@
     "raw_hours": "[평시]\n(평일) 09:00 ~ 18:00\n(토) 09:00 ~ 15:00\n(일/공휴일) 미운영",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Gireum Comprehensive Social Welfare Center"
+    "name_en": "Gireum Comprehensive Social Welfare Center",
+    "address_en": "55 Samyang-ro 2-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10176,7 +10324,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Gireum 2-dong Community Service Center"
+    "name_en": "Gireum 2-dong Community Service Center",
+    "address_en": "70 Samyang-ro 2-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10247,7 +10396,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jongam-dong Community Service Center"
+    "name_en": "Jongam-dong Community Service Center",
+    "address_en": "98-8 Jongam-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10323,7 +10473,8 @@
     "raw_hours": "[평시]\n(평일) 09:00 ~ 20:00\n(토) 09:00 ~ 15:00\n(일/공휴일) 휴무",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Wolgok Comprehensive Social Welfare Center"
+    "name_en": "Wolgok Comprehensive Social Welfare Center",
+    "address_en": "23 Opaesan-ro 16-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10399,7 +10550,8 @@
     "raw_hours": "[평시]\n(평일) 09:00 ~ 20:00\n(토) 09:00 ~ 14:00\n(일/공휴일) 휴무",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Lifeline Comprehensive Social Welfare Center"
+    "name_en": "Lifeline Comprehensive Social Welfare Center",
+    "address_en": "21 Opaesan-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10470,7 +10622,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Wolgok 1-dong Community Service Center"
+    "name_en": "Wolgok 1-dong Community Service Center",
+    "address_en": "96 Opaesan-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10551,7 +10704,8 @@
     "raw_hours": "(평일) 08:00 ~ 21:00\n(토/일/공휴일) 09:00 ~ 18:00",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Seongbuk-gu Public Health Center"
+    "name_en": "Seongbuk-gu Public Health Center",
+    "address_en": "63 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10622,7 +10776,8 @@
     "raw_hours": "신한은행 건물",
     "notes": "운영시간이 아닌 임시청사 위치 안내(신한은행 건물) / 관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "llm",
-    "name_en": "Jangwi 2-dong Community Service Center (Temporary Office)"
+    "name_en": "Jangwi 2-dong Community Service Center (Temporary Office)",
+    "address_en": "29 Hwarang-ro 25-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10693,7 +10848,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Wolgok 2-dong Community Service Center"
+    "name_en": "Wolgok 2-dong Community Service Center",
+    "address_en": "152 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10764,7 +10920,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jangwi 1-dong Community Service Center"
+    "name_en": "Jangwi 1-dong Community Service Center",
+    "address_en": "61 Jangwi-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10840,7 +10997,8 @@
     "raw_hours": "[평시]\n(평일) 09:00 ~ 20:00\n(토) 09:00 ~ 14:00\n(일/공휴일) 휴무",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Jangwi Comprehensive Social Welfare Center"
+    "name_en": "Jangwi Comprehensive Social Welfare Center",
+    "address_en": "237 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10911,7 +11069,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jangwi 3-dong Community Service Center"
+    "name_en": "Jangwi 3-dong Community Service Center",
+    "address_en": "170 Jangwi-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -10979,7 +11138,8 @@
     "norm_method": "desk",
     "source_url": "https://mediahub.seoul.go.kr/archives/1501863",
     "checked_at": "2026-12-02",
-    "name_en": "Dolgoji Life Arts & Culture Center"
+    "name_en": "Dolgoji Life Arts & Culture Center",
+    "address_en": "100-1 Hwarang-ro 32-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11050,7 +11210,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Seokgwan-dong Community Service Center"
+    "name_en": "Seokgwan-dong Community Service Center",
+    "address_en": "296 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11164,7 +11325,8 @@
     "raw_hours": "한파특보 발효시 24시간 운영",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Seongbuk-gu Office"
+    "name_en": "Seongbuk-gu Office",
+    "address_en": "168 Bomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11245,7 +11407,8 @@
     "raw_hours": "[평시]\n1. 평일 : 09:00 ~ 22:00\n2. 토/일 : 09:00 ~ 18:00\n3. 공휴일 : 09:00 ~ 18:00\n4. 매월 둘째, 넷째 월요일 미운영",
     "notes": "",
     "norm_method": "rule",
-    "name_en": "Arirang Cine Center"
+    "name_en": "Arirang Cine Center",
+    "address_en": "82 Arirang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11316,7 +11479,8 @@
     "raw_hours": "",
     "notes": "관공서 평일 근무시간(09~18시) 기준 추정",
     "norm_method": "default",
-    "name_en": "Jeongneung 3-dong Community Service Center (Temporary Office)"
+    "name_en": "Jeongneung 3-dong Community Service Center (Temporary Office)",
+    "address_en": "169 Jeongneung-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11391,7 +11555,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Plaza Dapsimni Telephone Office Branch"
+    "name_en": "KT Plaza Dapsimni Telephone Office Branch",
+    "address_en": "281 Cheonho-daero, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -11466,7 +11631,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "24시간",
     "notes": "CU",
-    "name_en": "Gunja Elementary School Branch"
+    "name_en": "Gunja Elementary School Branch",
+    "address_en": "22 Cheonho-daero 77-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -11541,7 +11707,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "24시간",
     "notes": "CU",
-    "name_en": "Dapsimni Branch"
+    "name_en": "Dapsimni Branch",
+    "address_en": "47-1 Dapsimni-ro 38-gil, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -11616,7 +11783,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "24시간",
     "notes": "CU",
-    "name_en": "Dongseon-daero Branch"
+    "name_en": "Dongseon-daero Branch",
+    "address_en": "1 Dongsomun-ro 27-gil, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11681,7 +11849,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Gireum-dong"
+    "name_en": "Shinhan Bank Gireum-dong",
+    "address_en": "229 Dongsomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11746,7 +11915,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Dapsimni"
+    "name_en": "Shinhan Bank Dapsimni",
+    "address_en": "22 Jeonnong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -11811,7 +11981,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Donam-dong"
+    "name_en": "Shinhan Bank Donam-dong",
+    "address_en": "89 Dongsomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11876,7 +12047,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Dolgoji Station"
+    "name_en": "Shinhan Bank Dolgoji Station",
+    "address_en": "254 Hwarang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -11941,7 +12113,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Jangan-dong"
+    "name_en": "Shinhan Bank Jangan-dong",
+    "address_en": "119 Janghan-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12006,7 +12179,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Janghanpyeong Station Financial Center"
+    "name_en": "Shinhan Bank Janghanpyeong Station Financial Center",
+    "address_en": "425 Cheonho-daero, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12071,7 +12245,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "평일 09:00~16:00",
     "notes": "신한은행",
-    "name_en": "Shinhan Bank Jegi-dong Station"
+    "name_en": "Shinhan Bank Jegi-dong Station",
+    "address_en": "137 Wangsan-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12146,7 +12321,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Anam Station Branch"
+    "name_en": "KT Store Anam Station Branch",
+    "address_en": "91-1 Goryeodae-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -12221,7 +12397,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Plaza HUFS Branch"
+    "name_en": "KT Plaza HUFS Branch",
+    "address_en": "7 Hwigyeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12296,7 +12473,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Cheongnyangni Station Exit 2 Branch"
+    "name_en": "KT Store Cheongnyangni Station Exit 2 Branch",
+    "address_en": "6-1 Hongneung-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12371,7 +12549,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Janghanpyeong Station Branch"
+    "name_en": "KT Store Janghanpyeong Station Branch",
+    "address_en": "3 Janghan-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12446,7 +12625,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Kyung Hee Univ. Samgeori Branch"
+    "name_en": "KT Store Kyung Hee Univ. Samgeori Branch",
+    "address_en": "1 Kyungheedae-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12521,7 +12701,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Dapsimni Sageori Branch"
+    "name_en": "KT Store Dapsimni Sageori Branch",
+    "address_en": "102 Jeonnong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12596,7 +12777,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Jeonnong Sageori Branch"
+    "name_en": "KT Store Jeonnong Sageori Branch",
+    "address_en": "122 Sagajeong-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12671,7 +12853,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Sinseol-dong Station Branch"
+    "name_en": "KT Store Sinseol-dong Station Branch",
+    "address_en": "1 Hanbit-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -12746,7 +12929,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Plaza Jeongneung Market Entrance Branch"
+    "name_en": "KT Plaza Jeongneung Market Entrance Branch",
+    "address_en": "43 Bogungmun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -12821,7 +13005,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Plaza Sungshin Women's Univ. Entrance Station Branch"
+    "name_en": "KT Plaza Sungshin Women's Univ. Entrance Station Branch",
+    "address_en": "98 Dongsomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -12896,7 +13081,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Plaza Hansung University Entrance Station Branch"
+    "name_en": "KT Plaza Hansung University Entrance Station Branch",
+    "address_en": "16 Dongsomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -12971,7 +13157,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Gireum New Town Branch"
+    "name_en": "KT Store Gireum New Town Branch",
+    "address_en": "33 Gireum-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -13046,7 +13233,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Lotte Castle Branch"
+    "name_en": "KT Store Lotte Castle Branch",
+    "address_en": "11 Gireum-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -13121,7 +13309,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Anam Ogori Branch"
+    "name_en": "KT Store Anam Ogori Branch",
+    "address_en": "2-1 Yangnyeongsi-ro, Dongdaemun-gu, Seoul"
    }
   },
   {
@@ -13196,7 +13385,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Bomun Station Branch"
+    "name_en": "KT Store Bomun Station Branch",
+    "address_en": "115 Bomun-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -13271,7 +13461,8 @@
     "source": "seoul_climate_shelter",
     "raw_hours": "10:00~20:00",
     "notes": "KT · 주말 운영 여부 확인 필요",
-    "name_en": "KT Store Sungshin Women's Univ. Entrance Station Exit 6 Branch"
+    "name_en": "KT Store Sungshin Women's Univ. Entrance Station Exit 6 Branch",
+    "address_en": "16 Arirang-ro, Seongbuk-gu, Seoul"
    }
   },
   {
@@ -13346,7 +13537,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13421,7 +13613,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Hanshin Apartment Gazebo"
+    "name_en": "Hanshin Apartment Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13496,7 +13689,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13571,7 +13765,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13646,7 +13841,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13721,7 +13917,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13796,7 +13993,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13871,7 +14069,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -13946,7 +14145,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14021,7 +14221,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14096,7 +14297,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14171,7 +14373,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14246,7 +14449,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -14321,7 +14525,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -14396,7 +14601,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -14471,7 +14677,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14546,7 +14753,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14621,7 +14829,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14696,7 +14905,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -14771,7 +14981,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -14846,7 +15057,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -14921,7 +15133,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -14996,7 +15209,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -15071,7 +15285,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -15146,7 +15361,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15221,7 +15437,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15296,7 +15513,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15371,7 +15589,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15446,7 +15665,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15521,7 +15741,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15596,7 +15817,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15671,7 +15893,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15746,7 +15969,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15821,7 +16045,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15896,7 +16121,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -15971,7 +16197,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -16046,7 +16273,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -16123,7 +16351,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16198,7 +16427,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16273,7 +16503,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16348,7 +16579,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16423,7 +16655,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16498,7 +16731,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16573,7 +16807,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16648,7 +16883,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16723,7 +16959,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16798,7 +17035,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16873,7 +17111,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -16948,7 +17187,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17023,7 +17263,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17098,7 +17339,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17173,7 +17415,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17248,7 +17491,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17323,7 +17567,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17398,7 +17643,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Jangsu Village Gazebo"
+    "name_en": "Jangsu Village Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17473,7 +17719,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17548,7 +17795,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17623,7 +17871,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -17698,7 +17947,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17773,7 +18023,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17848,7 +18099,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17923,7 +18175,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -17998,7 +18251,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -18073,7 +18327,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -18148,7 +18403,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -18223,7 +18479,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -18298,7 +18555,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -18373,7 +18631,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -18448,7 +18707,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18523,7 +18783,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18598,7 +18859,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18673,7 +18935,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18748,7 +19011,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18823,7 +19087,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18898,7 +19163,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -18973,7 +19239,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -19048,7 +19315,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19123,7 +19391,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19198,7 +19467,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19273,7 +19543,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19348,7 +19619,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19423,7 +19695,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19498,7 +19771,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19573,7 +19847,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -19648,7 +19923,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -19723,7 +19999,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -19798,7 +20075,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -19873,7 +20151,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -19948,7 +20227,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20023,7 +20303,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20098,7 +20379,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20173,7 +20455,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20248,7 +20531,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20323,7 +20607,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20398,7 +20683,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20473,7 +20759,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20548,7 +20835,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20623,7 +20911,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20698,7 +20987,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20773,7 +21063,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -20848,7 +21139,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20923,7 +21215,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -20998,7 +21291,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21073,7 +21367,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21148,7 +21443,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21223,7 +21519,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21298,7 +21595,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21373,7 +21671,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21448,7 +21747,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21523,7 +21823,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21598,7 +21899,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -21673,7 +21975,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -21748,7 +22051,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -21823,7 +22127,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -21898,7 +22203,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -21973,7 +22279,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22048,7 +22355,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22123,7 +22431,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22198,7 +22507,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22273,7 +22583,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -22348,7 +22659,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -22423,7 +22735,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -22498,7 +22811,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -22573,7 +22887,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22648,7 +22963,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22723,7 +23039,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22798,7 +23115,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22873,7 +23191,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -22948,7 +23267,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23023,7 +23343,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23098,7 +23419,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23173,7 +23495,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23248,7 +23571,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23323,7 +23647,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23398,7 +23723,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23473,7 +23799,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23548,7 +23875,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23623,7 +23951,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23698,7 +24027,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23773,7 +24103,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23848,7 +24179,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23923,7 +24255,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -23998,7 +24331,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24073,7 +24407,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24148,7 +24483,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -24223,7 +24559,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -24298,7 +24635,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24373,7 +24711,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -24448,7 +24787,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24523,7 +24863,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24598,7 +24939,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24673,7 +25015,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24748,7 +25091,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -24823,7 +25167,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -24898,7 +25243,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -24973,7 +25319,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25048,7 +25395,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25123,7 +25471,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25198,7 +25547,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25273,7 +25623,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -25350,7 +25701,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25427,7 +25779,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25504,7 +25857,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25581,7 +25935,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25658,7 +26013,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25733,7 +26089,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25808,7 +26165,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25883,7 +26241,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -25958,7 +26317,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26033,7 +26393,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26108,7 +26469,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26183,7 +26545,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26258,7 +26621,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26333,7 +26697,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26408,7 +26773,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26483,7 +26849,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -26560,7 +26927,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26637,7 +27005,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26712,7 +27081,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26789,7 +27159,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26866,7 +27237,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -26943,7 +27315,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27020,7 +27393,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27095,7 +27469,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -27170,7 +27545,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -27245,7 +27621,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -27320,7 +27697,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -27395,7 +27773,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -27470,7 +27849,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -27545,7 +27925,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27620,7 +28001,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27695,7 +28077,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27770,7 +28153,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27845,7 +28229,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27920,7 +28305,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -27997,7 +28383,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28072,7 +28459,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28147,7 +28535,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -28222,7 +28611,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28297,7 +28687,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28372,7 +28763,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28447,7 +28839,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28522,7 +28915,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28597,7 +28991,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28672,7 +29067,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28747,7 +29143,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -28822,7 +29219,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28897,7 +29295,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -28972,7 +29371,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -29047,7 +29447,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -29122,7 +29523,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -29197,7 +29599,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -29272,7 +29675,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29347,7 +29751,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29422,7 +29827,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29497,7 +29903,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29572,7 +29979,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Picnic table"
+    "name_en": "Picnic table",
+    "address_en": null
    }
   },
   {
@@ -29647,7 +30055,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29722,7 +30131,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29797,7 +30207,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29872,7 +30283,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -29947,7 +30359,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30022,7 +30435,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30097,7 +30511,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30172,7 +30587,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30247,7 +30663,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30322,7 +30739,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30397,7 +30815,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30472,7 +30891,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30547,7 +30967,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30622,7 +31043,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30697,7 +31119,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30772,7 +31195,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30847,7 +31271,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30922,7 +31347,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -30999,7 +31425,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31076,7 +31503,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31153,7 +31581,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31230,7 +31659,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31307,7 +31737,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31382,7 +31813,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31457,7 +31889,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "등받이 없음",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31532,7 +31965,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31607,7 +32041,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31682,7 +32117,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Gazebo"
+    "name_en": "Gazebo",
+    "address_en": null
    }
   },
   {
@@ -31757,7 +32193,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31832,7 +32269,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31907,7 +32345,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -31982,7 +32421,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -32057,7 +32497,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -32132,7 +32573,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -32207,7 +32649,8 @@
     "source": "openstreetmap",
     "raw_hours": "",
     "notes": "",
-    "name_en": "Bench"
+    "name_en": "Bench",
+    "address_en": null
    }
   },
   {
@@ -32280,7 +32723,8 @@
     "source": "ddm_gov",
     "source_url": "https://www.ddm.go.kr/www/contents.do?key=680",
     "checked_at": "2026-12-02",
-    "norm_method": "desk"
+    "norm_method": "desk",
+    "address_en": "165 Hoegi-ro, Dongdaemun-gu, Seoul"
    }
   }
  ]
