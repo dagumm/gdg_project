@@ -38,6 +38,7 @@ def keyword(address: str) -> str:
     a = re.sub(r"\(.*?\)", " ", address).replace(",", " ")
     a = re.sub(r"\s+", " ", a).strip()
     a = PREFIX.sub("", a)
+    a = re.sub(r"(로|길) (\d+[가-힣]?길)", r"\1\2", a)  # '사가정로 2길' → '사가정로2길'
     for pat in (ROAD, JIBUN):
         m = pat.match(a)
         if m:
