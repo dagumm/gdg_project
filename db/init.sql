@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS places (
     indoor           BOOLEAN NOT NULL,
     geom             GEOGRAPHY(Point, 4326) NOT NULL,
     address          TEXT,
+    address_en       TEXT,
     access           TEXT,
     hours            JSONB,
     hours_confidence TEXT,
@@ -25,6 +26,9 @@ CREATE TABLE IF NOT EXISTS places (
     norm_method      TEXT,
     updated_at       TIMESTAMPTZ DEFAULT now()
 );
+
+-- 12/10 추가: 이미 만든 DB에도 영어 주소 칸을 붙인다
+ALTER TABLE places ADD COLUMN IF NOT EXISTS address_en TEXT;
 
 -- 반경 조회(ST_DWithin)용 공간 인덱스
 CREATE INDEX IF NOT EXISTS places_geom_idx ON places USING GIST (geom);

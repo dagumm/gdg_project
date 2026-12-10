@@ -18,7 +18,7 @@ OVERRIDES = Path(__file__).resolve().parent / "overrides.json"
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 PRESETS = {"weekday_9_18": {d: ([["09:00", "18:00"]] if d not in ("sat", "sun") else []) for d in DAYS}}
 DEFAULTS = {
-    "name_en": None, "closed_rule": "", "holiday_closed": None, "cold_alert_hours": None, "season": None,
+    "name_en": None, "address_en": None, "closed_rule": "", "holiday_closed": None, "cold_alert_hours": None, "season": None,
     "amenities": [], "capacity": None, "raw_hours": None, "notes": None,
 }
 
