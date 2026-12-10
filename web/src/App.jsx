@@ -4,7 +4,7 @@ import PlaceCard from './components/PlaceCard.jsx'
 import Onboarding from './components/Onboarding.jsx'
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://freeseat.duckdns.org/v1'
+  import.meta.env.VITE_API_BASE_URL || 'https://freeseat.duckdns.org/v1'
 ).replace(/\/$/, '')
 
 const DEFAULT_LAT = 37.5863
@@ -38,6 +38,13 @@ function getDetailValue(data, keys) {
   }
 
   return '정보 없음'
+}
+
+// API의 access 값을 이용 대상 문구로 바꾼다
+function accessText(access, isEnglish) {
+  if (access === 'anyone') return isEnglish ? 'Anyone' : '누구나'
+  if (access === 'check') return isEnglish ? 'Check before visiting' : '확인 필요'
+  return isEnglish ? 'No information' : '정보 없음'
 }
 
 export default function App() {
@@ -218,14 +225,16 @@ export default function App() {
   }, [places, mapReady])
 
   // 카드 클릭 시 상세 API 호출
-  async function openDetail(place) {// 카카오맵 길찾기
-function openKakaoMap(place) {
-  const url = `https://map.kakao.com/link/to/${encodeURIComponent(
-    place.name
-  )},${place.lat},${place.lon}`
+  // 카카오맵 길찾기: 카카오맵(앱 또는 웹)을 열어 이 장소까지 길 안내
+  function openKakaoMap(place) {
+    const url = `https://map.kakao.com/link/to/${encodeURIComponent(
+      place.name
+    )},${place.lat},${place.lon}`
 
-  window.open(url, '_blank', 'noopener,noreferrer')
-}
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
+  async function openDetail(place) {
     if (mapRef.current) {
       mapRef.current.panTo(
         new window.kakao.maps.LatLng(place.lat, place.lon)
@@ -320,8 +329,8 @@ function openKakaoMap(place) {
 
           <h2>{selectedPlace.name}</h2>
           <button onClick={() => openKakaoMap(selectedPlace)}>
-  길찾기
-</button>
+            {isEnglish ? 'Directions' : '길찾기'}
+          </button>
 
           {detailLoading && (
             <p>
@@ -337,10 +346,8 @@ function openKakaoMap(place) {
             <div>
               <p>
                 <strong>{isEnglish ? 'Operating Hours' : '운영시간'}</strong><br />
-                {getDetailValue(detailData, [
-                  'operating_hours', 'opening_hours',
-                  'business_hours', 'hours', '운영시간'
-                ])}
+                {/* hours는 요일별 데이터라 사람이 읽는 원문 raw_hours를 보여 준다 */}
+                {getDetailValue(detailData, ['raw_hours'])}
               </p>
 
               <p>
@@ -352,17 +359,12 @@ function openKakaoMap(place) {
 
               <p>
                 <strong>{isEnglish ? 'Eligible Users' : '이용 대상'}</strong><br />
-                {getDetailValue(detailData, [
-                  'target', 'usage_target',
-                  'eligible_users', '이용 대상'
-                ])}
+                {accessText(detailData.access, isEnglish)}
               </p>
 
               <p>
                 <strong>{isEnglish ? 'Source' : '출처'}</strong><br />
-                {getDetailValue(detailData, [
-                  'source', 'sources', '출처'
-                ])}
+                {detailData.source_info?.name || getDetailValue(detailData, ['source'])}
               </p>
             </div>
           )}
