@@ -1,0 +1,15 @@
+# Let's Encrypt 무료 인증서 발급처(cert-manager용). 서버에 cert-manager를 먼저 설치해야 한다(PR 설명 참고).
+# HTTP-01 방식: Let's Encrypt가 http://freeseat.duckdns.org/.well-known/acme-challenge/... 로 확인하므로 80번이 열려 있어야 한다.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt
+spec:
+  acme:
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-account-key
+    solvers:
+      - http01:
+          ingress:
+            ingressClassName: traefik
