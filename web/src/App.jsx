@@ -11,6 +11,11 @@ const DEFAULT_LAT = 37.5863
 const DEFAULT_LON = 127.0292
 const SETTINGS_KEY = 'userSettings'
 
+// 서비스 지역(성북구·동대문구)을 대략 감싸는 사각형
+function inServiceArea(lat, lon) {
+  return lat >= 37.56 && lat <= 37.63 && lon >= 126.98 && lon <= 127.09
+}
+
 // 저장된 설정 불러오기
 function readSettings() {
   try {
@@ -57,13 +62,14 @@ export default function App() {
   const [mapReady, setMapReady] = useState(false)
   const [error, setError] = useState('')
 
-  // 현재 위치
-  const [lat, setLat] = useState(DEFAULT_LAT)
-  const [lon, setLon] = useState(DEFAULT_LON)
+  // 브라우저가 알려 준 현재 위치. null이면 아직 모름, 'failed'면 못 받음
+  const [geo, setGeo] = useState(() =>
+    navigator.geolocation ? null : 'failed'
+  )
 
   // 온보딩 및 설정
   const [settings, setSettings] = useState(
-    () => readSettings() || { lang: 'ko', prefs: [] }
+    () => readSettings() || { lang: 'ko', prefs: [], location: { mode: 'current' } }
   )
   const [showSettings, setShowSettings] = useState(
     () => !readSettings()
@@ -77,21 +83,43 @@ export default function App() {
 
   const isEnglish = settings.lang === 'en'
 
-  // 현재 위치 가져오기
+  // 기준 위치 정하기: 설정에서 고른 곳 → 없으면 현재 위치 → 그것도 안 되면 안암역
+  const savedLocation = settings.location
+  const useManual = savedLocation?.mode === 'manual'
+
   useEffect(() => {
-    if (!navigator.geolocation) return
+    if (useManual || !navigator.geolocation) return
 
     navigator.geolocation.getCurrentPosition(
-      (position) => {
-        setLat(position.coords.latitude)
-        setLon(position.coords.longitude)
-      },
-      () => {
-        setLat(DEFAULT_LAT)
-        setLon(DEFAULT_LON)
-      }
+      (position) =>
+        setGeo({
+          lat: position.coords.latitude,
+          lon: position.coords.longitude,
+        }),
+      () => setGeo('failed')
     )
-  }, [])
+  }, [useManual])
+
+  // locationName: null이면 현재 위치, 'default'면 안암역(기본), 그 밖은 고른 장소 이름
+  let lat = DEFAULT_LAT
+  let lon = DEFAULT_LON
+  let locationName = 'default'
+  if (useManual) {
+    lat = savedLocation.lat
+    lon = savedLocation.lon
+    locationName = savedLocation.name
+  } else if (geo && geo !== 'failed') {
+    lat = geo.lat
+    lon = geo.lon
+    locationName = null
+  }
+
+  const locationLabel =
+    locationName === null
+      ? (isEnglish ? 'Current location' : '현재 위치')
+      : locationName === 'default'
+        ? (isEnglish ? 'Anam Station (default)' : '안암역 (기본)')
+        : locationName
 
   // 현재 월 확인
   const month = new Date().getMonth() + 1
@@ -102,6 +130,7 @@ export default function App() {
     const normalizedSettings = {
       lang: newSettings.lang,
       prefs: newSettings.prefs || [],
+      location: newSettings.location || { mode: 'current' },
     }
 
     localStorage.setItem(
@@ -289,10 +318,21 @@ export default function App() {
         style={{ width: '100%', height: '50vh' }}
       />
 
-      {/* 설정 버튼 */}
-      <button onClick={() => setShowSettings(true)}>
-        {isEnglish ? 'Settings' : '설정'}
-      </button>
+      {/* 기준 위치 + 설정 버튼 */}
+      <div>
+        {isEnglish ? 'Location' : '기준 위치'}: {locationLabel}{' '}
+        <button onClick={() => setShowSettings(true)}>
+          {isEnglish ? 'Change · Settings' : '변경 · 설정'}
+        </button>
+      </div>
+
+      {!inServiceArea(lat, lon) && (
+        <p>
+          {isEnglish
+            ? 'This location is outside our service area (Seongbuk·Dongdaemun). There may be no places nearby.'
+            : '이 위치는 서비스 지역(성북·동대문) 밖이에요. 근처에 쉼터가 없을 수 있어요.'}
+        </p>
+      )}
 
       {/* 야외 포함 토글 */}
       <label>
