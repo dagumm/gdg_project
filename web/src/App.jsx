@@ -1,8 +1,44 @@
 
 import { useEffect, useRef, useState } from 'react'
 import PlaceCard from './components/PlaceCard.jsx'
+import Onboarding from './components/Onboarding.jsx'
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL || 'http://freeseat.duckdns.org/v1'
+).replace(/\/$/, '')
+
+const DEFAULT_LAT = 37.5863
+const DEFAULT_LON = 127.0292
+const SETTINGS_KEY = 'userSettings'
+
+// 저장된 설정 불러오기
+function readSettings() {
+  try {
+    return JSON.parse(localStorage.getItem(SETTINGS_KEY)) || null
+  } catch {
+    return null
+  }
+}
+
+// 상세 정보에서 필드값 가져오기
+function getDetailValue(data, keys) {
+  for (const key of keys) {
+    if (
+      data?.[key] !== undefined &&
+      data?.[key] !== null &&
+      data[key] !== ''
+    ) {
+      const value = data[key]
+
+      if (Array.isArray(value)) return value.join(', ')
+      if (typeof value === 'object') return JSON.stringify(value)
+
+      return String(value)
+    }
+  }
+
+  return '정보 없음'
+}
 
 export default function App() {
   const mapBoxRef = useRef(null)
@@ -14,16 +50,67 @@ export default function App() {
   const [mapReady, setMapReady] = useState(false)
   const [error, setError] = useState('')
 
-  // 안암역을 기준 위치로 사용
-  const lat = 37.5863
-  const lon = 127.0292
+  // 현재 위치
+  const [lat, setLat] = useState(DEFAULT_LAT)
+  const [lon, setLon] = useState(DEFAULT_LON)
+
+  // 온보딩 및 설정
+  const [settings, setSettings] = useState(
+    () => readSettings() || { lang: 'ko', prefs: [] }
+  )
+  const [showSettings, setShowSettings] = useState(
+    () => !readSettings()
+  )
+
+  // 상세 화면 상태
+  const [selectedPlace, setSelectedPlace] = useState(null)
+  const [detail, setDetail] = useState(null)
+  const [detailLoading, setDetailLoading] = useState(false)
+  const [detailError, setDetailError] = useState('')
+
+  const isEnglish = settings.lang === 'en'
+
+  // 현재 위치 가져오기
+  useEffect(() => {
+    if (!navigator.geolocation) return
+
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        setLat(position.coords.latitude)
+        setLon(position.coords.longitude)
+      },
+      () => {
+        setLat(DEFAULT_LAT)
+        setLon(DEFAULT_LON)
+      }
+    )
+  }, [])
 
   // 현재 월 확인
   const month = new Date().getMonth() + 1
   const isWinter = month >= 11 || month <= 3
 
-  // 실제 API에서 장소 데이터 가져오기
+  // 설정 저장
+  function saveSettings(newSettings) {
+    const normalizedSettings = {
+      lang: newSettings.lang,
+      prefs: newSettings.prefs || [],
+    }
+
+    localStorage.setItem(
+      SETTINGS_KEY,
+      JSON.stringify(normalizedSettings)
+    )
+
+    setSettings(normalizedSettings)
+    setShowSettings(false)
+  }
+
+  // 주변 장소 API
   useEffect(() => {
+    // 온보딩 또는 설정 중에는 API 호출하지 않음
+    if (showSettings) return
+
     async function fetchPlaces() {
       try {
         setError('')
@@ -33,10 +120,25 @@ export default function App() {
           lon: String(lon),
         })
 
-        // 11~3월이고 야외 포함이 OFF일 때만 실내 필터 + 도보 15분.
-        // 야외 포함을 켜면 prefs·walk_min 없이 불러 기본(도보 5분)으로 보여 준다(벤치가 너무 많아지는 걸 막음)
+        // 사용자가 선택한 선호 조건
+        const selectedPrefs = [...settings.prefs]
+
+        // 겨울철 실내 선호 기본 적용
+        if (
+          isWinter &&
+          !includeOutdoor &&
+          !selectedPrefs.includes('indoor')
+        ) {
+          selectedPrefs.push('indoor')
+        }
+
+        // 선택한 선호 조건을 API에 전달
+        if (selectedPrefs.length > 0) {
+          params.set('prefs', selectedPrefs.join(','))
+        }
+
+        // 겨울철 실내 필터일 때 도보 15분
         if (isWinter && !includeOutdoor) {
-          params.set('prefs', 'indoor')
           params.set('walk_min', '15')
         }
 
@@ -49,16 +151,27 @@ export default function App() {
         }
 
         const result = await response.json()
-
         setPlaces(result.places ?? result)
       } catch (err) {
         console.error('장소 데이터 불러오기 실패:', err)
-        setError('장소 정보를 불러오지 못했습니다.')
+        setError(
+          isEnglish
+            ? 'Failed to load places.'
+            : '장소 정보를 불러오지 못했습니다.'
+        )
       }
     }
 
     fetchPlaces()
-  }, [includeOutdoor, isWinter])
+  }, [
+    includeOutdoor,
+    isWinter,
+    lat,
+    lon,
+    settings.prefs,
+    showSettings,
+    isEnglish,
+  ])
 
   // 카카오 지도 생성
   useEffect(() => {
@@ -66,7 +179,7 @@ export default function App() {
       const { kakao } = window
 
       const map = new kakao.maps.Map(mapBoxRef.current, {
-        center: new kakao.maps.LatLng(lat, lon),
+        center: new kakao.maps.LatLng(DEFAULT_LAT, DEFAULT_LON),
         level: 4,
       })
 
@@ -75,17 +188,24 @@ export default function App() {
     })
   }, [])
 
-  // 실제 API 장소 데이터로 마커 표시
+  // 현재 위치로 지도 중심 이동
+  useEffect(() => {
+    if (!mapReady || !mapRef.current) return
+
+    mapRef.current.setCenter(
+      new window.kakao.maps.LatLng(lat, lon)
+    )
+  }, [lat, lon, mapReady])
+
+  // 장소 마커 표시
   useEffect(() => {
     if (!mapReady || !mapRef.current) return
 
     const { kakao } = window
 
-    // 기존 마커 제거
     markersRef.current.forEach((marker) => marker.setMap(null))
     markersRef.current = []
 
-    // 새로운 장소 마커 생성
     places.forEach((p) => {
       const marker = new kakao.maps.Marker({
         map: mapRef.current,
@@ -97,21 +217,70 @@ export default function App() {
     })
   }, [places, mapReady])
 
-  // 카드를 누르면 지도를 해당 장소로 이동
-  function moveTo(place) {
-    if (!mapRef.current) return
+  // 카드 클릭 시 상세 API 호출
+  async function openDetail(place) {// 카카오맵 길찾기
+function openKakaoMap(place) {
+  const url = `https://map.kakao.com/link/to/${encodeURIComponent(
+    place.name
+  )},${place.lat},${place.lon}`
 
-    mapRef.current.panTo(
-      new window.kakao.maps.LatLng(place.lat, place.lon)
-    )
+  window.open(url, '_blank', 'noopener,noreferrer')
+}
+    if (mapRef.current) {
+      mapRef.current.panTo(
+        new window.kakao.maps.LatLng(place.lat, place.lon)
+      )
+    }
+
+    setSelectedPlace(place)
+    setDetail(null)
+    setDetailError('')
+    setDetailLoading(true)
+
+    try {
+      const response = await fetch(
+        `${API_BASE_URL}/places/${encodeURIComponent(place.id)}`
+      )
+
+      if (!response.ok) {
+        throw new Error(`상세 API 오류: ${response.status}`)
+      }
+
+      const result = await response.json()
+      setDetail(result.place ?? result)
+    } catch (err) {
+      console.error('상세 정보 불러오기 실패:', err)
+      setDetailError(
+        isEnglish
+          ? 'Failed to load details.'
+          : '상세 정보를 불러오지 못했습니다.'
+      )
+    } finally {
+      setDetailLoading(false)
+    }
   }
+
+  // 상세 화면 닫기
+  function closeDetail() {
+    setSelectedPlace(null)
+    setDetail(null)
+    setDetailError('')
+  }
+
+  const detailData = detail?.place ?? detail
 
   return (
     <div>
+      {/* 지도 */}
       <div
         ref={mapBoxRef}
         style={{ width: '100%', height: '50vh' }}
       />
+
+      {/* 설정 버튼 */}
+      <button onClick={() => setShowSettings(true)}>
+        {isEnglish ? 'Settings' : '설정'}
+      </button>
 
       {/* 야외 포함 토글 */}
       <label>
@@ -120,23 +289,104 @@ export default function App() {
           checked={includeOutdoor}
           onChange={(e) => setIncludeOutdoor(e.target.checked)}
         />
-        야외 포함
+        {isEnglish ? 'Include outdoor' : '야외 포함'}
       </label>
 
       {error && <p>{error}</p>}
 
-      {/* 실제 API 장소 목록 */}
+      {/* 장소 목록 */}
       <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
         {places.map((p) => (
           <li key={p.id}>
             <PlaceCard
               place={p}
-              onClick={() => moveTo(p)}
+              onClick={() => openDetail(p)}
+              lang={settings.lang}
             />
           </li>
         ))}
       </ul>
+
+      {/* 상세 화면 */}
+      {selectedPlace && (
+        <section style={{
+          padding: '20px',
+          border: '1px solid #ddd',
+          marginTop: '20px',
+        }}>
+          <button onClick={closeDetail}>
+            {isEnglish ? 'Back' : '뒤로 가기'}
+          </button>
+
+          <h2>{selectedPlace.name}</h2>
+          <button onClick={() => openKakaoMap(selectedPlace)}>
+  길찾기
+</button>
+
+          {detailLoading && (
+            <p>
+              {isEnglish
+                ? 'Loading details...'
+                : '상세 정보를 불러오는 중...'}
+            </p>
+          )}
+
+          {detailError && <p>{detailError}</p>}
+
+          {detailData && !detailLoading && (
+            <div>
+              <p>
+                <strong>{isEnglish ? 'Operating Hours' : '운영시간'}</strong><br />
+                {getDetailValue(detailData, [
+                  'operating_hours', 'opening_hours',
+                  'business_hours', 'hours', '운영시간'
+                ])}
+              </p>
+
+              <p>
+                <strong>{isEnglish ? 'Address' : '주소'}</strong><br />
+                {getDetailValue(detailData, [
+                  'address', 'road_address', '주소'
+                ])}
+              </p>
+
+              <p>
+                <strong>{isEnglish ? 'Eligible Users' : '이용 대상'}</strong><br />
+                {getDetailValue(detailData, [
+                  'target', 'usage_target',
+                  'eligible_users', '이용 대상'
+                ])}
+              </p>
+
+              <p>
+                <strong>{isEnglish ? 'Source' : '출처'}</strong><br />
+                {getDetailValue(detailData, [
+                  'source', 'sources', '출처'
+                ])}
+              </p>
+            </div>
+          )}
+        </section>
+      )}
+
+      {/* 온보딩 및 설정 화면 */}
+      {showSettings && (
+        <div style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 1000,
+          backgroundColor: 'white',
+          overflowY: 'auto',
+        }}>
+          <Onboarding
+            initialSettings={settings}
+            onSave={saveSettings}
+          />
+        </div>
+      )}
     </div>
   )
 }
+
+
 

@@ -1,15 +1,20 @@
 # 서버(k3s)용. 서버에서 저장소를 받은 뒤:
 #   cp infra/k8s/overlays/server/secret.env.example infra/k8s/overlays/server/secret.env  (값 채우기)
+#   (처음 한 번) cert-manager 설치:
+#   sudo kubectl apply -f https://github.com/cert-manager/cert-manager/releases/latest/download/cert-manager.yaml
 #   sudo kubectl apply -k infra/k8s/overlays/server
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ../../base
   - ingress.yaml
+  - web.yaml              # 웹앱(프론트엔드, httpd)
+  - cluster-issuer.yaml   # HTTPS 인증서 발급처 (cert-manager 필요)
   - ../../../monitoring   # Prometheus·Grafana (밖으로 열지 않음)
 images:   # CI가 main push 때 올린 이미지를 쓴다
   - {name: free-seat-api, newName: ghcr.io/dagumm/gdg_project-api, newTag: latest}
   - {name: free-seat-pipeline, newName: ghcr.io/dagumm/gdg_project-pipeline, newTag: latest}
+  - {name: free-seat-web, newName: ghcr.io/dagumm/gdg_project-web, newTag: latest}
 secretGenerator:
   - name: app-secrets
     namespace: free-seat

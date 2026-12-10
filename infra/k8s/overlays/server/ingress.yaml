@@ -1,15 +1,23 @@
-# k3s에 기본으로 들어 있는 Traefik이 80번 포트로 받아 API로 넘긴다.
-# /v1(API)과 /healthz만 밖에 연다. /metrics는 열지 않는다(내부 Prometheus만 사용).
-# HTTPS는 12/10~12/13 웹앱 배포 때 추가.
+# k3s에 기본으로 들어 있는 Traefik이 80(HTTP)·443(HTTPS) 번 포트로 받아 API로 넘긴다.
+# /v1(API)과 /healthz는 API로, 나머지(/)는 웹앱으로 보낸다. 더 긴 경로가 먼저라서 /v1이 /보다 우선한다.
+# API의 /metrics는 밖에 열지 않는다(/metrics로 오면 웹앱으로 간다).
+# HTTPS 인증서는 cert-manager가 Let's Encrypt에서 받아 freeseat-tls 시크릿에 넣고, 만료 전에 알아서 갱신한다.
+# HTTP도 당분간 그대로 받는다(프론트가 https 주소로 바꾼 뒤 HTTP→HTTPS 리다이렉트 추가).
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: api
   namespace: free-seat
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
 spec:
+  tls:
+    - hosts: [freeseat.duckdns.org]
+      secretName: freeseat-tls
   rules:
     - host: freeseat.duckdns.org
       http:
         paths:
           - {path: /v1, pathType: Prefix, backend: {service: {name: api, port: {number: 80}}}}
           - {path: /healthz, pathType: Exact, backend: {service: {name: api, port: {number: 80}}}}
+          - {path: /, pathType: Prefix, backend: {service: {name: web, port: {number: 80}}}}
