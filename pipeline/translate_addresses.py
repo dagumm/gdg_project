@@ -71,6 +71,10 @@ def apply(fc: dict, mapping: dict) -> int:
     return filled
 
 
+def save(mapping: dict) -> None:
+    MAPPING.write_text(json.dumps(mapping, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--apply-only", action="store_true", help="API 없이 address_en.json만 반영")
@@ -88,15 +92,23 @@ def main():
         print(f"변환할 주소 {len(todo)}개")
         missed = []
         for i, addr in enumerate(todo, 1):
-            en = lookup(keyword(addr), key)
+            en = None
+            for attempt in range(3):  # 잠깐 끊겨도 다시 시도
+                try:
+                    en = lookup(keyword(addr), key)
+                    break
+                except (OSError, TimeoutError) as e:  # 연결 끊김·시간 초과
+                    print(f"  재시도 {attempt + 1}/3: {addr} ({e})")
+                    time.sleep(2 * (attempt + 1))
             if en:
                 mapping[addr] = en
             else:
                 missed.append(addr)
-            if i % 20 == 0:
+            if i % 10 == 0:  # 중간에 멈춰도 결과가 남게 10개마다 저장
+                save(mapping)
                 print(f"  {i}/{len(todo)}")
             time.sleep(0.1)  # API에 무리 주지 않게
-        MAPPING.write_text(json.dumps(mapping, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+        save(mapping)
         if missed:
             print(f"못 찾은 주소 {len(missed)}개 (address_en.json에 직접 넣어도 됨):")
             for a in missed:
