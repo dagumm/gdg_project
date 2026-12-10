@@ -1,0 +1,11 @@
+# http:// 로 들어온 요청을 https:// 로 영구 이동(308)시킨다. Ingress api가 이 미들웨어를 쓴다.
+# 인증서 갱신용 경로(/.well-known/acme-challenge/...)는 cert-manager가 따로 만드는 Ingress로 가서 영향을 받지 않는다.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: free-seat
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
