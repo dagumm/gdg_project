@@ -7,6 +7,11 @@ services:
       REDIS_URL: redis://redis:6379/0
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-gpt-4.1-mini}
+      # 계정(12/14). 로컬 전용 기본 키. 서버는 secret.env의 AUTH_SECRET을 쓴다
+      AUTH_SECRET: ${AUTH_SECRET:-local-dev-only-secret}
+      KAKAO_REST_KEY: ${KAKAO_REST_KEY:-}
+      KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET:-}
+      KAKAO_REDIRECT_URIS: http://localhost:5173/
     depends_on: [db, redis]
 
   db:

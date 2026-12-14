@@ -28,6 +28,13 @@ spec:
             - {name: REDIS_URL, value: "redis://redis:6379/0"}
             - name: OPENAI_API_KEY
               valueFrom: {secretKeyRef: {name: app-secrets, key: OPENAI_API_KEY, optional: true}}
+            # 계정(12/14). AUTH_SECRET이 없으면 계정 API만 503, 나머지는 그대로 동작한다
+            - name: AUTH_SECRET
+              valueFrom: {secretKeyRef: {name: app-secrets, key: AUTH_SECRET, optional: true}}
+            - name: KAKAO_REST_KEY
+              valueFrom: {secretKeyRef: {name: app-secrets, key: KAKAO_REST_KEY, optional: true}}
+            - name: KAKAO_CLIENT_SECRET
+              valueFrom: {secretKeyRef: {name: app-secrets, key: KAKAO_CLIENT_SECRET, optional: true}}
           readinessProbe:   # DB까지 붙어야 트래픽을 받는다
             httpGet: {path: /readyz, port: 8000}
             periodSeconds: 5

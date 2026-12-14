@@ -58,3 +58,25 @@ CREATE TABLE IF NOT EXISTS events (
     created_at TIMESTAMPTZ DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS events_name_time_idx ON events (name, created_at);
+
+-- 12/14 추가: 계정. 이메일·비밀번호 가입 또는 카카오 로그인 중 하나 이상이 있어야 한다
+-- 비밀번호는 scrypt 해시로만 저장한다(원문 저장 안 함). 카카오는 회원번호만 저장한다
+CREATE TABLE IF NOT EXISTS users (
+    id            BIGSERIAL PRIMARY KEY,
+    email         TEXT UNIQUE,
+    password_hash TEXT,
+    kakao_id      TEXT UNIQUE,
+    nickname      TEXT NOT NULL,
+    lang          TEXT NOT NULL DEFAULT 'ko',
+    prefs         TEXT[] NOT NULL DEFAULT '{}',
+    created_at    TIMESTAMPTZ DEFAULT now(),
+    CHECK (email IS NOT NULL OR kakao_id IS NOT NULL)
+);
+
+-- 저장한 장소. 계정을 지우면 같이 지워진다
+CREATE TABLE IF NOT EXISTS saved_places (
+    user_id    BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    place_id   TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+    created_at TIMESTAMPTZ DEFAULT now(),
+    PRIMARY KEY (user_id, place_id)
+);
