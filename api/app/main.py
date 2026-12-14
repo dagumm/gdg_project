@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field, model_validator
 
+from . import accounts as A
 from . import events as E
 from . import places as P
 from .http_metrics import HttpMetrics
@@ -26,6 +27,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.add_middleware(HttpMetrics)  # 요청 수·응답 시간(F-12)
+app.include_router(A.router)  # 계정·저장한 장소(12/14)
 
 def _parse_at(at: str | None) -> datetime | None:
     if not at:

@@ -30,6 +30,10 @@ patches:
       - op: add
         path: /spec/template/spec/containers/0/env/-
         value: {name: CORS_ORIGINS, value: "https://freeseat.duckdns.org,http://freeseat.duckdns.org,http://localhost:5173"}
+      # 카카오 로그인 후 돌아올 주소. 카카오 개발자 콘솔의 Redirect URI와 똑같이 맞춘다
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: KAKAO_REDIRECT_URIS, value: "https://freeseat.duckdns.org/,http://localhost:5173/"}
   - target: {kind: Job}
     patch: |-
       - {op: add, path: /spec/template/spec/containers/0/imagePullPolicy, value: Always}

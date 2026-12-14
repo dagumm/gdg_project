@@ -52,8 +52,19 @@ docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/load_places
 | `GET /v1/places/{id}` | F-04 | 장소 상세, 원문 운영시간, `source_info`(출처·수집일) |
 | `POST /v1/recommend` | F-03 | `situation`(quick_sit·study·warm_up) 또는 `text`(200자 이하) 중 하나. 장소 3곳과 `reason`, LLM 실패 시 `fallback: true`, 결과 0건이면 `alternative` |
 | `POST /v1/events` | F-09 | 사용자 행동 기록. `{"events": [...]}` 최대 20개. 이름은 기능 명세서 6개만: `app_open`(lang, geo)·`results_shown`(screen, count, ms)·`empty_result`(screen, lat, lon → 250m 격자로만 저장)·`situation_click`(situation, fallback)·`card_open`(place_id, rank)·`navigate_click`(place_id, map_app). 202 `{accepted}`, DB 오류면 503 |
+| `POST /v1/auth/signup` | 계정 | `{email, password(8~72자), nickname(1~20자)}` → 201 `{token, user, is_new: true}`. 이미 있는 이메일이면 409 `email_taken` |
+| `POST /v1/auth/login` | 계정 | `{email, password}` → `{token, user, is_new: false}`. 틀리면 401 `invalid_credentials` |
+| `GET /v1/auth/kakao/url` | 계정 | `redirect_uri`, `state`(앱이 만든 임의 값 8자 이상) → `{url}`. 이 주소로 보내면 카카오 로그인 후 `redirect_uri?code=…&state=…`로 돌아온다 |
+| `POST /v1/auth/kakao` | 계정 | `{code, redirect_uri}` → `{token, user, is_new}`. 처음 로그인이면 `is_new: true`(온보딩으로 보내기) |
+| `GET·PATCH·DELETE /v1/me` | 계정 | 내 정보 `{id, nickname, email, kakao, lang, prefs}`. PATCH로 `nickname`·`lang`(ko·en)·`prefs`(최대 3개) 변경, DELETE는 탈퇴(저장한 장소도 삭제) |
+| `GET /v1/me/saved` | 계정 | 저장한 장소를 홈 카드와 같은 모양으로, 최근 저장 순. `lat`·`lon`을 주면 `walk_min` 계산(없으면 null) |
+| `PUT·DELETE /v1/me/saved/{id}` | 계정 | 장소 저장·저장 취소. 204, 없는 장소면 404 `place_not_found` |
 | `GET /metrics` | F-10·F-12 | Prometheus 메트릭(LLM 호출·지연·토큰·추정 비용·캐시·폴백) |
 | `GET /healthz`, `/readyz` | 운영 | 프로세스 살아 있음 / DB까지 준비됨 |
+
+계정 API는 `Authorization: Bearer <token>` 헤더로 로그인 상태를 보낸다(토큰 유효기간 30일, 로그아웃은 앱에서 토큰을 지우면 된다). 오류는 `detail`에 코드로 준다: `email_taken`, `invalid_credentials`, `unauthorized`(401: 다시 로그인), `kakao_failed`, `kakao_not_configured`, `bad_redirect_uri`, `auth_not_configured`, `place_not_found`. 회원가입·로그인·카카오는 IP당 분당 10회(`RATE_AUTH`)로 제한한다.
+
+서버에 계정을 켜려면 `secret.env`에 `AUTH_SECRET`(`openssl rand -hex 32`)과 `KAKAO_REST_KEY`(카카오 개발자 콘솔 > 앱 키 > REST API 키)를 넣고, 카카오 콘솔 > 카카오 로그인에서 기능을 켜고 Redirect URI에 `https://freeseat.duckdns.org/`와 `http://localhost:5173/`를 등록한다. 동의 항목은 닉네임(`profile_nickname`)만 쓴다. DB에는 `load_places.py --init`으로 `users`·`saved_places` 테이블을 추가한다.
 
 ## 모니터링 (F-12)
 
