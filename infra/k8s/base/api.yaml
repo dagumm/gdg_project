@@ -6,6 +6,16 @@ spec:
   selector: {app: api}
   ports: [{port: 80, targetPort: 8000}]
 ---
+# 정보 수정 제안의 내부 사진(12/14). 서버가 노드 1대라 API 파드 2개가 같은 볼륨을 함께 쓴다
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: photos
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests: {storage: 2Gi}
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -28,6 +38,13 @@ spec:
             - {name: REDIS_URL, value: "redis://redis:6379/0"}
             - name: OPENAI_API_KEY
               valueFrom: {secretKeyRef: {name: app-secrets, key: OPENAI_API_KEY, optional: true}}
+            # 계정(12/14). AUTH_SECRET이 없으면 계정 API만 503, 나머지는 그대로 동작한다
+            - name: AUTH_SECRET
+              valueFrom: {secretKeyRef: {name: app-secrets, key: AUTH_SECRET, optional: true}}
+            - name: KAKAO_REST_KEY
+              valueFrom: {secretKeyRef: {name: app-secrets, key: KAKAO_REST_KEY, optional: true}}
+            - name: KAKAO_CLIENT_SECRET
+              valueFrom: {secretKeyRef: {name: app-secrets, key: KAKAO_CLIENT_SECRET, optional: true}}
           readinessProbe:   # DB까지 붙어야 트래픽을 받는다
             httpGet: {path: /readyz, port: 8000}
             periodSeconds: 5
@@ -37,4 +54,9 @@ spec:
             periodSeconds: 10
           resources:
             requests: {cpu: 100m, memory: 128Mi}
-            limits: {memory: 256Mi}
+            limits: {memory: 384Mi}  # 12/14: 사진 처리 때문에 256 → 384
+          volumeMounts:
+            - {name: photos, mountPath: /data/photos}
+      volumes:
+        - name: photos
+          persistentVolumeClaim: {claimName: photos}

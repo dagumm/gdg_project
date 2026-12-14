@@ -20,3 +20,4 @@ dist/
 
 # 쿠버네티스 비밀 값
 infra/k8s/overlays/*/secret.env
+infra/k8s/overlays/*/grafana.env

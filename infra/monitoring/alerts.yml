@@ -1,0 +1,37 @@
+# 알림 규칙(F-12). Prometheus 화면의 Alerts 탭과 Grafana 대시보드에 뜬다.
+groups:
+  - name: free-seat
+    rules:
+      - alert: LLMSlow
+        # 최근 5분 LLM 응답 시간 95%가 3초를 넘으면
+        expr: histogram_quantile(0.95, sum by (le, task) (rate(llm_latency_seconds_bucket[5m]))) > 3
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM 응답이 느림 (task={{ $labels.task }}, p95 {{ $value | humanize }}초)"
+          description: "추천이 느려진 원인이 LLM 지연일 수 있다. 대시보드의 'LLM 응답 시간' 패널을 본다."
+
+      - alert: LLMFallbacksHigh
+        # 최근 10분 폴백이 5번 넘게 나면 (모델 실패·예산 초과 등)
+        expr: sum(increase(llm_fallbacks_total[10m])) > 5
+        labels: {severity: warning}
+        annotations:
+          summary: "LLM 폴백이 잦음 (10분에 {{ $value | humanize }}번)"
+          description: "OpenAI 오류, 일일 토큰 예산 초과, 응답 형식 오류 중 하나. 'LLM 호출 결과' 패널의 reason을 본다."
+
+      - alert: APIErrorsHigh
+        # 최근 5분 5xx 비율이 5%를 넘으면
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) / clamp_min(sum(rate(http_requests_total[5m])), 0.001) > 0.05
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "API 오류율 {{ $value | humanizePercentage }}"
+          description: "DB 연결이나 배포 문제일 수 있다. 'API 오류율'과 'API 응답 시간' 패널을 본다."
+
+      - alert: LLMDailyCostHigh
+        # 하루 추정 비용이 $0.30을 넘으면 (월 $10 한도의 하루 몫)
+        expr: sum(increase(llm_cost_usd_total[24h])) > 0.3
+        labels: {severity: warning}
+        annotations:
+          summary: "오늘 LLM 추정 비용 ${{ $value | printf \"%.2f\" }}"
+          description: "월 $10 한도를 넘을 수 있다. 추천 API 호출 수와 캐시 적중을 본다."

@@ -26,7 +26,7 @@ INIT_SQL = ROOT / "db" / "init.sql"
 DEFAULT_DB_URL = "postgresql://app:dev@localhost:5433/app"
 
 COLUMNS = [
-    "id", "name", "name_en", "category", "indoor", "address", "access",
+    "id", "name", "name_en", "category", "indoor", "address", "address_en", "access",
     "hours", "hours_confidence", "closed_rule", "holiday_closed",
     "cold_alert_hours", "season", "seat_type", "amenities", "capacity",
     "source", "raw_hours", "notes", "norm_method",
