@@ -4,3 +4,5 @@ psycopg[binary,pool]==3.*
 httpx==0.28.*
 redis==5.*
 prometheus-client==0.21.*
+python-multipart==0.0.*
+Pillow==11.*

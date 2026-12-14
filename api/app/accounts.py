@@ -154,7 +154,12 @@ class PgAccounts:
         )
 
     def delete(self, user_id: int) -> None:
+        """탈퇴: 계정과 저장한 장소·수정 제안(DB에서 함께 삭제), 올린 사진 파일까지 지운다."""
+        from . import edits
+
+        files = edits.PgEdits(self.pool).user_files(user_id)
         self._one("DELETE FROM users WHERE id = %s RETURNING id", (user_id,))
+        edits.remove_files(files)
 
     def saved_ids(self, user_id: int) -> list[str]:
         with self.pool.connection() as conn:
