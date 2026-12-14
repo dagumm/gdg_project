@@ -49,7 +49,7 @@ docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/load_places
 | 메서드·경로 | 기능 | 설명 |
 |---|---|---|
 | `GET /v1/places/nearby` | F-02 | `lat`, `lon`, `walk_min`(기본 5), `prefs`(indoor,quiet,backrest,long_stay), `at`(테스트용 시각). 응답에 `cold_alert`(한파특보 발효 여부) 포함 |
-| `GET /v1/places/{id}` | F-04 | 장소 상세, 원문 운영시간, `source_info`(출처·수집일) |
+| `GET /v1/places/{id}` | F-04 | 장소 상세, 원문 운영시간, `source_info`(출처·수집일), 승인된 `photos`(사진 주소)·`comments`(`{text, nickname, created_at}`, 최근 5개) |
 | `POST /v1/recommend` | F-03 | `situation`(quick_sit·study·warm_up) 또는 `text`(200자 이하) 중 하나. 장소 3곳과 `reason`, LLM 실패 시 `fallback: true`, 결과 0건이면 `alternative` |
 | `POST /v1/events` | F-09 | 사용자 행동 기록. `{"events": [...]}` 최대 20개. 이름은 기능 명세서 6개만: `app_open`(lang, geo)·`results_shown`(screen, count, ms)·`empty_result`(screen, lat, lon → 250m 격자로만 저장)·`situation_click`(situation, fallback)·`card_open`(place_id, rank)·`navigate_click`(place_id, map_app). 202 `{accepted}`, DB 오류면 503 |
 | `POST /v1/auth/signup` | 계정 | `{email, password(8~72자), nickname(1~20자)}` → 201 `{token, user, is_new: true}`. 이미 있는 이메일이면 409 `email_taken` |
@@ -59,12 +59,24 @@ docker compose run --rm -v ${PWD}:/repo -w /repo api python pipeline/load_places
 | `GET·PATCH·DELETE /v1/me` | 계정 | 내 정보 `{id, nickname, email, kakao, lang, prefs}`. PATCH로 `nickname`·`lang`(ko·en)·`prefs`(최대 3개) 변경, DELETE는 탈퇴(저장한 장소도 삭제) |
 | `GET /v1/me/saved` | 계정 | 저장한 장소를 홈 카드와 같은 모양으로, 최근 저장 순. `lat`·`lon`을 주면 `walk_min` 계산(없으면 null) |
 | `PUT·DELETE /v1/me/saved/{id}` | 계정 | 장소 저장·저장 취소. 204, 없는 장소면 404 `place_not_found` |
+| `POST /v1/places/{id}/edits` | 정보 수정 | 로그인 필요, `multipart/form-data`: `hours`·`source`(100자)·`comment`(한 줄 코멘트 100자)·`amenities`(쉼표로: backrest,outlet,wifi,restroom,water,heating)·`photos`(최대 4장, JPEG·PNG·WebP, 장당 8MB) 중 하나 이상 → 201 `{id, status: "pending", photos}`. 바로 반영되지 않고 검토 후 승인된다 |
+| `GET /v1/photos/{file}` | 정보 수정 | 승인된 내부 사진(JPEG). 검토 전이면 404 |
 | `GET /metrics` | F-10·F-12 | Prometheus 메트릭(LLM 호출·지연·토큰·추정 비용·캐시·폴백) |
 | `GET /healthz`, `/readyz` | 운영 | 프로세스 살아 있음 / DB까지 준비됨 |
 
 계정 API는 `Authorization: Bearer <token>` 헤더로 로그인 상태를 보낸다(토큰 유효기간 30일, 로그아웃은 앱에서 토큰을 지우면 된다). 오류는 `detail`에 코드로 준다: `email_taken`, `invalid_credentials`, `unauthorized`(401: 다시 로그인), `kakao_failed`, `kakao_not_configured`, `bad_redirect_uri`, `auth_not_configured`, `place_not_found`. 회원가입·로그인·카카오는 IP당 분당 10회(`RATE_AUTH`)로 제한한다.
 
 서버에 계정을 켜려면 `secret.env`에 `AUTH_SECRET`(`openssl rand -hex 32`)과 `KAKAO_REST_KEY`(카카오 개발자 콘솔 > 앱 키 > REST API 키)를 넣고, 카카오 콘솔 > 카카오 로그인에서 기능을 켜고 Redirect URI에 `https://freeseat.duckdns.org/`와 `http://localhost:5173/`를 등록한다. 동의 항목은 닉네임(`profile_nickname`)만 쓴다. DB에는 `load_places.py --init`으로 `users`·`saved_places` 테이블을 추가한다.
+
+정보 수정 제안은 바로 반영하지 않는다. 사진은 다시 인코딩해 위치정보(EXIF)를 지우고 긴 변 1600px로 줄여 `PHOTO_DIR`(서버는 `photos` 볼륨)에 저장한다. 오류 코드: `empty_edit`, `comment_too_long` 등 `*_too_long`, `unknown_amenities`, `too_many_photos`, `photo_too_large`(413), `unsupported_photo`(415). 검토는 API 파드에서 한다.
+
+```bash
+kubectl -n free-seat exec deploy/api -- python -m app.review list        # 대기 목록(사진 경로, overrides.json 참고 줄 포함)
+kubectl -n free-seat exec deploy/api -- python -m app.review approve 12  # 사진·코멘트가 상세에 보인다
+kubectl -n free-seat exec deploy/api -- python -m app.review reject 13   # 사진 파일도 지운다
+```
+
+승인해도 운영시간·편의 요소·출처는 자동으로 바뀌지 않는다. 확인한 뒤 `pipeline/overrides.json`에 옮기고 `apply_overrides.py` → `load_places.py`로 반영한다. 탈퇴하면 그 사람의 수정 제안과 사진 파일도 지운다.
 
 ## 모니터링 (F-12)
 

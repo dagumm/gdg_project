@@ -80,3 +80,28 @@ CREATE TABLE IF NOT EXISTS saved_places (
     created_at TIMESTAMPTZ DEFAULT now(),
     PRIMARY KEY (user_id, place_id)
 );
+
+-- 12/14 추가: 정보 수정 제안. 바로 반영하지 않고 검토(python -m app.review) 후 승인한다.
+-- 승인한 운영시간·편의 요소·출처는 사람이 확인해 pipeline/overrides.json에 옮긴다(데이터 원칙 유지)
+CREATE TABLE IF NOT EXISTS place_edits (
+    id          BIGSERIAL PRIMARY KEY,
+    place_id    TEXT NOT NULL REFERENCES places(id) ON DELETE CASCADE,
+    user_id     BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    hours_text  TEXT,
+    amenities   TEXT[],
+    source_text TEXT,
+    comment     TEXT,
+    status      TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected')),
+    created_at  TIMESTAMPTZ DEFAULT now(),
+    reviewed_at TIMESTAMPTZ
+);
+CREATE INDEX IF NOT EXISTS place_edits_status_idx ON place_edits (status, created_at);
+CREATE INDEX IF NOT EXISTS place_edits_place_idx ON place_edits (place_id, status);
+
+-- 수정 제안에 붙인 내부 사진. 파일은 PHOTO_DIR에, 승인된 것만 GET /v1/photos/{file}로 보인다
+CREATE TABLE IF NOT EXISTS place_photos (
+    id         BIGSERIAL PRIMARY KEY,
+    edit_id    BIGINT NOT NULL REFERENCES place_edits(id) ON DELETE CASCADE,
+    file       TEXT NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ DEFAULT now()
+);

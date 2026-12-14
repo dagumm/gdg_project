@@ -8,6 +8,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field, model_validator
 
 from . import accounts as A
+from . import edits as ED
 from . import events as E
 from . import places as P
 from .http_metrics import HttpMetrics
@@ -28,6 +29,7 @@ app.add_middleware(
 )
 app.add_middleware(HttpMetrics)  # 요청 수·응답 시간(F-12)
 app.include_router(A.router)  # 계정·저장한 장소(12/14)
+app.include_router(ED.router)  # 정보 수정 제안·사진(12/14)
 
 def _parse_at(at: str | None) -> datetime | None:
     if not at:
@@ -76,7 +78,9 @@ def place_detail(place_id: str, lang: str = "ko", at: str | None = None):
     place = P.get_place(place_id)
     if not place:
         raise HTTPException(404, "place not found")
-    return P.detail(place, _parse_at(at))
+    out = P.detail(place, _parse_at(at))
+    out.update(ED.extras_or_empty(place_id))  # 승인된 내부 사진·한 줄 코멘트
+    return out
 
 
 class RecommendIn(BaseModel):

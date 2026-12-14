@@ -12,6 +12,9 @@ services:
       KAKAO_REST_KEY: ${KAKAO_REST_KEY:-}
       KAKAO_CLIENT_SECRET: ${KAKAO_CLIENT_SECRET:-}
       KAKAO_REDIRECT_URIS: http://localhost:5173/
+      PHOTO_DIR: /data/photos
+    volumes:
+      - photos:/data/photos
     depends_on: [db, redis]
 
   db:
@@ -51,3 +54,4 @@ services:
 
 volumes:
   pgdata:
+  photos:
