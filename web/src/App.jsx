@@ -130,9 +130,14 @@ export default function App() {
 
   // 처음 가입했거나 설정을 바꾸는 중이면 온보딩 화면만 보여 준다(그동안 장소 API는 부르지 않는다)
   if (showSettings) {
-    return <Onboarding initialSettings={settings} onSave={saveSettings} />
-  }
-
+  return (
+    <Onboarding
+      initialSettings={settings}
+      onSave={saveSettings}
+      nickname={user.nickname}
+    />
+  )
+}
   const openSettings = () => setShowSettings(true)
 
   return (
