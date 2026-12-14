@@ -1,0 +1,106 @@
+/* 로그인 화면 (와이어프레임 Onboarding_Login) */
+.auth {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 16px calc(48px + env(safe-area-inset-bottom));
+}
+
+.auth-logo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 80px;
+}
+
+.auth-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.auth-btn {
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--color-unselected);
+  color: var(--color-on-unselected);
+  font-size: var(--fs-body-2);
+  font-weight: 500;
+  padding: 14px 16px;
+}
+
+.auth-btn.is-main {
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+}
+
+.auth-btn:disabled,
+.auth-bottom .btn-primary:disabled {
+  opacity: 0.6;
+}
+
+.auth-error {
+  color: var(--color-warning);
+  font-size: var(--fs-body-3);
+  text-align: center;
+}
+
+/* 이메일 입력 화면 */
+.auth-form {
+  gap: 20px;
+  padding-inline: var(--page-x);
+}
+
+.auth-back {
+  align-self: flex-start;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--color-text-sub);
+  font-size: var(--fs-body-2);
+}
+
+.auth-title {
+  font-size: var(--fs-heading-1);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: var(--fs-body-2);
+  font-weight: 500;
+}
+
+.auth-field input {
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-button);
+  background: var(--color-bg);
+  padding: 14px 16px;
+  font-size: var(--fs-body-2); /* 16px 미만이면 아이폰이 확대한다 */
+  font-weight: 400;
+}
+
+.auth-field input:focus {
+  outline: 2px solid var(--color-selected);
+  outline-offset: -1px;
+}
+
+.auth-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-switch {
+  border: 0;
+  background: none;
+  color: var(--color-text-sub);
+  font-size: var(--fs-body-3);
+  text-decoration: underline;
+  padding: 8px;
+}
