@@ -1,3 +1,5 @@
+
+
 // 앱 뼈대: 스플래시 → 로그인 → (새 사용자면) 온보딩 → 하단 탭(저장 · 홈 · 마이).
 // 화면은 screens/ 아래 파일 하나씩. 지금 탭은 주소 #/home, #/saved, #/my에 맞춰 둬서
 // 휴대폰 뒤로 가기와 새로고침에도 같은 탭이 열린다.
@@ -128,9 +130,14 @@ export default function App() {
 
   // 처음 가입했거나 설정을 바꾸는 중이면 온보딩 화면만 보여 준다(그동안 장소 API는 부르지 않는다)
   if (showSettings) {
-    return <Onboarding initialSettings={settings} onSave={saveSettings} />
-  }
-
+  return (
+    <Onboarding
+      initialSettings={settings}
+      onSave={saveSettings}
+      nickname={user.nickname}
+    />
+  )
+}
   const openSettings = () => setShowSettings(true)
 
   return (
@@ -148,5 +155,7 @@ export default function App() {
       )}
       <TabBar current={tab} onChange={goTab} lang={settings.lang} />
     </>
+
   )
 }
+
