@@ -2,7 +2,8 @@
 // 12/15: HomeScreen.jsx에서 그대로 떼어 냄(동작 변경 없음). 장소를 받아 상세 API를 부르고 보여 준다.
 import { useEffect, useState } from 'react'
 import { hoursInfo } from '../lib/hours.js'
-import { API_BASE_URL } from '../lib/api.js'
+import { API_BASE_URL, errorText } from '../lib/api.js'
+import { isSaved, setSaved } from '../lib/saved.js'
 
 // 상세 정보에서 필드값 가져오기
 function getDetailValue(data, keys) {
@@ -84,6 +85,33 @@ export default function DetailScreen({ place, lang = 'ko', onBack }) {
     return () => { alive = false }
   }, [place.id, isEnglish])
 
+  // 저장 버튼 (와이어프레임 Home 4 오른쪽 위 책갈피)
+  const [saved, setSavedState] = useState(null) // null이면 아직 모름
+  const [saveBusy, setSaveBusy] = useState(false)
+  const [saveError, setSaveError] = useState('')
+
+  useEffect(() => {
+    let alive = true
+    isSaved(place.id)
+      .then((on) => { if (alive) setSavedState(on) })
+      .catch(() => { if (alive) setSavedState(false) })
+    return () => { alive = false }
+  }, [place.id])
+
+  async function toggleSave() {
+    const next = !saved
+    setSaveBusy(true)
+    setSaveError('')
+    try {
+      await setSaved(place.id, next)
+      setSavedState(next)
+    } catch (err) {
+      setSaveError(errorText(err, lang))
+    } finally {
+      setSaveBusy(false)
+    }
+  }
+
   const detailData = detail?.place ?? detail
 
   return (
@@ -96,7 +124,30 @@ export default function DetailScreen({ place, lang = 'ko', onBack }) {
         {isEnglish ? 'Back' : '뒤로 가기'}
       </button>
 
-      <h2>{isEnglish ? place.name_en || place.name : place.name}</h2>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <h2 style={{ flex: 1 }}>{isEnglish ? place.name_en || place.name : place.name}</h2>
+        <button
+          type="button"
+          onClick={toggleSave}
+          disabled={saved === null || saveBusy}
+          aria-pressed={Boolean(saved)}
+          aria-label={saved
+            ? (isEnglish ? 'Remove from saved' : '저장 취소')
+            : (isEnglish ? 'Save' : '저장')}
+          style={{ border: 0, background: 'none', padding: 4, lineHeight: 0 }}
+        >
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
+            <path
+              d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"
+              fill={saved ? 'var(--color-text)' : 'none'}
+              stroke="var(--color-text)"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+      {saveError && <p role="alert">{saveError}</p>}
       <button onClick={() => openKakaoMap(place)}>
         {isEnglish ? 'Directions' : '길찾기'}
       </button>

@@ -136,7 +136,7 @@ export default function App() {
   return (
     <>
       {tab === 'home' && <HomeScreen settings={settings} onOpenSettings={openSettings} />}
-      {tab === 'saved' && <SavedScreen lang={settings.lang} />}
+      {tab === 'saved' && <SavedScreen settings={settings} />}
       {tab === 'my' && (
         <MyScreen
           lang={settings.lang}
