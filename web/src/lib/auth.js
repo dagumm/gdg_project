@@ -2,6 +2,7 @@
 // 이메일 가입·로그인, 카카오 로그인(다녀오기), 내 정보, 로그아웃·탈퇴.
 // 성공하면 토큰을 저장하고 { user, isNew }를 돌려준다. isNew면 온보딩으로 보낸다.
 import { api, clearToken, setToken } from './api.js'
+import { clearRecommended, clearSavedCache } from './saved.js'
 
 const KAKAO_STATE_KEY = 'kakaoState'
 
@@ -10,7 +11,14 @@ function redirectUri() {
   return `${window.location.origin}/`
 }
 
+// 다른 계정의 저장·추천 기록이 섞이지 않게 비운다
+function forgetUserData() {
+  clearSavedCache()
+  clearRecommended()
+}
+
 function done(result) {
+  forgetUserData()
   setToken(result.token)
   return { user: result.user, isNew: Boolean(result.is_new) }
 }
@@ -68,9 +76,11 @@ export function updateMe(fields) {
 
 export function logout() {
   clearToken()
+  forgetUserData()
 }
 
 export async function deleteAccount() {
   await api('/me', { method: 'DELETE', auth: true })
   clearToken()
+  forgetUserData()
 }
