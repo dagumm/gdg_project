@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="1164 745 211 211" fill="none">
+<!-- FreeSeat 로고: 디자인 시스템.svg(12/13)에서 로고 부분만 잘라 냄 -->
+<g clip-path="url(#clip1_11_53)">
+<rect x="1164" y="745" width="211" height="211" rx="60" fill="white"/>
+<ellipse cx="1269.5" cy="934.5" rx="106.5" ry="29.5" fill="#68B50E"/>
+<g filter="url(#filter0_f_11_53)">
+<ellipse cx="1269.5" cy="929.5" rx="33" ry="7.5" fill="#2A7066"/>
+</g>
+<path d="M1269.75 769.5C1284.47 769.5 1296.81 780.815 1300.13 796.05C1300.7 798.68 1304.39 800.099 1306.72 798.767C1310.51 796.608 1314.67 795.801 1318.72 796.752C1327.99 798.931 1333.66 809.626 1332.8 821.939L1332.8 821.941C1332.8 821.941 1338.99 894.692 1269.77 929.9H1269.68C1207.42 898.235 1206.16 836.202 1206.54 824.039C1204.84 810.86 1210.61 799.054 1220.41 796.752C1224.53 795.785 1228.75 796.635 1232.59 798.876C1234.96 800.255 1238.78 798.799 1239.36 796.125C1242.65 780.852 1255.01 769.5 1269.75 769.5Z" fill="url(#paint0_linear_11_53)"/>
+<circle cx="1269.5" cy="850.5" r="21" fill="white"/>
+<circle cx="1259.72" cy="793.3" r="2.8" fill="white"/>
+<path d="M1256.92 803.9C1263.74 811.564 1275.71 811.564 1282.52 803.9" stroke-width="4" stroke-linecap="round" stroke="white"/>
+<circle cx="1279.32" cy="793.3" r="2.8" fill="white"/>
+</g>
+<rect x="1164.5" y="745.5" width="210" height="210" rx="59.5" stroke="#C7C7C7"/>
+<defs>
+<filter id="filter0_f_11_53" x="1216.5" y="902" width="106" height="55" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_11_53"/>
+</filter>
+<linearGradient id="paint0_linear_11_53" x1="1269.78" y1="818.7" x2="1269.78" y2="929.9" gradientUnits="userSpaceOnUse">
+<stop stop-color="#68B50E"/>
+<stop offset="1" stop-color="#D1E047"/>
+</linearGradient>
+<clipPath id="clip1_11_53">
+<rect x="1164" y="745" width="211" height="211" rx="60" fill="white"/>
+</clipPath>
+</defs>
+</svg>
