@@ -1,4 +1,5 @@
 
+
 import { useState } from 'react'
 
 const PREF_OPTIONS = [
@@ -25,7 +26,6 @@ export default function Onboarding({
       .slice(0, MAX_PREFS)
   )
 
-  // 기준 위치
   const [location, setLocation] = useState(
     initialSettings.location || { mode: 'current' }
   )
@@ -38,11 +38,11 @@ export default function Onboarding({
 
   const t = isEnglish
     ? {
-        title: 'FreeSeat Settings',
         greeting: `Hello, ${nickname || 'there'}!`,
+        subtitle: 'You can change these settings anytime.',
         language: 'Language',
         prefs: 'Preferences',
-        save: 'Save',
+        save: 'Get Started',
         location: 'My location',
         placeholder: 'e.g. Anam Station, Korea University',
         search: 'Search',
@@ -54,12 +54,12 @@ export default function Onboarding({
         limit: 'You can select up to 3 preferences.',
       }
     : {
-        title: 'FreeSeat 설정',
-        greeting: `${nickname || '회원'}님 안녕하세요!`,
-        language: '언어 선택',
+        greeting: `${nickname || '회원'}님 안녕하세요`,
+        subtitle: '설정에서 언제든 바꿀 수 있어요.',
+        language: '언어',
         prefs: '선호 조건',
-        save: '저장하기',
-        location: '내 위치',
+        save: '시작하기',
+        location: '위치',
         placeholder: '예: 안암역, 고려대',
         search: '검색',
         useCurrent: '현재 위치 사용',
@@ -69,6 +69,26 @@ export default function Onboarding({
         notReady: '지도를 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.',
         limit: '선호 조건은 최대 3개까지 선택할 수 있어요.',
       }
+
+  const sectionStyle = {
+    marginBottom: '28px',
+  }
+
+  const headingStyle = {
+    fontSize: '18px',
+    fontWeight: '700',
+    marginBottom: '14px',
+    color: 'var(--color-text)',
+  }
+
+  const baseButtonStyle = {
+    border: '1px solid var(--color-line)',
+    borderRadius: 'var(--radius-button)',
+    padding: '14px',
+    fontSize: '16px',
+    cursor: 'pointer',
+    fontFamily: 'var(--font)',
+  }
 
   // 카카오 장소 검색
   function searchPlace() {
@@ -132,124 +152,311 @@ export default function Onboarding({
   }
 
   return (
-    <div style={{ padding: '24px' }}>
-      <h2>{t.title}</h2>
+    <div
+      style={{
+        minHeight: '100vh',
+        boxSizing: 'border-box',
+        padding: '32px 24px 110px',
+        background: 'var(--color-bg)',
+        color: 'var(--color-text)',
+        fontFamily: 'var(--font)',
+        position: 'relative',
+      }}
+    >
+      {/* 상단 인사말 */}
+      <header style={{ marginBottom: '36px' }}>
+        <h1
+          style={{
+            fontSize: 'var(--fs-heading-1)',
+            fontWeight: '800',
+            margin: '0 0 10px',
+            lineHeight: 1.4,
+          }}
+        >
+          {t.greeting}
+        </h1>
 
-      <h3>{t.greeting}</h3>
+        <p
+          style={{
+            fontSize: 'var(--fs-body-3)',
+            color: 'var(--color-text-sub)',
+            margin: 0,
+          }}
+        >
+          {t.subtitle}
+        </p>
+      </header>
 
-      <h3>{t.language}</h3>
+      {/* 1. 언어 */}
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>1. {t.language}</h2>
 
-      <button
-        type="button"
-        onClick={() => setLang('ko')}
-        style={{ fontWeight: lang === 'ko' ? 'bold' : 'normal' }}
-      >
-        한국어
-      </button>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '12px',
+          }}
+        >
+          {[
+            { value: 'ko', label: '한국어' },
+            { value: 'en', label: 'English' },
+          ].map((item) => {
+            const selected = lang === item.value
 
-      <button
-        type="button"
-        onClick={() => setLang('en')}
-        style={{ fontWeight: lang === 'en' ? 'bold' : 'normal' }}
-      >
-        English
-      </button>
-
-      <h3>{t.location}</h3>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          searchPlace()
-        }}
-      >
-        <input
-          type="text"
-          value={query}
-          placeholder={t.placeholder}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-
-        <button type="submit">{t.search}</button>
-      </form>
-
-      <button
-        type="button"
-        onClick={() => setLocation({ mode: 'current' })}
-        style={{
-          fontWeight: location.mode === 'current' ? 'bold' : 'normal',
-        }}
-      >
-        {t.useCurrent}
-      </button>
-
-      {searchMsg && <p>{searchMsg}</p>}
-
-      {results.length > 0 && (
-        <ul style={{ listStyle: 'none', padding: 0 }}>
-          {results.map((r) => (
-            <li key={r.id}>
+            return (
               <button
+                key={item.value}
                 type="button"
-                onClick={() => pickResult(r)}
+                onClick={() => setLang(item.value)}
+                aria-pressed={selected}
                 style={{
-                  display: 'block',
-                  width: '100%',
-                  textAlign: 'left',
+                  ...baseButtonStyle,
+                  minHeight: '54px',
+                  background: selected
+                    ? 'var(--color-selected)'
+                    : 'var(--color-unselected)',
+                  color: selected
+                    ? 'var(--color-on-selected)'
+                    : 'var(--color-on-unselected)',
+                  borderColor: selected
+                    ? 'var(--color-selected)'
+                    : 'var(--color-line)',
+                  fontWeight: selected ? '700' : '500',
                 }}
               >
-                <strong>{r.place_name}</strong>
-                <br />
-                <small>{r.road_address_name || r.address_name}</small>
+                {item.label}
               </button>
-            </li>
-          ))}
-        </ul>
-      )}
+            )
+          })}
+        </div>
+      </section>
 
-      <p>
-        {location.mode === 'manual'
-          ? `${t.selected}: ${location.name}`
-          : t.usingCurrent}
-      </p>
+      {/* 2. 선호 조건 */}
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>2. {t.prefs}</h2>
 
-      <h3>{t.prefs}</h3>
+        <p
+          style={{
+            fontSize: '13px',
+            color: 'var(--color-text-sub)',
+            marginBottom: '14px',
+          }}
+        >
+          {prefs.length}/{MAX_PREFS}
+        </p>
 
-      <p>
-        {prefs.length}/{MAX_PREFS}
-      </p>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '10px',
+          }}
+        >
+          {PREF_OPTIONS.map((option) => {
+            const checked = prefs.includes(option.value)
+            const disabled = !checked && prefs.length >= MAX_PREFS
 
-      {PREF_OPTIONS.map((option) => {
-        const checked = prefs.includes(option.value)
-        const disabled = !checked && prefs.length >= MAX_PREFS
+            return (
+              <button
+                key={option.value}
+                type="button"
+                disabled={disabled}
+                aria-pressed={checked}
+                onClick={() => togglePref(option.value)}
+                style={{
+                  border: checked
+                    ? '1px solid var(--color-selected)'
+                    : '1px solid var(--color-line)',
+                  borderRadius: 'var(--radius-pill)',
+                  padding: '11px 18px',
+                  background: checked
+                    ? 'var(--color-selected)'
+                    : 'var(--color-unselected)',
+                  color: checked
+                    ? 'var(--color-on-selected)'
+                    : 'var(--color-on-unselected)',
+                  fontSize: '14px',
+                  fontWeight: checked ? '700' : '500',
+                  cursor: disabled ? 'not-allowed' : 'pointer',
+                  opacity: disabled ? 0.5 : 1,
+                  fontFamily: 'var(--font)',
+                }}
+              >
+                {option.label[lang]}
+              </button>
+            )
+          })}
+        </div>
 
-        return (
-          <label
-            key={option.value}
+        {prefs.length >= MAX_PREFS && (
+          <p
             style={{
-              display: 'block',
-              marginBottom: '10px',
-              opacity: disabled ? 0.5 : 1,
+              fontSize: '12px',
+              color: 'var(--color-text-sub)',
+              marginTop: '12px',
             }}
           >
-            <input
-              type="checkbox"
-              checked={checked}
-              disabled={disabled}
-              onChange={() => togglePref(option.value)}
-            />
-            {option.label[lang]}
-          </label>
-        )
-      })}
+            {t.limit}
+          </p>
+        )}
+      </section>
 
-      <button
-        type="button"
-        onClick={() => onSave({ lang, prefs, location })}
+      {/* 3. 위치 */}
+      <section style={sectionStyle}>
+        <h2 style={headingStyle}>3. {t.location}</h2>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            searchPlace()
+          }}
+          style={{
+            display: 'flex',
+            gap: '8px',
+          }}
+        >
+          <input
+            type="text"
+            value={query}
+            placeholder={t.placeholder}
+            onChange={(e) => setQuery(e.target.value)}
+            style={{
+              flex: 1,
+              minWidth: 0,
+              padding: '13px',
+              border: '1px solid var(--color-line)',
+              borderRadius: 'var(--radius-button)',
+              fontSize: '14px',
+              background: 'var(--color-bg)',
+              fontFamily: 'var(--font)',
+            }}
+          />
+
+          <button
+            type="submit"
+            style={{
+              ...baseButtonStyle,
+              background: 'var(--color-surface)',
+              color: 'var(--color-text)',
+            }}
+          >
+            {t.search}
+          </button>
+        </form>
+
+        <button
+          type="button"
+          onClick={() => setLocation({ mode: 'current' })}
+          style={{
+            ...baseButtonStyle,
+            width: '100%',
+            marginTop: '10px',
+            background:
+              location.mode === 'current'
+                ? 'var(--color-selected)'
+                : 'var(--color-unselected)',
+            color:
+              location.mode === 'current'
+                ? 'var(--color-on-selected)'
+                : 'var(--color-on-unselected)',
+            borderColor:
+              location.mode === 'current'
+                ? 'var(--color-selected)'
+                : 'var(--color-line)',
+            fontWeight: location.mode === 'current' ? '700' : '500',
+          }}
+        >
+          {t.useCurrent}
+        </button>
+
+        {searchMsg && (
+          <p style={{ fontSize: '13px', color: 'var(--color-text-sub)' }}>
+            {searchMsg}
+          </p>
+        )}
+
+        {results.length > 0 && (
+          <ul
+            style={{
+              listStyle: 'none',
+              padding: 0,
+              marginTop: '12px',
+            }}
+          >
+            {results.map((r) => (
+              <li key={r.id} style={{ marginBottom: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => pickResult(r)}
+                  style={{
+                    ...baseButtonStyle,
+                    display: 'block',
+                    width: '100%',
+                    textAlign: 'left',
+                    background: 'var(--color-surface-sub)',
+                    color: 'var(--color-text)',
+                  }}
+                >
+                  <strong>{r.place_name}</strong>
+                  <br />
+                  <small style={{ color: 'var(--color-text-sub)' }}>
+                    {r.road_address_name || r.address_name}
+                  </small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <p
+          style={{
+            padding: '14px',
+            background: 'var(--color-surface)',
+            borderRadius: 'var(--radius-button)',
+            fontSize: '13px',
+            color: 'var(--color-text-sub)',
+            marginTop: '14px',
+          }}
+        >
+          {location.mode === 'manual'
+            ? `${t.selected}: ${location.name}`
+            : t.usingCurrent}
+        </p>
+      </section>
+
+      {/* 하단 시작하기 버튼 */}
+      <div
+        style={{
+          position: 'fixed',
+          bottom: 0,
+          left: 0,
+          width: '100%',
+          boxSizing: 'border-box',
+          padding: '16px 24px',
+          background: 'var(--color-bg)',
+          borderTop: '1px solid var(--color-line)',
+        }}
       >
-        {t.save}
-      </button>
+        <button
+          type="button"
+          onClick={() => onSave({ lang, prefs, location })}
+          style={{
+            width: '100%',
+            padding: '17px',
+            border: 'none',
+            borderRadius: 'var(--radius-button)',
+            background: 'var(--color-primary)',
+            color: 'var(--color-on-primary)',
+            fontSize: '16px',
+            fontWeight: '700',
+            cursor: 'pointer',
+            fontFamily: 'var(--font)',
+          }}
+        >
+          {t.save}
+        </button>
+      </div>
     </div>
   )
 }
-
