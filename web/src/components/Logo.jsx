@@ -1,24 +1,14 @@
-// 로고 자리. 와이어프레임처럼 회색 원 + 글자. 로고 파일(SVG)을 받으면 이 파일만 바꾼다.
+// FreeSeat 로고 (디자인 시스템.svg에서 잘라 낸 assets/logo.svg). 스플래시·로그인 화면에서 쓴다.
+import logoUrl from '../assets/logo.svg'
+
 export default function Logo({ size = 156 }) {
   return (
-    <div
-      role="img"
-      aria-label="FreeSeat"
-      style={{
-        width: size,
-        height: size,
-        borderRadius: '50%',
-        background: 'var(--color-unselected)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        fontSize: Math.round(size / 6),
-        fontWeight: 700,
-        color: 'var(--color-text)',
-        margin: '0 auto',
-      }}
-    >
-      FreeSeat
-    </div>
+    <img
+      src={logoUrl}
+      alt="FreeSeat"
+      width={size}
+      height={size}
+      style={{ display: 'block', margin: '0 auto' }}
+    />
   )
 }

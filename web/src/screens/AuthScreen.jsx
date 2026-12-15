@@ -68,7 +68,10 @@ export default function AuthScreen({ lang = 'ko', initialError = '', onDone }) {
   if (mode === 'choose') {
     return (
       <div className="auth">
-        <div className="auth-logo"><Logo /></div>
+        <div className="auth-logo">
+          <Logo />
+          <p className="auth-name">Free Seat</p>
+        </div>
         <div className="auth-actions">
           {error && <p className="auth-error" role="alert">{error}</p>}
           <button type="button" className="auth-btn is-main" onClick={() => go('signup')} disabled={busy}>{t.signup}</button>
