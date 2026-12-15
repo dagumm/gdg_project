@@ -9,9 +9,19 @@
 .auth-logo {
   flex: 1;
   display: flex;
+  flex-direction: column;
+  gap: 20px;
   align-items: center;
   justify-content: center;
   padding-bottom: 80px;
+}
+
+/* 서비스 이름 (영어 표기 "Free Seat"로 정함, 12/15) */
+.auth-name {
+  font-size: var(--fs-heading-1);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
 }
 
 .auth-actions {
