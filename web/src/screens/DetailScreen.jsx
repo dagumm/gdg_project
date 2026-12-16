@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { hoursInfo } from '../lib/hours.js'
 import { API_BASE_URL, errorText } from '../lib/api.js'
 import { isSaved, setSaved } from '../lib/saved.js'
+import EditScreen from './EditScreen.jsx'
 
 // 상세 정보에서 필드값 가져오기
 function getDetailValue(data, keys) {
@@ -114,6 +115,14 @@ export default function DetailScreen({ place, lang = 'ko', onBack }) {
 
   const detailData = detail?.place ?? detail
 
+  // 잘못된 정보 수정하기 (와이어프레임 Detail 2)
+  const [editing, setEditing] = useState(false)
+  if (editing && detailData) {
+    return (
+      <EditScreen place={place} detail={detailData} lang={lang} onClose={() => setEditing(false)} />
+    )
+  }
+
   return (
     <section style={{
       padding: '20px',
@@ -197,6 +206,10 @@ export default function DetailScreen({ place, lang = 'ko', onBack }) {
             <strong>{isEnglish ? 'Source' : '출처'}</strong><br />
             {(isEnglish && detailData.source_info?.name_en) || detailData.source_info?.name || getDetailValue(detailData, ['source'])}
           </p>
+
+          <button type="button" onClick={() => setEditing(true)}>
+            {isEnglish ? 'Report wrong information' : '잘못된 정보 수정하기'}
+          </button>
         </div>
       )}
     </section>
