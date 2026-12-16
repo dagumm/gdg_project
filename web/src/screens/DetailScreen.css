@@ -1,0 +1,222 @@
+/* 상세 화면 (와이어프레임 Detail 1). 하단 탭바 위를 덮는 한 장. 색은 theme.css 변수만 쓴다. */
+.detail-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000; /* 탭바(900) 위 */
+  overflow-y: auto;
+  background: var(--color-bg);
+}
+
+.detail {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 20px calc(32px + env(safe-area-inset-bottom));
+  color: var(--color-text);
+}
+
+.detail-back {
+  border: 0;
+  background: none;
+  font-size: 30px;
+  line-height: 1;
+  padding: 0 4px 0 0;
+  color: var(--color-text);
+}
+
+.detail-category {
+  margin-top: 8px;
+  font-size: var(--fs-caption-1);
+  color: var(--color-text-sub);
+}
+
+.detail-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 14px;
+}
+
+.detail-title h2 {
+  flex: 1;
+  font-size: var(--fs-heading-3);
+  font-weight: 600;
+}
+
+.detail-save {
+  border: 0;
+  background: none;
+  padding: 4px;
+  line-height: 0;
+}
+
+/* 작은 지도 + 뱃지 */
+.detail-map {
+  position: relative;
+  height: 200px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.detail-map-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-badges {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+
+.detail-badges span {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-caption-1);
+}
+
+/* 운영시간 · 편의 요소 · 출처 … */
+.detail-rows {
+  margin: 18px 0 0;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+}
+
+.detail-row dt {
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.detail-row dd {
+  margin: 0;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.detail-row dd small,
+.detail-notes small {
+  color: var(--color-text-sub);
+  font-size: var(--fs-caption-1);
+}
+
+.detail-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: -6px;
+  padding-bottom: 8px;
+  text-align: right;
+}
+
+/* 내부 사진 · 코멘트 */
+.detail-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0 12px;
+}
+
+.detail-section-head h3 {
+  font-size: var(--fs-body-1);
+  font-weight: 600;
+}
+
+.detail-section-head button {
+  border: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.detail-photos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.detail-photos a,
+.detail-photo-empty {
+  aspect-ratio: 1;
+  background: var(--color-unselected);
+  overflow: hidden;
+}
+
+.detail-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-comments {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-comments li {
+  padding: 12px 14px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.detail-comments small {
+  display: block;
+  margin-top: 4px;
+  color: var(--color-text-sub);
+  font-size: var(--fs-caption-1);
+}
+
+/* 길찾기 · 수정하기 */
+.detail-actions {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.detail-primary {
+  width: 100%;
+  padding: 17px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+.detail-link {
+  border: 0;
+  background: none;
+  color: var(--color-text);
+}
+
+.detail-link:disabled {
+  opacity: 0.5;
+}
+
+.detail-note,
+.detail-error {
+  margin-top: 12px;
+  color: var(--color-text-sub);
+}
+
+/* 수정 화면도 같은 층에서 휴대폰 너비로 */
+.detail-layer > .edit {
+  max-width: 480px;
+  margin: 0 auto;
+}
