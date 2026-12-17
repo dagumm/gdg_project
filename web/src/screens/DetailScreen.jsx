@@ -249,7 +249,7 @@ export default function DetailScreen({ place, lang = 'ko', onBack }) {
           <MiniMap lat={info.lat} lon={info.lon} />
           <div className="detail-badges">
             <span>{info.indoor ? t.indoor : t.outdoor}</span>
-            {needsCheck && <span>{t.check}</span>}
+            {needsCheck && <span className="is-check">{t.check}</span>}
           </div>
         </div>
 
