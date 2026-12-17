@@ -45,6 +45,11 @@
   color: var(--color-on-selected);
 }
 
+.auth-btn.is-kakao {
+  background: var(--color-kakao);
+  color: var(--color-on-kakao);
+}
+
 .auth-btn:disabled,
 .auth-bottom .btn-primary:disabled {
   opacity: 0.6;

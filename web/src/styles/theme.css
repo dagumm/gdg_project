@@ -33,8 +33,12 @@
   --color-on-primary: #ffffff;
   --color-selected: var(--brand-green);    /* 고른 칩·상황 버튼 */
   --color-on-selected: #ffffff;
-  --color-unselected: #d9d9d9;             /* 안 고른 칩·보조 버튼 */
-  --color-on-unselected: var(--gray-600);
+  --color-unselected: color-mix(in srgb, var(--brand-green) 14%, #ffffff); /* 안 고른 칩·보조 버튼: 연한 초록 */
+  --color-on-unselected: var(--gray-700);
+  --color-unselected-line: color-mix(in srgb, var(--brand-green) 35%, #ffffff);
+  --color-placeholder: var(--gray-200);    /* 빈 사진 칸 (버튼 아님) */
+  --color-kakao: var(--brand-yellow);      /* 카카오 간편 로그인 */
+  --color-on-kakao: #000000;
   --color-chip: #ffffff;                   /* 카드 안 태그(실내·확인됨·누구나) */
   --color-warning: var(--brand-red);       /* 확인 필요·오류 글자와 테두리 */
   --color-warning-bg: var(--brand-red-light); /* 확인 필요 칩 배경 */

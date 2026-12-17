@@ -76,7 +76,7 @@ export default function AuthScreen({ lang = 'ko', initialError = '', onDone }) {
           {error && <p className="auth-error" role="alert">{error}</p>}
           <button type="button" className="auth-btn is-main" onClick={() => go('signup')} disabled={busy}>{t.signup}</button>
           <button type="button" className="auth-btn" onClick={() => go('login')} disabled={busy}>{t.login}</button>
-          <button type="button" className="auth-btn" onClick={onKakao} disabled={busy}>{busy ? t.busy : t.kakao}</button>
+          <button type="button" className="auth-btn is-kakao" onClick={onKakao} disabled={busy}>{busy ? t.busy : t.kakao}</button>
         </div>
       </div>
     )

@@ -156,7 +156,7 @@
 .detail-photos a,
 .detail-photo-empty {
   aspect-ratio: 1;
-  background: var(--color-unselected);
+  background: var(--color-placeholder);
   overflow: hidden;
 }
 
