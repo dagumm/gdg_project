@@ -142,7 +142,7 @@ export default function App() {
 
   return (
     <>
-      {tab === 'home' && <HomeScreen settings={settings} onOpenSettings={openSettings} />}
+      {tab === 'home' && <HomeScreen settings={settings} onOpenSettings={openSettings} nickname={user.nickname} />}
       {tab === 'saved' && <SavedScreen settings={settings} />}
       {tab === 'my' && (
         <MyScreen

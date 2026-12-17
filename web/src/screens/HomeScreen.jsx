@@ -1,9 +1,12 @@
-// 홈 화면: 지도, 기준 위치, 야외 포함 토글, 장소 카드. (상세는 DetailScreen.jsx)
-// 12/14 뼈대 PR에서 App.jsx 내용을 그대로 옮겼다(동작 변경 없음). 와이어프레임 Home 1~3 반영은 이 파일에서.
+// 홈 화면 (와이어프레임 Home 1): 로고·서비스명, 인사, 상황 버튼 3개, 겨울 안내 띠 + 야외 장소 보기,
+// 기준 위치, 지도, 장소 카드. 카드를 누르면 상세(DetailScreen.jsx).
+// 상황 버튼은 onSituation(quick_sit|study|warm_up)으로 알린다. 추천 결과 화면(채영)이 여기에 연결한다.
 import { useEffect, useRef, useState } from 'react'
 import PlaceCard from '../components/PlaceCard.jsx'
 import DetailScreen from './DetailScreen.jsx'
 import { API_BASE_URL } from '../lib/api.js'
+import Logo from '../components/Logo.jsx'
+import './HomeScreen.css'
 
 const DEFAULT_LAT = 37.5863
 const DEFAULT_LON = 127.0292
@@ -13,7 +16,14 @@ function inServiceArea(lat, lon) {
   return lat >= 37.56 && lat <= 37.63 && lon >= 126.98 && lon <= 127.09
 }
 
-export default function HomeScreen({ settings, onOpenSettings }) {
+// 상황 버튼 (서버 /v1/recommend의 situation 값)
+const SITUATIONS = [
+  { value: 'quick_sit', ko: '빠르게 앉기', en: 'Quick seat' },
+  { value: 'study', ko: '공부', en: 'Study' },
+  { value: 'warm_up', ko: '따뜻한 공간', en: 'Warm place' },
+]
+
+export default function HomeScreen({ settings, onOpenSettings, nickname, onSituation }) {
   const mapBoxRef = useRef(null)
   const mapRef = useRef(null)
   const markersRef = useRef([])
@@ -201,43 +211,85 @@ export default function HomeScreen({ settings, onOpenSettings }) {
   }
 
   return (
-    <div className="screen">
-      {/* 지도 */}
-      <div
-        ref={mapBoxRef}
-        style={{ width: '100%', height: '50vh' }}
-      />
+    <div className="screen home">
+      {/* 로고 · 서비스명 */}
+      <header className="home-brand">
+        <span className="home-brand-logo"><Logo size={32} /></span>
+        <span>Free Seat</span>
+      </header>
 
-      {/* 기준 위치 + 설정 버튼 */}
-      <div>
-        {isEnglish ? 'Location' : '기준 위치'}: {locationLabel}{' '}
-        <button onClick={onOpenSettings}>
-          {isEnglish ? 'Change · Settings' : '변경 · 설정'}
+      {/* 인사 */}
+      <h1 className="home-greeting">
+        {isEnglish
+          ? <>Hi{nickname ? `, ${nickname}` : ''}!<br />What kind of place are you looking for?</>
+          : <>{nickname ? `${nickname}님` : '안녕하세요'}<br />지금 어떤 장소를 찾아볼까요?</>}
+      </h1>
+
+      {/* 상황 버튼 3개 */}
+      <div className="home-situations">
+        {SITUATIONS.map((s) => (
+          <button key={s.value} type="button" onClick={() => onSituation?.(s.value)}>
+            {isEnglish ? s.en : s.ko}
+          </button>
+        ))}
+      </div>
+
+      {/* 겨울 안내 띠 + 야외 장소 보기 */}
+      <div className="home-winter">
+        <p>
+          {isWinter
+            ? (isEnglish ? 'In winter, indoor places come first.' : '겨울에는 실내 장소를 먼저 보여드릴게요')
+            : (isEnglish ? 'Indoor places come first.' : '실내 장소를 먼저 보여드릴게요')}
+          <br />
+          {includeOutdoor
+            ? (isEnglish ? 'Outdoor benches are shown.' : '야외 벤치도 함께 보여드려요')
+            : (isEnglish ? 'Outdoor benches are hidden.' : '야외 벤치 보여주기는 꺼져있어요')}
+        </p>
+        <label className="home-switch">
+          <input
+            type="checkbox"
+            role="switch"
+            checked={includeOutdoor}
+            onChange={(e) => setIncludeOutdoor(e.target.checked)}
+          />
+          <span aria-hidden="true" />
+          {isEnglish ? 'Show outdoor' : '야외 장소 보기'}
+        </label>
+      </div>
+
+      <hr className="home-divider" />
+
+      {/* 기준 위치 */}
+      <p className="home-label">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor" />
+        </svg>
+        {isEnglish ? 'Nearby shelters' : '추천 주변 쉼터'}
+      </p>
+      <div className="home-location">
+        <h2>
+          {isEnglish ? `Based on ${locationLabel}` : `${locationLabel} 기준으로 설정했어요`}
+        </h2>
+        <button type="button" onClick={onOpenSettings}>
+          {isEnglish ? 'Change' : '변경'}
         </button>
       </div>
 
       {!inServiceArea(lat, lon) && (
-        <p>
+        <p className="home-note">
           {isEnglish
             ? 'This location is outside our service area (Seongbuk·Dongdaemun). There may be no places nearby.'
             : '이 위치는 서비스 지역(성북·동대문) 밖이에요. 근처에 쉼터가 없을 수 있어요.'}
         </p>
       )}
 
-      {/* 야외 포함 토글 */}
-      <label>
-        <input
-          type="checkbox"
-          checked={includeOutdoor}
-          onChange={(e) => setIncludeOutdoor(e.target.checked)}
-        />
-        {isEnglish ? 'Include outdoor' : '야외 포함'}
-      </label>
+      {/* 지도 */}
+      <div ref={mapBoxRef} className="home-map" />
 
-      {error && <p>{error}</p>}
+      {error && <p className="home-note">{error}</p>}
 
-      {/* 장소 목록 */}
-      <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+      {/* 장소 카드 */}
+      <ul className="home-list">
         {places.map((p) => (
           <li key={p.id}>
             <PlaceCard
@@ -249,7 +301,7 @@ export default function HomeScreen({ settings, onOpenSettings }) {
         ))}
       </ul>
 
-      {/* 상세 화면: screens/DetailScreen.jsx (다검 담당) */}
+      {/* 상세 화면: screens/DetailScreen.jsx */}
       {selectedPlace && (
         <DetailScreen
           place={selectedPlace}
@@ -260,6 +312,3 @@ export default function HomeScreen({ settings, onOpenSettings }) {
     </div>
   )
 }
-
-
-
