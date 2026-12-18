@@ -71,7 +71,27 @@ def test_no_results_suggests_wider_walk():
     r = run(gw(), situation="quick_sit", prefs=())
     assert search.walk == 3
     empty = recommend(lat=0, lon=0, now=NOW, search=lambda *a: [], gateway=gw(), situation="warm_up")
-    assert empty["places"] == [] and empty["alternative"] == {"walk_min": 10}
+    assert empty["places"] == [] and empty["alternative"] == {"walk_min": 20}  # 겨울 15분의 두 배, 최대 20분
+
+
+def test_winter_uses_15_min_walk_for_study_and_warm_up():
+    for situation in ("study", "warm_up"):
+        run(gw(reasons_for("lib-1")), situation=situation)
+        assert search.walk == 15  # NOW는 12월
+    run(gw(reasons_for("bench-1")), situation="quick_sit")
+    assert search.walk == 3  # 빠르게 앉기는 계절과 상관없이 3분
+
+
+def test_summer_keeps_5_min_walk():
+    summer = datetime(2026, 7, 1, 14, 0, tzinfo=KST)
+    recommend(lat=37.5, lon=127.0, now=summer, search=search, gateway=gw(reasons_for("lib-1")), situation="study")
+    assert search.walk == 5
+
+
+def test_walk_from_text_is_kept_in_winter():
+    cond = {"indoor": True, "quiet": None, "max_walk_min": 5, "needs": None, "stay_minutes": None, "language": "ko"}
+    run(gw(cond, reasons_for("lib-1", "lib-2", "clim-1")), text="5분 안에 들어갈 데")
+    assert search.walk == 5
 
 
 def test_cache_avoids_second_call():
