@@ -1,4 +1,3 @@
-
 // 홈 화면: 지도, 기준 위치, 야외 포함 토글, 장소 카드, 상세.
 // 12/14 뼈대 PR에서 App.jsx 내용을 그대로 옮겼다(동작 변경 없음). 와이어프레임 Home 1~3 반영은 이 파일에서.
 import { useEffect, useRef, useState } from 'react'
@@ -41,7 +40,15 @@ function accessText(access, isEnglish) {
   return isEnglish ? 'No information' : '정보 없음'
 }
 
-export default function HomeScreen({ settings, onOpenSettings }) {
+export default function HomeScreen({
+  settings,
+  onOpenSettings,
+  onSituation,
+  recommendedPlaces = [],
+  recommendLoading = false,
+  recommendError = '',
+  currentSituation = null,
+}) {
   const mapBoxRef = useRef(null)
   const mapRef = useRef(null)
   const markersRef = useRef([])
@@ -85,6 +92,7 @@ export default function HomeScreen({ settings, onOpenSettings }) {
   let lat = DEFAULT_LAT
   let lon = DEFAULT_LON
   let locationName = 'default'
+
   if (useManual) {
     lat = savedLocation.lat
     lon = savedLocation.lon
@@ -97,9 +105,13 @@ export default function HomeScreen({ settings, onOpenSettings }) {
 
   const locationLabel =
     locationName === null
-      ? (isEnglish ? 'Current location' : '현재 위치')
+      ? isEnglish
+        ? 'Current location'
+        : '현재 위치'
       : locationName === 'default'
-        ? (isEnglish ? 'Anam Station (default)' : '안암역 (기본)')
+        ? isEnglish
+          ? 'Anam Station (default)'
+          : '안암역 (기본)'
         : locationName
 
   // 현재 월 확인
@@ -179,6 +191,7 @@ export default function HomeScreen({ settings, onOpenSettings }) {
       console.warn('카카오 지도 SDK를 불러오지 못했어요. 카카오 콘솔의 JavaScript SDK 도메인을 확인하세요.')
       return
     }
+
     window.kakao.maps.load(() => {
       const { kakao } = window
 
@@ -221,7 +234,6 @@ export default function HomeScreen({ settings, onOpenSettings }) {
     })
   }, [places, mapReady])
 
-  // 카드 클릭 시 상세 API 호출
   // 카카오맵 길찾기: 카카오맵(앱 또는 웹)을 열어 이 장소까지 길 안내
   function openKakaoMap(place) {
     const url = `https://map.kakao.com/link/to/${encodeURIComponent(
@@ -231,6 +243,7 @@ export default function HomeScreen({ settings, onOpenSettings }) {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
+  // 카드 클릭 시 상세 API 호출
   async function openDetail(place) {
     if (mapRef.current) {
       mapRef.current.panTo(
@@ -275,6 +288,9 @@ export default function HomeScreen({ settings, onOpenSettings }) {
 
   const detailData = detail?.place ?? detail
 
+  const visiblePlaces =
+    recommendedPlaces.length > 0 ? recommendedPlaces : places
+
   return (
     <div className="screen">
       {/* 지도 */}
@@ -309,11 +325,29 @@ export default function HomeScreen({ settings, onOpenSettings }) {
         {isEnglish ? 'Include outdoor' : '야외 포함'}
       </label>
 
+      {recommendLoading && (
+        <p>
+          {isEnglish
+            ? 'Finding places for you...'
+            : '상황에 맞는 장소를 찾는 중이에요...'}
+        </p>
+      )}
+
+      {recommendError && <p>{recommendError}</p>}
+
+      {currentSituation && recommendedPlaces.length > 0 && (
+        <p>
+          {isEnglish
+            ? 'Recommended places'
+            : '추천 장소'}
+        </p>
+      )}
+
       {error && <p>{error}</p>}
 
       {/* 장소 목록 */}
       <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
-        {places.map((p) => (
+        {visiblePlaces.map((p) => (
           <li key={p.id}>
             <PlaceCard
               place={p}
@@ -326,16 +360,23 @@ export default function HomeScreen({ settings, onOpenSettings }) {
 
       {/* 상세 화면 */}
       {selectedPlace && (
-        <section style={{
-          padding: '20px',
-          border: '1px solid #ddd',
-          marginTop: '20px',
-        }}>
+        <section
+          style={{
+            padding: '20px',
+            border: '1px solid #ddd',
+            marginTop: '20px',
+          }}
+        >
           <button onClick={closeDetail}>
             {isEnglish ? 'Back' : '뒤로 가기'}
           </button>
 
-          <h2>{isEnglish ? selectedPlace.name_en || selectedPlace.name : selectedPlace.name}</h2>
+          <h2>
+            {isEnglish
+              ? selectedPlace.name_en || selectedPlace.name
+              : selectedPlace.name}
+          </h2>
+
           <button onClick={() => openKakaoMap(selectedPlace)}>
             {isEnglish ? 'Directions' : '길찾기'}
           </button>
@@ -353,22 +394,31 @@ export default function HomeScreen({ settings, onOpenSettings }) {
           {detailData && !detailLoading && (
             <div>
               <p>
-                <strong>{isEnglish ? 'Operating Hours' : '운영시간'}</strong><br />
+                <strong>{isEnglish ? 'Operating Hours' : '운영시간'}</strong>
+                <br />
                 {/* 요일별 시간(hours)을 묶어 보여 주고, 휴관·추정 여부·원문을 아래에 덧붙인다 */}
                 {hoursInfo(detailData, isEnglish).lines.map((line) => (
-                  <span key={line}>{line}<br /></span>
+                  <span key={line}>
+                    {line}
+                    <br />
+                  </span>
                 ))}
                 {hoursInfo(detailData, isEnglish).notes.map((note) => (
-                  <small key={note}>{note}<br /></small>
+                  <small key={note}>
+                    {note}
+                    <br />
+                  </small>
                 ))}
               </p>
 
               <p>
-                <strong>{isEnglish ? 'Address' : '주소'}</strong><br />
+                <strong>{isEnglish ? 'Address' : '주소'}</strong>
+                <br />
                 {/* 영어 화면: 공식 영문 주소 + 아래에 한국어 주소(택시·길 묻기용). 영문 주소가 없으면 한국어만 */}
                 {isEnglish && detailData.address_en ? (
                   <>
-                    {detailData.address_en}<br />
+                    {detailData.address_en}
+                    <br />
                     <small>{detailData.address}</small>
                   </>
                 ) : (
@@ -377,13 +427,17 @@ export default function HomeScreen({ settings, onOpenSettings }) {
               </p>
 
               <p>
-                <strong>{isEnglish ? 'Eligible Users' : '이용 대상'}</strong><br />
+                <strong>{isEnglish ? 'Eligible Users' : '이용 대상'}</strong>
+                <br />
                 {accessText(detailData.access, isEnglish)}
               </p>
 
               <p>
-                <strong>{isEnglish ? 'Source' : '출처'}</strong><br />
-                {(isEnglish && detailData.source_info?.name_en) || detailData.source_info?.name || getDetailValue(detailData, ['source'])}
+                <strong>{isEnglish ? 'Source' : '출처'}</strong>
+                <br />
+                {(isEnglish && detailData.source_info?.name_en) ||
+                  detailData.source_info?.name ||
+                  getDetailValue(detailData, ['source'])}
               </p>
             </div>
           )}
@@ -392,6 +446,7 @@ export default function HomeScreen({ settings, onOpenSettings }) {
     </div>
   )
 }
+
 
 
 
