@@ -1,0 +1,175 @@
+/* 홈 화면 (와이어프레임 Home 1). 색은 theme.css 변수만 쓴다. */
+.home {
+  padding-top: 20px;
+  color: var(--color-text);
+}
+
+.home > * {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: var(--fs-body-1);
+}
+
+.home-brand-logo {
+  display: inline-flex;
+}
+
+.home-greeting {
+  margin-top: 24px;
+  font-size: var(--fs-heading-3);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* 상황 버튼 3개 */
+.home-situations {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.home-situations button {
+  padding: 12px 6px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  font-size: var(--fs-body-3);
+}
+
+/* 겨울 안내 띠: 화면 끝까지 */
+.home .home-winter {
+  margin: 16px 0 0;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-winter);
+}
+
+.home-winter p {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--fs-caption-2);
+  word-break: keep-all;
+  line-height: 1.5;
+}
+
+.home-switch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: var(--fs-caption-2);
+  color: var(--color-text-sub);
+  cursor: pointer;
+}
+
+.home-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.home-switch span {
+  position: relative;
+  width: 28px;
+  height: 16px;
+  border-radius: 8px;
+  background: var(--color-text-weak);
+  transition: background 0.15s;
+}
+
+.home-switch span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: transform 0.15s;
+}
+
+.home-switch input:checked + span {
+  background: var(--color-primary);
+}
+
+.home-switch input:checked + span::after {
+  transform: translateX(12px);
+}
+
+.home-switch input:focus-visible + span {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+.home-divider {
+  margin-top: 24px;
+  margin-bottom: 20px;
+  border: 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.home-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-caption-1);
+  color: var(--color-text-sub);
+}
+
+.home-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.home-location h2 {
+  flex: 1;
+  font-size: var(--fs-body-1);
+  font-weight: 600;
+}
+
+.home-location button {
+  border: 0;
+  background: none;
+  color: var(--color-text-sub);
+  font-size: var(--fs-caption-1);
+  text-decoration: underline;
+}
+
+.home-map {
+  height: 200px;
+  margin-top: 14px;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.home-note {
+  margin-top: 10px;
+  font-size: var(--fs-caption-1);
+  color: var(--color-text-sub);
+}
+
+.home-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}

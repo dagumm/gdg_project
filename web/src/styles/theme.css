@@ -1,6 +1,7 @@
 /*
  * 색·글꼴 변수 (12/14 뼈대).
- * 지금은 흑백 와이어프레임대로 회색만 쓴다. 컬러 시안이 오면 아래 "역할" 변수만 바꾸면 된다.
+ * 12/18: 디자인 시스템 팔레트로 색 적용(초록=주 버튼·선택, 연파랑=겨울 안내, 빨강=확인 필요).
+ * 색 배치를 바꾸려면 아래 "역할" 변수만 바꾸면 된다.
  * 화면 코드에서는 --gray-*나 --brand-* 대신 역할 변수(--color-*)를 쓴다.
  */
 :root {
@@ -20,7 +21,7 @@
   --gray-100: #f0f0f0;
   --gray-50: #f6f6f6;
 
-  /* 역할: 지금은 와이어프레임 회색. 컬러 시안이 오면 여기만 바꾼다 */
+  /* 역할: 화면 코드는 이것만 쓴다. 색 배치를 바꿀 때는 여기만 고친다 */
   --color-bg: #ffffff;
   --color-text: #000000;
   --color-text-sub: var(--gray-600);
@@ -28,15 +29,23 @@
   --color-line: var(--gray-200);
   --color-surface: var(--gray-100);        /* 카드 배경 */
   --color-surface-sub: var(--gray-50);     /* 겨울 안내 띠 등 */
-  --color-primary: #000000;                /* 시작하기·길찾기 같은 주 버튼 */
+  --color-primary: var(--brand-green);     /* 시작하기·길찾기 같은 주 버튼, 스위치 켜짐 */
   --color-on-primary: #ffffff;
-  --color-selected: var(--gray-700);       /* 고른 칩·상황 버튼 */
+  --color-selected: var(--brand-green);    /* 고른 칩·상황 버튼 */
   --color-on-selected: #ffffff;
-  --color-unselected: #d9d9d9;             /* 안 고른 칩·보조 버튼 */
-  --color-on-unselected: var(--gray-600);
+  --color-unselected: color-mix(in srgb, var(--brand-green) 14%, #ffffff); /* 안 고른 칩·보조 버튼: 연한 초록 */
+  --color-on-unselected: var(--gray-700);
+  --color-unselected-line: color-mix(in srgb, var(--brand-green) 35%, #ffffff);
+  --color-placeholder: var(--gray-200);    /* 빈 사진 칸 (버튼 아님) */
+  --color-kakao: var(--brand-yellow);      /* 카카오 간편 로그인 */
+  --color-on-kakao: #000000;
   --color-chip: #ffffff;                   /* 카드 안 태그(실내·확인됨·누구나) */
-  --color-warning: var(--gray-900);        /* 확인 필요 등. 나중에 --brand-red 계열 */
-  --color-tab-active: #000000;
+  --color-warning: var(--brand-red);       /* 확인 필요·오류 글자와 테두리 */
+  --color-warning-bg: var(--brand-red-light); /* 확인 필요 칩 배경 */
+  --color-winter: var(--brand-blue-light);  /* 겨울 안내 띠 */
+  --color-badge: #000000;                  /* 상세 지도 위 뱃지(실내/실외) */
+  --color-on-badge: #ffffff;
+  --color-tab-active: var(--brand-green);
   --color-tab-inactive: #c8c8c8;
 
   /* 글꼴: Pretendard (디자인 시스템) */
