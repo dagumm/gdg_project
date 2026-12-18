@@ -317,6 +317,7 @@ export default function HomeScreen({
           place={selectedPlace}
           lang={settings.lang}
           onBack={() => setSelectedPlace(null)}
+          onNavigateClick={onNavigateClick}
         />
       )}
     </div>
