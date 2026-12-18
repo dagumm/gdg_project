@@ -112,8 +112,8 @@ sudo kubectl -n free-seat port-forward svc/grafana 3000:3000 & sudo kubectl -n f
 
 ### DB
 - `$K logs db-0 --tail=50`, `$K exec db-0 -- psql -U app -d app -c "select count(*) from places;"`
-- 디스크: DB 볼륨은 1Gi다. `$K exec db-0 -- df -h /var/lib/postgresql/data`
-- VM 디스크: `df -h /` (2026-12-18 기준 29G 중 6.3G 사용)
+- 디스크: DB 볼륨은 1Gi로 요청했지만 k3s 기본 저장소(local-path)라 제한이 걸리지 않고 **VM 디스크를 같이 쓴다.**
+  그래서 VM 디스크만 보면 된다: `df -h /` (2026-12-18 기준 29G 중 6.4G 사용). 사진(`photos`)·Prometheus도 같은 디스크다.
 
 ## 5. Secret(API 키·비밀번호) 바꾸기
 
