@@ -28,10 +28,8 @@ export default function HomeScreen({
   onOpenSettings,
   nickname,
   onSituation,
-  recommendedPlaces = [],
-  recommendLoading = false,
-  recommendError = '',
-  currentSituation = null,
+  onCardOpen,
+  onNavigateClick,
 }) {
   const mapBoxRef = useRef(null)
   const mapRef = useRef(null)
@@ -211,6 +209,8 @@ export default function HomeScreen({
 
   // 카드를 누르면 지도를 그 장소로 옮기고 상세 화면을 연다
   function openDetail(place) {
+    const rank = places.findIndex((item) => item.id === place.id) + 1
+    onCardOpen?.(place, rank > 0 ? rank : undefined)
     if (mapRef.current) {
       mapRef.current.panTo(
         new window.kakao.maps.LatLng(place.lat, place.lon)
@@ -219,7 +219,6 @@ export default function HomeScreen({
     setSelectedPlace(place)
   }
 
-  const visiblePlaces = recommendedPlaces.length > 0 ? recommendedPlaces : places
 
   return (
     <div className="screen home">
@@ -299,20 +298,9 @@ export default function HomeScreen({
 
       {error && <p className="home-note">{error}</p>}
 
-      {/* 추천 결과: 상황 버튼을 누르면 목록을 추천 장소로 바꾼다 */}
-      {recommendLoading && (
-        <p className="home-note">
-          {isEnglish ? 'Finding places for you...' : '상황에 맞는 장소를 찾는 중이에요...'}
-        </p>
-      )}
-      {recommendError && <p className="home-note">{recommendError}</p>}
-      {currentSituation && recommendedPlaces.length > 0 && (
-        <p className="home-note">{isEnglish ? 'Recommended places' : '추천 장소'}</p>
-      )}
-
       {/* 장소 카드 */}
       <ul className="home-list">
-        {visiblePlaces.map((p) => (
+        {places.map((p) => (
           <li key={p.id}>
             <PlaceCard
               place={p}
