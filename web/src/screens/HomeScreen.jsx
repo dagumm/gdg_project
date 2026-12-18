@@ -30,6 +30,7 @@ export default function HomeScreen({
   onSituation,
   onCardOpen,
   onNavigateClick,
+  onResultsShown,
 }) {
   const mapBoxRef = useRef(null)
   const mapRef = useRef(null)
@@ -92,9 +93,16 @@ export default function HomeScreen({
   const month = new Date().getMonth() + 1
   const isWinter = month >= 11 || month <= 3
 
+  // 주변 장소를 다 불러왔을 때 App에 알린다(이벤트 기록). 함수가 바뀌어도 다시 불러오지 않게 ref로 둔다
+  const onResultsShownRef = useRef(onResultsShown)
+  useEffect(() => {
+    onResultsShownRef.current = onResultsShown
+  }, [onResultsShown])
+
   // 주변 장소 API
   useEffect(() => {
     async function fetchPlaces() {
+      const startedAt = Date.now()
       try {
         setError('')
 
@@ -137,7 +145,9 @@ export default function HomeScreen({
         }
 
         const result = await response.json()
-        setPlaces(result.places ?? result)
+        const list = result.places ?? result
+        setPlaces(list)
+        onResultsShownRef.current?.(list.length, Date.now() - startedAt, lat, lon)
       } catch (err) {
         console.error('장소 데이터 불러오기 실패:', err)
         setError(

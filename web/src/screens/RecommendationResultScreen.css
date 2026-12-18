@@ -104,3 +104,15 @@
   color: var(--color-text-sub);
   line-height: 1.6;
 }
+
+/* 빈 결과: 홈(주변 장소)으로 돌아가기 */
+.recommend-result-home {
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-body-3);
+  font-weight: 600;
+}

@@ -16,8 +16,8 @@ const TEXT = {
     title: '추천 장소',
     loading: '상황에 맞는 장소를 찾는 중이에요...',
     emptyTitle: '조건에 맞는 장소가 없어요.',
-    alternative: (walk) => `도보 ${walk}분까지 범위를 넓혀 주변 장소를 다시 찾아보세요.`,
-    noAlternative: '조건을 바꾸거나 주변 장소를 확인해 주세요.',
+    emptyHint: '홈에서 주변 장소를 확인해 보세요.',
+    toHome: '주변 장소 보기',
     fallback: '추천 설명을 불러오지 못해 가까운 장소를 먼저 보여드려요.',
     reason: '추천 이유',
   },
@@ -26,8 +26,8 @@ const TEXT = {
     title: 'Recommended places',
     loading: 'Finding places for you...',
     emptyTitle: 'No places match your current filters.',
-    alternative: (walk) => `Try expanding your walking distance to ${walk} minutes.`,
-    noAlternative: 'Try changing your filters or checking nearby places.',
+    emptyHint: 'Check nearby places on the home screen.',
+    toHome: 'See nearby places',
     fallback: 'We could not load personalized explanations, so nearby matching places are shown first.',
     reason: 'Why this place',
   },
@@ -39,7 +39,6 @@ export default function RecommendationResultScreen({
   places = [],
   loading = false,
   error = '',
-  alternative = null,
   fallback = false,
   onBack,
   onCardOpen,
@@ -82,11 +81,10 @@ export default function RecommendationResultScreen({
         {!loading && !error && places.length === 0 && (
           <section className="recommend-result-empty">
             <h2>{t.emptyTitle}</h2>
-            <p>
-              {alternative?.walk_min
-                ? t.alternative(alternative.walk_min)
-                : t.noAlternative}
-            </p>
+            <p>{t.emptyHint}</p>
+            <button type="button" className="recommend-result-home" onClick={onBack}>
+              {t.toHome}
+            </button>
           </section>
         )}
 

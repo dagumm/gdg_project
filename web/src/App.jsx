@@ -1,5 +1,7 @@
 
-// 앱 뼈대: 스플래시 → 로그인 → 온보딩 → 하단 탭.
+// 앱 뼈대: 스플래시 → 로그인 → (새 사용자면) 온보딩 → 하단 탭(저장 · 홈 · 마이).
+// 화면은 screens/ 아래 파일 하나씩. 지금 탭은 주소 #/home, #/saved, #/my에 맞춰 둬서
+// 휴대폰 뒤로 가기와 새로고침에도 같은 탭이 열린다.
 // 추천 결과는 홈 위에 별도 화면으로 표시한다.
 import { useEffect, useRef, useState } from 'react'
 import Onboarding from './components/Onboarding.jsx'
@@ -16,7 +18,7 @@ import { rememberRecommended } from './lib/saved.js'
 import { deleteAccount, fetchMe, finishKakaoLogin, logout, updateMe } from './lib/auth.js'
 
 const TAB_IDS = ['saved', 'home', 'my']
-const SERVER_PREFS = ['indoor', 'quiet', 'backrest', 'long_stay']
+const SERVER_PREFS = ['indoor', 'quiet', 'backrest', 'long_stay'] // 서버가 아는 선호 조건
 const SPLASH_MIN_MS = 700
 
 function tabFromHash() {
@@ -59,6 +61,7 @@ async function getGeoPermission() {
 }
 
 // 앱을 열 때 한 번만: 카카오에서 돌아왔으면 마무리, 아니면 저장된 토큰으로 내 정보 확인.
+// (개발 모드 StrictMode가 effect를 두 번 불러도 카카오 코드는 한 번만 쓰이게 모듈에 보관)
 let bootPromise = null
 function boot() {
   bootPromise ??= (async () => {
@@ -73,6 +76,7 @@ function boot() {
     try {
       return { user: await fetchMe() }
     } catch {
+      // 401이면 토큰이 지워져 로그인 화면으로. 인터넷이 잠깐 안 될 때는 로그인 상태로 둔다
       return { user: getToken() ? {} : null }
     }
   })()
@@ -88,10 +92,10 @@ export default function App() {
   const [tab, setTab] = useState(tabFromHash)
   const [showRecommendation, setShowRecommendation] = useState(false)
 
+  // 추천 결과
   const [recommendedPlaces, setRecommendedPlaces] = useState([])
   const [recommendLoading, setRecommendLoading] = useState(false)
   const [recommendError, setRecommendError] = useState('')
-  const [recommendAlternative, setRecommendAlternative] = useState(null)
   const [recommendFallback, setRecommendFallback] = useState(false)
   const [currentSituation, setCurrentSituation] = useState(null)
   const [recommendStartedAt, setRecommendStartedAt] = useState(0)
@@ -123,7 +127,7 @@ export default function App() {
       setBooting(false)
     })
     return () => { alive = false }
-  }, [])
+  }, []) // 앱을 열 때 한 번만
 
   // 앱 첫 진입 이벤트는 로그인한 사용자의 언어와 위치 권한 상태로 한 번 기록한다.
   useEffect(() => {
@@ -132,6 +136,7 @@ export default function App() {
     getGeoPermission().then((geo) => sendEvent('app_open', { lang: settings.lang, geo }))
   }, [booting, settings.lang])
 
+  // 로그인·가입 성공: 새 사용자는 온보딩, 기존 사용자는 서버에 저장된 언어·선호 조건을 이어서 쓴다
   function onAuthDone({ user: me, isNew }) {
     setUser(me)
     setAuthError(null)
@@ -152,6 +157,7 @@ export default function App() {
     const saved = writeSettings(newSettings)
     setSettings(saved)
     setShowSettings(false)
+    // 로그인 상태면 언어·선호 조건을 서버에도 맞춘다(실패해도 이 기기 설정은 유지)
     const prefs = saved.prefs.filter((p) => SERVER_PREFS.includes(p)).slice(0, 3)
     updateMe({ lang: saved.lang, prefs }).then(setUser).catch(() => {})
   }
@@ -193,6 +199,7 @@ export default function App() {
     )
   }
 
+  // 처음 가입했거나 설정을 바꾸는 중이면 온보딩 화면만 보여 준다(그동안 장소 API는 부르지 않는다)
   if (showSettings) {
     return (
       <Onboarding
@@ -205,14 +212,13 @@ export default function App() {
 
   const openSettings = () => setShowSettings(true)
 
-  // 상황 버튼 → 추천 API → 별도 결과 화면.
+  // 상황 버튼(빠르게 앉기·공부·따뜻한 공간) → AI 추천 → 별도 결과 화면. lat, lon은 홈의 기준 위치
   async function onSituation(situation, lat, lon) {
     const startedAt = Date.now()
     setCurrentSituation(situation)
     setRecommendStartedAt(startedAt)
     setRecommendLoading(true)
     setRecommendError('')
-    setRecommendAlternative(null)
     setRecommendFallback(false)
     setRecommendedPlaces([])
     setShowRecommendation(true)
@@ -233,7 +239,6 @@ export default function App() {
       const fallback = Boolean(data?.fallback)
 
       setRecommendedPlaces(places)
-      setRecommendAlternative(data?.alternative ?? null)
       setRecommendFallback(fallback)
       rememberRecommended(situation, places)
 
@@ -248,7 +253,6 @@ export default function App() {
       }
     } catch (err) {
       setRecommendedPlaces([])
-      setRecommendAlternative(null)
       setRecommendError(errorText(err, settings.lang))
       await sendEvent('situation_click', { situation })
     } finally {
@@ -258,6 +262,18 @@ export default function App() {
 
   function onCardOpen(place, rank) {
     sendEvent('card_open', { place_id: place.id, rank })
+  }
+
+  // 홈에서 주변 장소를 다 불러왔을 때: 결과 표시(첫 카드까지 시간), 0건이면 빈 결과
+  function onHomeResults(count, ms, lat, lon) {
+    sendEvent('results_shown', {
+      screen: 'home',
+      count: Math.min(count, 100),
+      ms: Math.min(ms, 60000),
+    })
+    if (count === 0) {
+      sendEvent('empty_result', { screen: 'home', lat, lon })
+    }
   }
 
   function onNavigateClick(place) {
@@ -274,6 +290,7 @@ export default function App() {
           onSituation={onSituation}
           onCardOpen={onCardOpen}
           onNavigateClick={onNavigateClick}
+          onResultsShown={onHomeResults}
         />
       )}
       {tab === 'saved' && (
@@ -296,7 +313,6 @@ export default function App() {
           places={recommendedPlaces}
           loading={recommendLoading}
           error={recommendError}
-          alternative={recommendAlternative}
           fallback={recommendFallback}
           onBack={closeRecommendation}
           onCardOpen={onCardOpen}
