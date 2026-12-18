@@ -82,7 +82,7 @@ export default function Onboarding({
   }
 
   const baseButtonStyle = {
-    border: '1px solid var(--color-line)',
+    border: '1px solid var(--color-unselected-line)',
     borderRadius: 'var(--radius-button)',
     padding: '14px',
     fontSize: '16px',
@@ -267,7 +267,7 @@ export default function Onboarding({
                 style={{
                   border: checked
                     ? '1px solid var(--color-selected)'
-                    : '1px solid var(--color-line)',
+                    : '1px solid var(--color-unselected-line)',
                   borderRadius: 'var(--radius-pill)',
                   padding: '11px 18px',
                   background: checked
@@ -337,8 +337,9 @@ export default function Onboarding({
             type="submit"
             style={{
               ...baseButtonStyle,
-              background: 'var(--color-surface)',
-              color: 'var(--color-text)',
+              background: 'var(--color-unselected)',
+              color: 'var(--color-on-unselected)',
+              borderColor: 'var(--color-unselected-line)',
             }}
           >
             {t.search}
@@ -363,7 +364,7 @@ export default function Onboarding({
             borderColor:
               location.mode === 'current'
                 ? 'var(--color-selected)'
-                : 'var(--color-line)',
+                : 'var(--color-unselected-line)',
             fontWeight: location.mode === 'current' ? '700' : '500',
           }}
         >

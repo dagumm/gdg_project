@@ -73,12 +73,13 @@ img {
   padding: 14px 16px;
 }
 
+/* 마이 화면의 설정·로그아웃 버튼 */
 .btn-secondary {
   width: 100%;
   border: 0;
   border-radius: var(--radius-button);
-  background: var(--color-unselected);
-  color: var(--color-on-unselected);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
   font-size: var(--fs-body-1);
   padding: 14px 16px;
 }

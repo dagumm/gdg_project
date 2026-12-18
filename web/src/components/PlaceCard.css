@@ -1,4 +1,4 @@
-/* 장소 카드 (와이어프레임 Home 1). 둥근 회색 카드 + 흰 칩 */
+/* 장소 카드 (와이어프레임 Home 1). 둥근 연한 초록 카드 + 흰 칩 */
 .place-card {
   display: flex;
   flex-direction: column;
@@ -7,7 +7,7 @@
   padding: 16px 18px;
   border: 0;
   border-radius: var(--radius-card);
-  background: var(--color-surface);
+  background: var(--color-unselected);
   color: var(--color-text);
   text-align: left;
 }
