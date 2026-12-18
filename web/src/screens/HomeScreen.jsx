@@ -28,10 +28,9 @@ export default function HomeScreen({
   onOpenSettings,
   nickname,
   onSituation,
-  recommendedPlaces = [],
-  recommendLoading = false,
-  recommendError = '',
-  currentSituation = null,
+  onCardOpen,
+  onNavigateClick,
+  onResultsShown,
 }) {
   const mapBoxRef = useRef(null)
   const mapRef = useRef(null)
@@ -94,9 +93,16 @@ export default function HomeScreen({
   const month = new Date().getMonth() + 1
   const isWinter = month >= 11 || month <= 3
 
+  // 주변 장소를 다 불러왔을 때 App에 알린다(이벤트 기록). 함수가 바뀌어도 다시 불러오지 않게 ref로 둔다
+  const onResultsShownRef = useRef(onResultsShown)
+  useEffect(() => {
+    onResultsShownRef.current = onResultsShown
+  }, [onResultsShown])
+
   // 주변 장소 API
   useEffect(() => {
     async function fetchPlaces() {
+      const startedAt = Date.now()
       try {
         setError('')
 
@@ -139,7 +145,9 @@ export default function HomeScreen({
         }
 
         const result = await response.json()
-        setPlaces(result.places ?? result)
+        const list = result.places ?? result
+        setPlaces(list)
+        onResultsShownRef.current?.(list.length, Date.now() - startedAt, lat, lon)
       } catch (err) {
         console.error('장소 데이터 불러오기 실패:', err)
         setError(
@@ -211,6 +219,8 @@ export default function HomeScreen({
 
   // 카드를 누르면 지도를 그 장소로 옮기고 상세 화면을 연다
   function openDetail(place) {
+    const rank = places.findIndex((item) => item.id === place.id) + 1
+    onCardOpen?.(place, rank > 0 ? rank : undefined)
     if (mapRef.current) {
       mapRef.current.panTo(
         new window.kakao.maps.LatLng(place.lat, place.lon)
@@ -219,7 +229,6 @@ export default function HomeScreen({
     setSelectedPlace(place)
   }
 
-  const visiblePlaces = recommendedPlaces.length > 0 ? recommendedPlaces : places
 
   return (
     <div className="screen home">
@@ -299,20 +308,9 @@ export default function HomeScreen({
 
       {error && <p className="home-note">{error}</p>}
 
-      {/* 추천 결과: 상황 버튼을 누르면 목록을 추천 장소로 바꾼다 */}
-      {recommendLoading && (
-        <p className="home-note">
-          {isEnglish ? 'Finding places for you...' : '상황에 맞는 장소를 찾는 중이에요...'}
-        </p>
-      )}
-      {recommendError && <p className="home-note">{recommendError}</p>}
-      {currentSituation && recommendedPlaces.length > 0 && (
-        <p className="home-note">{isEnglish ? 'Recommended places' : '추천 장소'}</p>
-      )}
-
       {/* 장소 카드 */}
       <ul className="home-list">
-        {visiblePlaces.map((p) => (
+        {places.map((p) => (
           <li key={p.id}>
             <PlaceCard
               place={p}
@@ -329,6 +327,7 @@ export default function HomeScreen({
           place={selectedPlace}
           lang={settings.lang}
           onBack={() => setSelectedPlace(null)}
+          onNavigateClick={onNavigateClick}
         />
       )}
     </div>

@@ -1,0 +1,118 @@
+/* 별도 추천 결과 화면 */
+.recommend-result-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  background: var(--color-bg);
+}
+
+.recommend-result {
+  max-width: 480px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 16px 20px calc(32px + env(safe-area-inset-bottom));
+  color: var(--color-text);
+}
+
+.recommend-result-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--color-text);
+  font-size: var(--fs-body-2);
+}
+
+.recommend-result-back:first-letter {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.recommend-result-heading {
+  margin: 28px 0 20px;
+}
+
+.recommend-result-heading p {
+  margin-bottom: 6px;
+  color: var(--color-text-sub);
+  font-size: var(--fs-caption-1);
+}
+
+.recommend-result-heading h1 {
+  font-size: var(--fs-heading-1);
+  font-weight: 700;
+}
+
+.recommend-result-message,
+.recommend-result-note,
+.recommend-result-error {
+  margin: 16px 0;
+  color: var(--color-text-sub);
+  line-height: 1.6;
+}
+
+.recommend-result-error {
+  color: var(--color-warning);
+}
+
+.recommend-result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recommend-result-list > li {
+  min-width: 0;
+}
+
+.recommend-result-reason {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 8px 4px 0;
+  color: var(--color-text-sub);
+  font-size: var(--fs-body-3);
+  line-height: 1.5;
+}
+
+.recommend-result-reason strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.recommend-result-empty {
+  margin-top: 48px;
+  padding: 24px 20px;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.recommend-result-empty h2 {
+  font-size: var(--fs-body-1);
+  font-weight: 600;
+}
+
+.recommend-result-empty p {
+  margin-top: 10px;
+  color: var(--color-text-sub);
+  line-height: 1.6;
+}
+
+/* 빈 결과: 홈(주변 장소)으로 돌아가기 */
+.recommend-result-home {
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-body-3);
+  font-weight: 600;
+}
