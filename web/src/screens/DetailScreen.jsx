@@ -85,7 +85,8 @@ const TEXT = {
 }
 
 // 카카오맵 길찾기: 카카오맵(앱 또는 웹)을 열어 이 장소까지 길 안내
-function openKakaoMap(place) {
+function openKakaoMap(place, onNavigateClick) {
+  onNavigateClick?.(place)
   const url = `https://map.kakao.com/link/to/${encodeURIComponent(
     place.name
   )},${place.lat},${place.lon}`
@@ -112,7 +113,7 @@ function MiniMap({ lat, lon }) {
   return <div ref={box} className="detail-map-canvas" />
 }
 
-export default function DetailScreen({ place, lang = 'ko', onBack }) {
+export default function DetailScreen({ place, lang = 'ko', onBack, onNavigateClick }) {
   const isEnglish = lang === 'en'
   const t = TEXT[isEnglish ? 'en' : 'ko']
   const [detail, setDetail] = useState(null)
@@ -338,7 +339,7 @@ export default function DetailScreen({ place, lang = 'ko', onBack }) {
         )}
 
         <div className="detail-actions">
-          <button type="button" className="detail-primary" onClick={() => openKakaoMap(info)}>
+          <button type="button" className="detail-primary" onClick={() => openKakaoMap(info, onNavigateClick)}>
             {t.directions}
           </button>
           <button
