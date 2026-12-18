@@ -12,7 +12,8 @@ import HomeScreen from './screens/HomeScreen.jsx'
 import SavedScreen from './screens/SavedScreen.jsx'
 import MyScreen from './screens/MyScreen.jsx'
 import { DEFAULT_SETTINGS, readSettings, writeSettings } from './lib/settings.js'
-import { errorText, getToken } from './lib/api.js'
+import { api, errorText, getToken } from './lib/api.js'
+import { rememberRecommended } from './lib/saved.js'
 import { deleteAccount, fetchMe, finishKakaoLogin, logout, updateMe } from './lib/auth.js'
 
 const TAB_IDS = ['saved', 'home', 'my']
@@ -54,6 +55,12 @@ export default function App() {
   const [settings, setSettings] = useState(() => readSettings() || DEFAULT_SETTINGS)
   const [showSettings, setShowSettings] = useState(() => !readSettings())
   const [tab, setTab] = useState(tabFromHash)
+
+  // 추천 결과
+  const [recommendedPlaces, setRecommendedPlaces] = useState([])
+  const [recommendLoading, setRecommendLoading] = useState(false)
+  const [recommendError, setRecommendError] = useState('')
+  const [currentSituation, setCurrentSituation] = useState(null)
 
   useEffect(() => {
     const onHash = () => setTab(tabFromHash())
@@ -140,9 +147,49 @@ export default function App() {
 }
   const openSettings = () => setShowSettings(true)
 
+  // 상황 버튼(빠르게 앉기·공부·따뜻한 공간) → AI 추천. lat, lon은 홈의 기준 위치
+  async function onSituation(situation, lat, lon) {
+    setCurrentSituation(situation)
+    setRecommendLoading(true)
+    setRecommendError('')
+
+    try {
+      const data = await api('/recommend', {
+        method: 'POST',
+        body: {
+          situation,
+          lat,
+          lon,
+          lang: settings.lang,
+          prefs: settings.prefs.filter((p) => SERVER_PREFS.includes(p)),
+        },
+      })
+      const places = data?.places ?? []
+
+      setRecommendedPlaces(places)
+      rememberRecommended(situation, places)
+    } catch (err) {
+      setRecommendedPlaces([])
+      setRecommendError(errorText(err, settings.lang))
+    } finally {
+      setRecommendLoading(false)
+    }
+  }
+
   return (
     <>
-      {tab === 'home' && <HomeScreen settings={settings} onOpenSettings={openSettings} nickname={user.nickname} />}
+      {tab === 'home' && (
+        <HomeScreen
+          settings={settings}
+          onOpenSettings={openSettings}
+          nickname={user.nickname}
+          onSituation={onSituation}
+          recommendedPlaces={recommendedPlaces}
+          recommendLoading={recommendLoading}
+          recommendError={recommendError}
+          currentSituation={currentSituation}
+        />
+      )}
       {tab === 'saved' && <SavedScreen settings={settings} />}
       {tab === 'my' && (
         <MyScreen

@@ -1,6 +1,6 @@
 // 홈 화면 (와이어프레임 Home 1): 로고·서비스명, 인사, 상황 버튼 3개, 겨울 안내 띠 + 야외 장소 보기,
 // 기준 위치, 지도, 장소 카드. 카드를 누르면 상세(DetailScreen.jsx).
-// 상황 버튼은 onSituation(quick_sit|study|warm_up)으로 알린다. 추천 결과 화면(채영)이 여기에 연결한다.
+// 상황 버튼은 onSituation(quick_sit|study|warm_up, lat, lon)으로 알리고, 추천 결과(App.jsx)를 받아 목록에 보여 준다.
 import { useEffect, useRef, useState } from 'react'
 import PlaceCard from '../components/PlaceCard.jsx'
 import DetailScreen from './DetailScreen.jsx'
@@ -23,7 +23,16 @@ const SITUATIONS = [
   { value: 'warm_up', ko: '따뜻한 공간', en: 'Warm place' },
 ]
 
-export default function HomeScreen({ settings, onOpenSettings, nickname, onSituation }) {
+export default function HomeScreen({
+  settings,
+  onOpenSettings,
+  nickname,
+  onSituation,
+  recommendedPlaces = [],
+  recommendLoading = false,
+  recommendError = '',
+  currentSituation = null,
+}) {
   const mapBoxRef = useRef(null)
   const mapRef = useRef(null)
   const markersRef = useRef([])
@@ -210,6 +219,8 @@ export default function HomeScreen({ settings, onOpenSettings, nickname, onSitua
     setSelectedPlace(place)
   }
 
+  const visiblePlaces = recommendedPlaces.length > 0 ? recommendedPlaces : places
+
   return (
     <div className="screen home">
       {/* 로고 · 서비스명 */}
@@ -228,7 +239,7 @@ export default function HomeScreen({ settings, onOpenSettings, nickname, onSitua
       {/* 상황 버튼 3개 */}
       <div className="home-situations">
         {SITUATIONS.map((s) => (
-          <button key={s.value} type="button" onClick={() => onSituation?.(s.value)}>
+          <button key={s.value} type="button" onClick={() => onSituation?.(s.value, lat, lon)}>
             {isEnglish ? s.en : s.ko}
           </button>
         ))}
@@ -288,9 +299,20 @@ export default function HomeScreen({ settings, onOpenSettings, nickname, onSitua
 
       {error && <p className="home-note">{error}</p>}
 
+      {/* 추천 결과: 상황 버튼을 누르면 목록을 추천 장소로 바꾼다 */}
+      {recommendLoading && (
+        <p className="home-note">
+          {isEnglish ? 'Finding places for you...' : '상황에 맞는 장소를 찾는 중이에요...'}
+        </p>
+      )}
+      {recommendError && <p className="home-note">{recommendError}</p>}
+      {currentSituation && recommendedPlaces.length > 0 && (
+        <p className="home-note">{isEnglish ? 'Recommended places' : '추천 장소'}</p>
+      )}
+
       {/* 장소 카드 */}
       <ul className="home-list">
-        {places.map((p) => (
+        {visiblePlaces.map((p) => (
           <li key={p.id}>
             <PlaceCard
               place={p}
