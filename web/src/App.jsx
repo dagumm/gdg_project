@@ -127,10 +127,10 @@ export default function App() {
 
   // 앱 첫 진입 이벤트는 로그인한 사용자의 언어와 위치 권한 상태로 한 번 기록한다.
   useEffect(() => {
-    if (!user || appOpenSent.current) return
+    if (booting || appOpenSent.current) return
     appOpenSent.current = true
     getGeoPermission().then((geo) => sendEvent('app_open', { lang: settings.lang, geo }))
-  }, [user, settings.lang])
+  }, [booting, settings.lang])
 
   function onAuthDone({ user: me, isNew }) {
     setUser(me)
