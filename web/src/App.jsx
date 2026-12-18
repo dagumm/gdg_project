@@ -250,7 +250,7 @@ export default function App() {
       setRecommendedPlaces([])
       setRecommendAlternative(null)
       setRecommendError(errorText(err, settings.lang))
-      await sendEvent('situation_click', { situation, fallback: false })
+      await sendEvent('situation_click', { situation })
     } finally {
       setRecommendLoading(false)
     }
@@ -276,7 +276,9 @@ export default function App() {
           onNavigateClick={onNavigateClick}
         />
       )}
-      {tab === 'saved' && <SavedScreen settings={settings} />}
+      {tab === 'saved' && (
+        <SavedScreen settings={settings} onCardOpen={onCardOpen} onNavigateClick={onNavigateClick} />
+      )}
       {tab === 'my' && (
         <MyScreen
           lang={settings.lang}
