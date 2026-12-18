@@ -17,6 +17,9 @@ BUTTONS = {
 }
 WARM_FIRST = {"climate_shelter", "public_office", "welfare"}  # 한파쉼터·기후동행쉼터
 DEFAULT_WALK = 5
+# 겨울(11~3월)에는 실내 장소가 멀리 있어 도보 15분. 홈 화면(주변 장소)과 같은 기준
+WINTER_WALK = 15
+WINTER_MONTHS = {11, 12, 1, 2, 3}
 TOP_N = 3
 
 _KEYWORDS = {
@@ -95,7 +98,8 @@ def recommend(*, lat, lon, now: datetime, search, gateway, lang="ko", situation=
         except LLMUnavailable:
             cond, fallback = BUTTONS[guess_button(text)], True
 
-    walk = cond.max_walk_min or DEFAULT_WALK
+    default_walk = WINTER_WALK if now.month in WINTER_MONTHS else DEFAULT_WALK
+    walk = cond.max_walk_min or default_walk  # 사용자가 시간을 말했거나 '빠르게 앉기'(3분)면 그대로
     cards = [c for c in search(lat, lon, walk, now, False, tuple(prefs)) if _fits(c, cond, now)]
     if "heating" in (cond.needs or []):
         cards.sort(key=lambda c: c["category"] not in WARM_FIRST)  # 정렬은 안정적이라 기존 순서 유지
