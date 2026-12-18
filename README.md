@@ -100,6 +100,8 @@ kubectl -n free-seat exec deploy/api -- python -m app.review reject 13   # 사�
 
 대시보드를 Grafana 화면에서 고쳤다면 Share → Export → JSON으로 받아 위 파일을 덮어쓴다.
 
+서버에서 알림이 울리거나 장애가 났을 때: [docs/runbook.md](docs/runbook.md) (서버 접속, 알림별 대응, 증상별 대응, Secret 바꾸기, 배포 되돌리기, 지난 장애 기록)
+
 ## 쿠버네티스 (로컬, Docker Desktop)
 
 Docker Desktop 설정에서 Kubernetes를 켠 뒤:
