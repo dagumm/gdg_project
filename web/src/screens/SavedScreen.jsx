@@ -23,7 +23,7 @@ const TEXT = {
   },
 }
 
-export default function SavedScreen({ settings }) {
+export default function SavedScreen({ settings, onCardOpen, onNavigateClick }) {
   const lang = settings?.lang === 'en' ? 'en' : 'ko'
   const t = TEXT[lang]
   const [tab, setTab] = useState('saved')
@@ -48,6 +48,11 @@ export default function SavedScreen({ settings }) {
     loadSaved()
   }, [loadSaved])
 
+  function openPlace(place, index) {
+    onCardOpen?.(place, index + 1)
+    setSelected(place)
+  }
+
   function closeDetail() {
     setSelected(null)
     loadSaved()
@@ -56,7 +61,7 @@ export default function SavedScreen({ settings }) {
   if (selected) {
     return (
       <div className="screen">
-        <DetailScreen place={selected} lang={lang} onBack={closeDetail} />
+        <DetailScreen place={selected} lang={lang} onBack={closeDetail} onNavigateClick={onNavigateClick} />
       </div>
     )
   }
@@ -97,9 +102,9 @@ export default function SavedScreen({ settings }) {
 
       {list && list.length > 0 && (
         <ul className="saved-list">
-          {list.map((p) => (
+          {list.map((p, index) => (
             <li key={p.id}>
-              <PlaceCard place={p} lang={lang} onClick={() => setSelected(p)} />
+              <PlaceCard place={p} lang={lang} onClick={() => openPlace(p, index)} />
             </li>
           ))}
         </ul>
