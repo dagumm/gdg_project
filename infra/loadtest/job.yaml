@@ -1,0 +1,28 @@
+# k6를 클러스터 안에서 한 번 돌리는 Job. 사용법은 infra/loadtest/README.md
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: k6-load
+  namespace: free-seat
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: k6
+          image: grafana/k6:0.54.0
+          args: ["run", "--quiet", "/scripts/load.js"]
+          env:
+            - {name: PEAK, value: "50"}
+            - {name: MODE, value: "users"}     # stress: 한계 테스트
+            - {name: MAX_RPS, value: "300"}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: scripts, mountPath: /scripts}
+      volumes:
+        - name: scripts
+          configMap: {name: k6-scripts}
