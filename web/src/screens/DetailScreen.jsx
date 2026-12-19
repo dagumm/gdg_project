@@ -1,6 +1,6 @@
 // 상세 화면 (와이어프레임 Detail 1, 다검 담당).
 // 화면 전체를 덮는 한 장: 종류 · 이름 · 저장 → 작은 지도(실내/실외 · 확인 필요) →
-// 운영시간 · 편의 요소 · 출처 · 주소 · 이용 대상 → 내부 사진 4칸(더보기) → 한 줄 코멘트 →
+// 운영시간 · 편의 요소 · 출처 · 주소 · 이용 대상 → 내부 사진 4칸(더보기, 사진이 있을 때만) → 한 줄 코멘트 →
 // 카카오맵으로 길찾기 · 잘못된 정보 수정하기.
 // 사진·코멘트는 검토가 끝난(승인된) 정보 수정 제안에서 온다(상세 API의 photos, comments).
 import { useEffect, useRef, useState } from 'react'
@@ -299,25 +299,29 @@ export default function DetailScreen({ place, lang = 'ko', onBack, onNavigateCli
               </div>
             </dl>
 
-            {/* 내부 사진: 4칸, 더 있으면 더보기 */}
-            <div className="detail-section-head">
-              <h3>{t.photos}</h3>
-              {photos.length > 4 && (
-                <button type="button" onClick={() => setShowAllPhotos((v) => !v)}>
-                  {showAllPhotos ? t.less : t.more}
-                </button>
-              )}
-            </div>
-            <div className="detail-photos">
-              {shownPhotos.map((src) => (
-                <a key={src} href={src} target="_blank" rel="noreferrer">
-                  <img src={src} alt="" loading="lazy" />
-                </a>
-              ))}
-              {Array.from({ length: Math.max(0, 4 - shownPhotos.length) }, (_, i) => (
-                <span key={`empty-${i}`} className="detail-photo-empty" />
-              ))}
-            </div>
+            {/* 내부 사진(검토 끝난 것만): 4칸, 더 있으면 더보기. 한 장도 없으면 칸을 그리지 않는다 */}
+            {photos.length > 0 && (
+              <>
+                <div className="detail-section-head">
+                  <h3>{t.photos}</h3>
+                  {photos.length > 4 && (
+                    <button type="button" onClick={() => setShowAllPhotos((v) => !v)}>
+                      {showAllPhotos ? t.less : t.more}
+                    </button>
+                  )}
+                </div>
+                <div className="detail-photos">
+                  {shownPhotos.map((src) => (
+                    <a key={src} href={src} target="_blank" rel="noreferrer">
+                      <img src={src} alt="" loading="lazy" />
+                    </a>
+                  ))}
+                  {Array.from({ length: Math.max(0, 4 - shownPhotos.length) }, (_, i) => (
+                    <span key={`empty-${i}`} className="detail-photo-empty" />
+                  ))}
+                </div>
+              </>
+            )}
 
             {/* 한 줄 코멘트 (검토 끝난 것만) */}
             {comments.length > 0 && (
