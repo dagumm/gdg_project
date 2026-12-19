@@ -146,7 +146,7 @@ CronJob `backup-db`(`infra/k8s/base/backup.yaml`)가 매일 03:30에 DB(`pg_dump
 
 ```bash
 # 백업이 잘 되고 있는지: 마지막 실행이 Complete인지, 파일이 날마다 생기는지
-$K get jobs -l batch.kubernetes.io/cronjob=backup-db 2>/dev/null || $K get jobs | grep backup-db
+$K get jobs | grep backup-db
 BK=$(sudo kubectl get pv $($K get pvc backups -o jsonpath={.spec.volumeName}) -o jsonpath={.spec.hostPath.path}{.spec.local.path})
 sudo ls -lh $BK
 # 지금 바로 한 번 백업
