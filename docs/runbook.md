@@ -139,7 +139,53 @@ $K rollout status deployment/api
   ```
   나중에 고친 코드를 배포할 때는 `kubectl apply -k infra/k8s/overlays/server`로 `latest`로 돌려 놓는다.
 
-## 7. 지난 장애 기록
+## 7. 백업과 복원
+
+CronJob `backup-db`(`infra/k8s/base/backup.yaml`)가 매일 03:30에 DB(`pg_dump`)와 사진(`photos` 볼륨)을
+`backups` 볼륨에 저장하고, 14일 지난 것은 지운다.
+
+```bash
+# 백업이 잘 되고 있는지: 마지막 실행이 Complete인지, 파일이 날마다 생기는지
+$K get jobs -l batch.kubernetes.io/cronjob=backup-db 2>/dev/null || $K get jobs | grep backup-db
+BK=$(sudo kubectl get pv $($K get pvc backups -o jsonpath={.spec.volumeName}) -o jsonpath={.spec.hostPath.path}{.spec.local.path})
+sudo ls -lh $BK
+# 지금 바로 한 번 백업
+$K create job --from=cronjob/backup-db backup-now && $K logs -f job/backup-now; $K delete job backup-now
+```
+
+### 백업을 내 PC로 받기 (가끔, 특히 큰 변경 전에)
+`backups` 볼륨도 같은 VM 디스크라 **VM이 통째로 사라지면 백업도 같이 사라진다.** 그래서 가끔 PC로 받아 둔다.
+
+```powershell
+ssh -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182 'P=$(sudo kubectl get pv $(sudo kubectl -n free-seat get pvc backups -o jsonpath={.spec.volumeName}) -o jsonpath={.spec.hostPath.path}{.spec.local.path}) && sudo tar -C "$P" -czf ~/free-seat-backups.tgz . && sudo chown azureuser ~/free-seat-backups.tgz'
+scp -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182:free-seat-backups.tgz .
+ssh -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182 'rm ~/free-seat-backups.tgz'
+```
+- PowerShell에서 `ssh ... > 파일`로 받지 않는다. PowerShell 5.1이 바이너리를 글자로 바꿔 파일이 깨진다. 위처럼 `scp`로 받는다.
+- 백업에는 사용자 이메일·비밀번호 해시가 들어 있다. 공유 폴더·깃에 올리지 않는다.
+
+### DB 복원 (실제 DB를 백업 시점으로 되돌림)
+> **되돌릴 수 없다.** 백업 이후에 생긴 가입·저장·제안·이벤트는 사라진다. 복원 전에 지금 상태를 먼저 한 번 백업한다.
+
+```bash
+$K create job --from=cronjob/backup-db backup-before-restore && $K wait --for=condition=complete job/backup-before-restore --timeout=120s
+sudo ls -lt $BK | head                                  # 되돌릴 파일 고르기 (db-날짜-시각.dump)
+F=db-20261219-1046.dump                                 # ← 고른 파일
+$K scale deployment/api --replicas=0                    # 복원 중에 쓰기가 섞이지 않게 api를 멈춘다 (사이트 잠시 안 됨)
+sudo cat $BK/$F | $K exec -i db-0 -- pg_restore -U app -d app --clean --if-exists --no-owner
+$K scale deployment/api --replicas=2
+$K exec deploy/api -- python -c "import urllib.request as u;print(u.urlopen('http://localhost:8000/readyz').read().decode())"
+```
+- `--clean --if-exists`: 표를 지우고 백업 내용으로 다시 만든다. 오류가 0개면 정상이다.
+- 이 명령은 12/19 임시 DB에서 두 번(빈 DB, 데이터가 있는 DB) 돌려 오류 0개, `places` 444곳으로 확인했다.
+
+### 사진 복원
+```bash
+P=$(sudo kubectl get pv $($K get pvc photos -o jsonpath={.spec.volumeName}) -o jsonpath={.spec.hostPath.path}{.spec.local.path})
+sudo tar -C $P -xzf $BK/photos-20261219-1046.tar.gz     # ← 고른 파일. 같은 이름 파일은 덮어쓴다
+```
+
+## 8. 지난 장애 기록
 
 | 날짜 | 증상 | 원인 | 조치 | 배운 것 |
 |---|---|---|---|---|
@@ -147,12 +193,14 @@ $K rollout status deployment/api
 | 12월 | 서버에 SSH 접속 안 됨 | 학교 와이파이가 22번 차단 | Azure 실행 명령(Run Command)으로 관리 | 1번 "서버 접속" |
 | 12/14~12/18 | 한파특보·공휴일 CronJob이 매번 실패, 로그 없음 | 서버 `secret.env`의 `DATA_GO_KR_KEY`가 처음부터 비어 있음 | 키를 넣고 `apply -k`, 두 Job 직접 실행해 Completed 확인 | 실패 파드는 지워지므로 `create job --from=cronjob`으로 재현. CronJob 실패도 알림이 필요 |
 | 12/18 | 겨울에 "공부"·"따뜻한 공간" 추천이 거의 0곳 | 추천 API는 도보 5분, 실내 장소는 대부분 그보다 멀다 | 겨울에는 도보 15분 (#51) | 0곳이면 먼저 **시각(밤인지)** 과 반경을 본다 |
+| 12/19 | (장애 아님) 장애 대응 문서를 쓰다가 DB 백업이 없는 걸 발견 | 처음 배포 때 백업을 만들지 않음 | `backup-db` CronJob, 임시 DB 복원 테스트 (#54) | 백업은 **복원해 봐야** 백업이다 |
 
-## 8. 알려진 빈틈 (아직 안 한 것)
+## 9. 알려진 빈틈 (아직 안 한 것)
 
 | 빈틈 | 위험 | 하면 좋은 것 |
 |---|---|---|
-| DB 백업이 없다 | VM·볼륨이 망가지면 계정·저장한 장소·제안·이벤트가 사라진다 (장소는 `load-places`로 다시 넣을 수 있다) | 하루 한 번 `pg_dump` CronJob + VM 밖(Azure Blob 등)으로 복사 |
+| 백업이 VM 안에만 있다 | VM이 통째로 사라지면 백업도 사라진다 (7번 "백업을 내 PC로 받기"로 손으로 보완) | VM 밖(Azure Blob 등)으로 자동 복사 |
+| 백업 실패 알림이 없다 | 백업이 멈춰도 모른다 | CronJob 실패 알림과 함께(아래 줄) |
 | 알림이 어디로도 안 간다 | 화면을 열어야만 장애를 안다 | Grafana 알림 → 디스코드·메일 연결 |
 | CronJob 실패 알림이 없다 | 이번처럼 며칠 동안 모른다 | `kube_job_status_failed` 알림(kube-state-metrics 필요) 또는 Job 마지막 성공 시각 지표 |
 | 이미지가 `latest` | 되돌리기가 번거롭다(6번) | CI가 커밋 해시 태그도 올리고 overlay에서 고정 |
