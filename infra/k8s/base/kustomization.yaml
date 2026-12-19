@@ -8,3 +8,4 @@ resources:
   - api.yaml
   - jobs.yaml
   - cronjobs.yaml
+  - backup.yaml           # DB·사진 매일 백업

@@ -120,6 +120,7 @@ kubectl get pods -n free-seat -w          # db·api·redis Running, Job 2개 Com
 - 자동 갱신(CronJob): 한파특보 매시 5분, 공휴일 매일 04:10. 확인 `kubectl get cronjobs -n free-seat`
 - CronJob 바로 한 번 돌리기: `kubectl create job --from=cronjob/fetch-alerts alerts-now -n free-seat`
 - 전부 지우기: `kubectl delete namespace free-seat`
+- 백업(CronJob `backup-db`): 매일 03:30 DB(`pg_dump`)와 사진을 `backups` 볼륨에 저장, 14일 보관. 복원은 `docs/runbook.md`
 
 ## mock
 
