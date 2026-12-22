@@ -4,7 +4,7 @@
 모든 `kubectl`은 서버에서 `sudo`로 실행한다. 아래에서 `K`는 `sudo kubectl -n free-seat`의 줄임이다.
 
 ```bash
-ssh -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182
+ssh -i ~/.ssh/free-seat-key.pem <사용자>@<서버 IP>
 K="sudo kubectl -n free-seat"
 ```
 
@@ -36,7 +36,7 @@ K="sudo kubectl -n free-seat"
 
 ```bash
 # 내 PC에서: SSH 터널을 연 채로 둔다
-ssh -i ~/.ssh/free-seat-key.pem -L 3000:localhost:3000 -L 9090:localhost:9090 azureuser@172.207.56.182
+ssh -i ~/.ssh/free-seat-key.pem -L 3000:localhost:3000 -L 9090:localhost:9090 <사용자>@<서버 IP>
 # 서버에서 (터널 창 안에서)
 sudo kubectl -n free-seat port-forward svc/grafana 3000:3000 & sudo kubectl -n free-seat port-forward svc/prometheus 9090:9090
 ```
@@ -81,7 +81,7 @@ sudo kubectl -n free-seat port-forward svc/grafana 3000:3000 & sudo kubectl -n f
 2. `sudo kubectl get pods -n kube-system`에서 traefik이 `Running`인지.
 3. 인증서: `$K get certificate` → `freeseat-tls`가 `READY True`인지. False면 `$K describe certificate freeseat-tls`.
    Let's Encrypt는 80번으로 확인하므로 NSG에서 80·443이 열려 있어야 한다.
-4. DuckDNS 주소가 VM IP를 가리키는지: `nslookup freeseat.duckdns.org` → `172.207.56.182`.
+4. DuckDNS 주소가 VM IP를 가리키는지: `nslookup freeseat.duckdns.org` → `<서버 IP>`.
 5. VM 자체가 꺼졌으면 Azure 포털에서 시작한다(학생 구독 크레딧이 끝나면 꺼질 수 있다).
 
 ### 사용자 여러 명이 429(요청이 너무 많아요)를 받음
@@ -157,9 +157,9 @@ $K create job --from=cronjob/backup-db backup-now && $K logs -f job/backup-now; 
 `backups` 볼륨도 같은 VM 디스크라 **VM이 통째로 사라지면 백업도 같이 사라진다.** 그래서 가끔 PC로 받아 둔다.
 
 ```powershell
-ssh -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182 'P=$(sudo kubectl get pv $(sudo kubectl -n free-seat get pvc backups -o jsonpath={.spec.volumeName}) -o jsonpath={.spec.hostPath.path}{.spec.local.path}) && sudo tar -C "$P" -czf ~/free-seat-backups.tgz . && sudo chown azureuser ~/free-seat-backups.tgz'
-scp -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182:free-seat-backups.tgz .
-ssh -i ~/.ssh/free-seat-key.pem azureuser@172.207.56.182 'rm ~/free-seat-backups.tgz'
+ssh -i ~/.ssh/free-seat-key.pem <사용자>@<서버 IP> 'P=$(sudo kubectl get pv $(sudo kubectl -n free-seat get pvc backups -o jsonpath={.spec.volumeName}) -o jsonpath={.spec.hostPath.path}{.spec.local.path}) && sudo tar -C "$P" -czf ~/free-seat-backups.tgz . && sudo chown $USER ~/free-seat-backups.tgz'
+scp -i ~/.ssh/free-seat-key.pem <사용자>@<서버 IP>:free-seat-backups.tgz .
+ssh -i ~/.ssh/free-seat-key.pem <사용자>@<서버 IP> 'rm ~/free-seat-backups.tgz'
 ```
 - PowerShell에서 `ssh ... > 파일`로 받지 않는다. PowerShell 5.1이 바이너리를 글자로 바꿔 파일이 깨진다. 위처럼 `scp`로 받는다.
 - 백업에는 사용자 이메일·비밀번호 해시가 들어 있다. 공유 폴더·깃에 올리지 않는다.
